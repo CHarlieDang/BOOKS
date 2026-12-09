@@ -1,11 +1,12 @@
 """Quét kệ sách -> catalog/index.html + catalog/Danh-muc-sach.xlsx.
-Chạy lại khi thêm sách: bấm đúp catalog/Cap-nhat-danh-muc.bat (hoặc: python catalog/build_catalog.py)."""
+Chạy lại khi thêm sách: bấm đúp catalog/Cap-nhat-danh-muc.bat (hoặc: python catalog/app/build_catalog.py)."""
 import json, re, subprocess, sys, urllib.parse
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "catalog"
-CACHE = OUT / "pages-cache.json"  # page counts keyed by path|size|mtime, so re-runs take seconds
+APP = Path(__file__).resolve().parent          # catalog/app: code and support files
+OUT = APP.parent                                # catalog: what the user opens
+ROOT = OUT.parent                               # the shelf
+CACHE = APP / "pages-cache.json"  # page counts keyed by path|size|mtime, so re-runs take seconds
 TOPIC_VI = {
     "01.AI-General": "AI tổng quan", "02.Machine-Learning": "Machine Learning",
     "03.Deep-Learning-NLP-LLM": "Deep Learning / NLP / LLM", "04.Reinforcement-Learning": "Học tăng cường",
@@ -75,7 +76,7 @@ assert len(rows) > 0 and all(r["title"] for r in rows), "Không tìm thấy sác
 # ---------- HTML (first, so the web is updated even if Excel is open) ----------
 for r in rows:
     r["href"] = "../" + urllib.parse.quote(r["path"])
-tpl = (OUT / "template.html").read_text(encoding="utf-8")
+tpl = (APP / "template.html").read_text(encoding="utf-8")
 data = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
 (OUT / "index.html").write_text(tpl.replace("/*DATA*/[]", data), encoding="utf-8")
 CACHE.write_text(json.dumps(new_cache, ensure_ascii=False), encoding="utf-8")
