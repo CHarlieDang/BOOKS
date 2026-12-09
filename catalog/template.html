@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mộc thư · Kệ sách</title>
+<style>
+:root{--side:#3a2418;--side-ink:#e9dccb;--side-mute:#a8927d;--side-hi:#4d3123;--bg:#f5efe5;--panel:#ebe1d2;--ink:#2a1a12;--mute:#8a7563;--line:#e2d6c4;--btn:#4a2a1c;--acc:#b4593a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+/* sidebar */
+aside{background:var(--side);color:var(--side-ink);padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;font:600 20px var(--serif);padding:0 8px 18px}
+.brand svg{width:20px;height:20px}
+.nav{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--side-ink);font-size:13.5px}
+.nav:hover{background:var(--side-hi)}
+.nav[aria-pressed=true]{background:var(--side-hi);color:#fff}
+.nav .n{margin-left:auto;font-size:11px;min-width:20px;text-align:center;padding:1px 6px;border-radius:999px;background:#5a3a2a;color:var(--side-ink)}
+.nav[aria-pressed=true] .n{background:var(--acc);color:#fff}
+.side-h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--side-mute);padding:16px 10px 6px}
+.goal{margin-top:auto;border:1px solid #573a2b;border-radius:10px;padding:12px;font-size:12px;color:var(--side-mute)}
+.goal b{color:var(--side-ink);font-weight:600}
+.bar{height:4px;border-radius:4px;background:#5a3a2a;margin:8px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--side-ink)}
+/* main */
+main{min-width:0}
+.top{position:sticky;top:0;z-index:3;display:flex;gap:10px;align-items:center;padding:14px 36px;background:var(--bg);border-bottom:1px solid var(--line)}
+.search{flex:1;max-width:460px;display:flex;align-items:center;gap:8px;background:#fbf8f3;border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.search input{flex:1;border:0;background:none;font:inherit;padding:10px 0;color:var(--ink);outline:none}
+.search kbd{font:11px system-ui;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.btn{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fbf8f3;color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.dark{background:var(--btn);border-color:var(--btn);color:#fff}
+.wrap{padding:30px 36px 60px;max-width:1240px}
+.eyebrow{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.hero{display:flex;justify-content:space-between;gap:30px;align-items:flex-end;padding-bottom:28px;border-bottom:1px solid var(--line)}
+h1{font:600 38px/1.15 var(--serif);margin:8px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0}
+.stats{display:flex;gap:26px;border-left:2px solid var(--line);padding-left:20px}
+.stats b{display:block;font:600 24px var(--serif)}
+.stats span{font-size:12px;color:var(--mute)}
+section{margin-top:30px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h2{font:600 22px var(--serif);margin:4px 0 0;display:flex;align-items:center;gap:8px}
+.badge{font:600 11px system-ui;background:var(--panel);color:var(--mute);border-radius:999px;padding:2px 8px}
+.cont{margin-top:12px;background:var(--panel);border-radius:14px;padding:18px;display:flex;gap:18px;align-items:center}
+.cont .cover{width:84px;flex:0 0 auto;font-size:6.5px}
+.cont .info{flex:1;min-width:0}
+.pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:999px;background:#dccfbb;color:#6b5240}
+.rp{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--mute)}
+.bar2{width:200px;height:4px;border-radius:4px;background:#d6c8b3;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--btn)}
+.tip{margin:10px 0 0;font-size:12.5px;color:#7a5a43;background:var(--panel);border-radius:8px;padding:6px 10px;display:inline-block}
+.tip[hidden]{display:none}
+.cont h3{font:600 20px var(--serif);margin:6px 0 2px}
+.tabs{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:14px;scrollbar-width:none}
+.tab{all:unset;cursor:pointer;white-space:nowrap;padding:8px 0;font-size:13px;color:var(--mute);border-bottom:2px solid transparent}
+.tab[aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:600}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select.btn{padding-right:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:6px 9px;display:flex;background:#fbf8f3;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink)}
+.count{color:var(--mute);font-size:12.5px;margin:14px 0 4px}
+.group{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:22px 0 10px}
+/* grid of covers */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+.book{text-decoration:none;color:inherit;display:block}
+.book:hover .cover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(58,36,24,.22)}
+.cover{position:relative;aspect-ratio:2/3;border-radius:4px 8px 8px 4px;padding:1.5em 1.3em;overflow:hidden;color:var(--fg);background:var(--bgc);
+  box-shadow:inset 4px 0 0 rgba(0,0,0,.12),0 3px 8px rgba(58,36,24,.15);transition:.15s;display:flex;flex-direction:column;font-size:11px}
+.cover .t{font:700 1.25em/1.15 var(--serif);text-transform:uppercase;letter-spacing:.02em;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;position:relative;z-index:1}
+.cover .a{margin-top:auto;font-size:.68em;letter-spacing:.1em;text-transform:uppercase;opacity:.8;position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cover .deco{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:48%;aspect-ratio:1;opacity:.55}
+.cover .tag{position:absolute;top:6px;right:6px;font:600 8.5px system-ui;letter-spacing:.08em;background:rgba(0,0,0,.25);color:#fff;padding:1px 5px;border-radius:3px;z-index:2}
+.book .cap{margin-top:8px;font-size:12.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.book .m{font-size:11.5px;color:var(--mute)}
+/* list view */
+.list{list-style:none;margin:0;padding:0}
+.list li a{display:flex;gap:14px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.list li a:hover{background:#efe6d9}
+.list .cover{width:38px;flex:0 0 auto;font-size:4px}
+.list .cover .deco,.list .cover .tag{display:none}
+.list b{font-weight:600}
+.list .m{font-size:12px;color:var(--mute)}
+mark{background:#f3d28b;color:inherit;border-radius:2px}
+.empty{color:var(--mute);padding:40px 0;text-align:center;font-family:var(--serif);font-size:18px}
+.chk{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:5px}
+/* mobile */
+.app{transition:grid-template-columns .2s}
+body.collapsed .app{grid-template-columns:0 1fr}
+body.collapsed aside{visibility:hidden;padding:0}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  aside{position:fixed;z-index:10;left:0;top:0;width:260px;transform:translateX(-100%);transition:.2s;box-shadow:0 0 40px rgba(0,0,0,.3)}
+  body.open aside{transform:none}
+  body.collapsed .app{grid-template-columns:1fr}
+  body.collapsed aside{visibility:visible;padding:22px 14px}
+  .top{padding:10px 14px}
+  .wrap{padding:20px 14px 50px}
+  h1{font-size:28px}
+  .hero{flex-direction:column;align-items:flex-start}
+  .stats{border-left:0;padding-left:0}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:16px 12px}
+  .cover{font-size:8.5px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="3" width="3" height="14" rx="1"/><rect x="7" y="5" width="3" height="12" rx="1"/><rect x="12" y="2" width="3" height="15" rx="1" transform="rotate(-8 13 10)"/></svg>Mộc thư</div>
+  <button class="nav" data-view="all" aria-pressed="true">📚 Thư viện <span class="n" id="n-all"></span></button>
+  <button class="nav" data-view="recent" aria-pressed="false">🕘 Mở gần đây <span class="n" id="n-recent"></span></button>
+  <div class="side-h">Chủ đề</div>
+  <div id="side-topics"></div>
+  <div class="goal"><b>ĐÃ MỞ</b> <span id="g-txt"></span><div class="bar"><i id="g-bar"></i></div>Số sách anh đã mở trên trang này</div>
+</aside>
+<main>
+  <div class="top">
+    <button class="btn menu" id="menu" aria-label="Ẩn/hiện cột chủ đề" title="Ẩn/hiện cột chủ đề">☰</button>
+    <label class="search">🔍<input id="q" type="search" placeholder="Tìm theo tên sách, tác giả, chủ đề…"><kbd>/</kbd></label>
+  </div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Thư viện của bạn</div>
+        <h1 id="hello"></h1>
+        <p class="sub">Mỗi trang sách là một hành trình mới. Hôm nay bạn muốn đọc gì?</p>
+        <p class="tip" id="tip" hidden>Mẹo: bấm đúp <b>catalog\Mo-ke-sach.bat</b> để đọc sách dạng lật trang ngay trên trang này.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <section id="cont-sec" hidden>
+      <div class="sec-h"><div><div class="eyebrow">Mở gần đây</div><h2>Tiếp tục hành trình</h2></div></div>
+      <div class="cont" id="cont"></div>
+    </section>
+    <section>
+      <div class="sec-h">
+        <div><div class="eyebrow">Bộ sưu tập</div><h2 id="lib-h">Thư viện của tôi <span class="badge" id="count-b"></span></h2></div>
+        <div class="tools">
+          <label class="chk"><input type="checkbox" id="noslide"> Ẩn slide</label>
+          <select class="btn" id="sort" aria-label="Sắp xếp">
+            <option value="topic">⇅ Theo chủ đề</option><option value="title">⇅ Tên A→Z</option>
+            <option value="pages">⇅ Mỏng → dày</option><option value="year">⇅ Mới nhất</option>
+          </select>
+          <div class="seg"><button data-mode="grid" aria-pressed="true" title="Dạng lưới">▦</button><button data-mode="list" aria-pressed="false" title="Dạng danh sách">☰</button></div>
+        </div>
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div class="count" id="count"></div>
+      <div id="list"></div>
+    </section>
+  </div>
+</main>
+</div>
+<script>
+const BOOKS = /*DATA*/[];
+const $ = id => document.getElementById(id);
+const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+BOOKS.forEach(b => b.key = fold([b.title, b.author, b.topic, b.topic_vi, b.sub, b.edition, b.publisher, b.year].join(" ")));
+const PAL = [["#b4593a","#f6e6d8"],["#2f4a3a","#e9dfc9"],["#c9a062","#3a2418"],["#efe7da","#5a3a2a"],["#d9772f","#3a2418"],["#d8cbb8","#3a2418"],
+             ["#6b3a2a","#f1e3cf"],["#45566b","#eee4d3"],["#8c8a5a","#f6eedf"],["#a8442f","#f6e6d8"]];
+const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const DECO = [
+  c => `<svg class="deco" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="${c}" stroke-width="1.2"/></svg>`,
+  c => `<svg class="deco" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="${c}" opacity=".7"/></svg>`,
+  c => `<svg class="deco" viewBox="0 0 40 40"><path d="M6 38V20a14 14 0 0 1 28 0v18" fill="none" stroke="${c}" stroke-width="1.2"/></svg>`,
+  c => `<svg class="deco" viewBox="0 0 40 40" fill="${c}">${[...Array(25)].map((_, i) => `<circle cx="${4 + (i % 5) * 8}" cy="${4 + Math.floor(i / 5) * 8}" r="1.2"/>`).join("")}</svg>`,
+  c => `<svg class="deco" viewBox="0 0 40 40"><path d="M4 30C14 4 26 4 36 30Z" fill="none" stroke="${c}" stroke-width="1.2"/></svg>`];
+function cover(b) {
+  const h = hash(b.path), [bg, fg] = PAL[h % PAL.length];
+  return `<div class="cover" style="--bgc:${bg};--fg:${fg}">${b.kind !== "Sách" ? '<span class="tag">SLIDE</span>' : ""}
+    <div class="t">${esc(b.title)}</div>${DECO[(h >>> 4) % DECO.length](fg)}<div class="a">${esc(b.author || b.publisher || b.topic_vi)}</div></div>`;
+}
+function hl(text, words) {
+  if (!words.length || !text) return esc(text || "");
+  const f = fold(text); if (f.length !== text.length) return esc(text);
+  const mk = new Array(text.length).fill(false);
+  words.forEach(w => { for (let i = f.indexOf(w); i >= 0; i = f.indexOf(w, i + 1)) for (let k = i; k < i + w.length; k++) mk[k] = true; });
+  let out = "", open = false;
+  for (let i = 0; i < text.length; i++) {
+    if (mk[i] !== open) { out += mk[i] ? "<mark>" : "</mark>"; open = mk[i]; }
+    out += esc(text[i]);
+  }
+  return out + (open ? "</mark>" : "");
+}
+// "recent" = books opened from this page, kept in this browser only
+const READ = location.protocol.startsWith("http");  // flipbook reader needs the local server (Mo-ke-sach.bat)
+const link = b => READ ? `href="reader.html?f=${encodeURIComponent(b.path)}"` : `href="${b.href}" target="_blank" rel="noopener"`;
+const POS = () => { try { return JSON.parse(localStorage.getItem("mocthu.pos")) || {}; } catch { return {}; } };
+const RKEY = "mocthu.recent";
+const recent = () => { try { return JSON.parse(localStorage.getItem(RKEY)) || []; } catch { return []; } };
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-p]"); if (!a) return;
+  try { localStorage.setItem(RKEY, JSON.stringify([a.dataset.p, ...recent().filter(p => p !== a.dataset.p)].slice(0, 50))); } catch {}
+  setTimeout(() => { side(); cont(); }, 0);
+});
+let topic = "", view = "all", mode = "grid";
+const topics = [...new Map(BOOKS.map(b => [b.topic, b.topic_vi])).entries()];
+const byPath = new Map(BOOKS.map(b => [b.path, b]));
+const hr = new Date().getHours();
+$("hello").textContent = (hr < 11 ? "Chào buổi sáng" : hr < 14 ? "Chào buổi trưa" : hr < 18 ? "Chào buổi chiều" : "Chào buổi tối") + ", Charlie.";
+const nBooks = BOOKS.filter(b => b.kind === "Sách").length;
+$("stats").innerHTML = `<div><b>${nBooks}</b><span>cuốn sách</span></div><div><b>${BOOKS.length - nBooks}</b><span>bộ slide</span></div><div><b>${topics.length}</b><span>chủ đề</span></div>`;
+$("n-all").textContent = BOOKS.length;
+function side() {
+  const r = recent().filter(p => byPath.has(p));
+  $("n-recent").textContent = r.length;
+  $("g-txt").textContent = `${r.length} / ${BOOKS.length}`;
+  $("g-bar").style.width = (100 * r.length / BOOKS.length) + "%";
+}
+function cont() {
+  const b = byPath.get(recent().find(p => byPath.has(p)));
+  $("cont-sec").hidden = !b; if (!b) return;
+  $("cont").innerHTML = `${cover(b)}<div class="info"><span class="pill">${esc(b.topic_vi)}</span><h3>${esc(b.title)}</h3>
+    <div class="m">${esc([b.author, b.pages && b.pages + " trang"].filter(Boolean).join(" · "))}</div>
+    ${(p => p ? `<div class="rp"><div class="bar2"><i style="width:${100 * p.page / p.total}%"></i></div><span>Trang ${p.page} / ${p.total}</span></div>` : "")(POS()[b.path])}</div>
+    <a class="btn dark" ${link(b)} data-p="${esc(b.path)}">${READ ? "Đọc tiếp ›" : "Mở lại ›"}</a>`;
+}
+$("side-topics").innerHTML = topics.map(([t, vi]) =>
+  `<button class="nav" data-topic="${t}" aria-pressed="false">${esc(vi)} <span class="n">${BOOKS.filter(b => b.topic === t).length}</span></button>`).join("");
+$("tabs").innerHTML = `<button class="tab" data-topic="" aria-pressed="true">Tất cả</button>` +
+  topics.map(([t, vi]) => `<button class="tab" data-topic="${t}" aria-pressed="false">${esc(vi)}</button>`).join("");
+function setTopic(t) {
+  topic = t; view = "all";
+  document.querySelectorAll("[data-topic]").forEach(x => x.setAttribute("aria-pressed", x.dataset.topic === t && (t !== "" || x.classList.contains("tab"))));
+  document.querySelectorAll("[data-view]").forEach(x => x.setAttribute("aria-pressed", x.dataset.view === "all" && !t));
+  document.body.classList.remove("open"); render();
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-topic]"); if (t) return setTopic(t.dataset.topic);
+  const v = e.target.closest("[data-view]");
+  if (v) {
+    setTopic(""); view = v.dataset.view;
+    document.querySelectorAll("[data-view]").forEach(x => x.setAttribute("aria-pressed", x === v));
+    return render();
+  }
+  const m = e.target.closest("[data-mode]");
+  if (m) { mode = m.dataset.mode; document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === m)); render(); }
+});
+// desktop: collapse the sidebar (remembered); phone: slide it in over the page
+const narrow = () => matchMedia("(max-width:860px)").matches;
+if (localStorage.getItem("mocthu.collapsed") === "1") document.body.classList.add("collapsed");
+$("menu").onclick = () => {
+  if (narrow()) return document.body.classList.toggle("open");
+  try { localStorage.setItem("mocthu.collapsed", document.body.classList.toggle("collapsed") ? "1" : "0"); } catch {}
+};
+function card(b, w) {
+  const meta = [b.edition && "bản " + b.edition, b.year, b.pages && b.pages + " tr", b.mb + " MB"].filter(Boolean).join(" · ");
+  if (mode === "list") return `<li><a ${link(b)} data-p="${esc(b.path)}">${cover(b)}<div><b>${hl(b.title, w)}</b>
+    <div class="m">${[b.author && hl(b.author, w), esc(meta), esc(b.sub ? b.topic_vi + " › " + b.sub : b.topic_vi)].filter(Boolean).join(" · ")}</div></div></a></li>`;
+  return `<a class="book" ${link(b)} data-p="${esc(b.path)}" title="${esc(b.title)}">${cover(b)}
+    <div class="cap">${hl(b.title, w)}</div><div class="m">${b.author ? hl(b.author, w) + "<br>" : ""}${esc(meta)}</div></a>`;
+}
+const wrapRows = (rows, w) => mode === "list" ? `<ul class="list">${rows.map(b => card(b, w)).join("")}</ul>` : `<div class="grid">${rows.map(b => card(b, w)).join("")}</div>`;
+function render() {
+  const w = fold($("q").value).split(/\s+/).filter(Boolean), sort = $("sort").value;
+  let rows = view === "recent" ? recent().map(p => byPath.get(p)).filter(Boolean) : BOOKS;
+  rows = rows.filter(b => (!topic || b.topic === topic) && !($("noslide").checked && b.kind !== "Sách") && w.every(x => b.key.includes(x)));
+  const by = {title: (a, b) => a.title.localeCompare(b.title, "vi"), pages: (a, b) => (a.pages || 1e9) - (b.pages || 1e9), year: (a, b) => (b.year || 0) - (a.year || 0)}[sort];
+  if (by) rows = [...rows].sort(by);
+  $("count-b").textContent = rows.length;
+  $("count").textContent = view === "recent" ? "Sách anh đã mở từ trang này, mới nhất trước" : `${rows.length} kết quả`;
+  if (!rows.length) { $("list").innerHTML = `<div class="empty">${view === "recent" ? "Chưa mở cuốn nào. Bấm vào một cuốn sách để bắt đầu." : "Không tìm thấy. Thử từ khóa khác?"}</div>`; return; }
+  if (sort !== "topic" || view === "recent") { $("list").innerHTML = wrapRows(rows, w); return; }
+  const g = new Map();
+  rows.forEach(b => { const k = b.topic_vi + (b.sub ? " › " + b.sub : ""); (g.get(k) || g.set(k, []).get(k)).push(b); });
+  $("list").innerHTML = [...g].map(([k, bs]) => `<div class="group">${esc(k)} · ${bs.length}</div>${wrapRows(bs, w)}`).join("");
+}
+$("q").oninput = $("sort").onchange = $("noslide").onchange = render;
+document.addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); } });
+$("tip").hidden = READ;
+side(); cont(); render();
+</script>
+</body>
+</html>
