@@ -188,7 +188,7 @@ function hl(text, words) {
 }
 // "recent" = books opened from this page, kept in this browser only
 const READ = location.protocol.startsWith("http");  // flipbook reader needs the local server (Mo-ke-sach.bat)
-const link = b => READ ? `href="reader.html?f=${encodeURIComponent(b.path)}"` : `href="${b.href}" target="_blank" rel="noopener"`;
+const link = b => READ ? `href="app/reader.html?f=${encodeURIComponent(b.path)}"` : `href="${b.href}" target="_blank" rel="noopener"`;
 const POS = () => { try { return JSON.parse(localStorage.getItem("mocthu.pos")) || {}; } catch { return {}; } };
 const RKEY = "mocthu.recent";
 const recent = () => { try { return JSON.parse(localStorage.getItem(RKEY)) || []; } catch { return []; } };

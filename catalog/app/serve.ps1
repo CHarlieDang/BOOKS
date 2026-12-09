@@ -1,7 +1,7 @@
 # Local web server for the book shelf: serves BOOKS_SHELVES on http://localhost:8765 (this computer only)
 # so the flipbook reader can open PDFs. Started by Mo-ke-sach.bat; close the window to stop it.
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path.TrimEnd('\')
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path.TrimEnd('\')
 $port = 8765
 $home_url = "http://localhost:$port/catalog/index.html"
 $l = New-Object System.Net.HttpListener

@@ -18,11 +18,17 @@ Kho sách cá nhân phục vụ việc tự học: lập trình Python, phân t�
 ```
 BOOKS_SHELVES/
 ├── 01.AI-General … 14.Robotics   sách theo chủ đề (có thư mục con khi cần)
-├── catalog/                      trang tìm kiếm, trang đọc, file Excel, công cụ cập nhật
+├── catalog/
 │   ├── Mo-ke-sach.bat            mở thư viện (tự cập nhật danh mục trước)
 │   ├── Cap-nhat-danh-muc.bat     chỉ cập nhật danh mục + Excel + danh sách trong README
-│   ├── index.html, reader.html   trang thư viện, trang đọc lật trang
-│   └── lib/                      pdf.js (Apache-2.0), page-flip (MIT)
+│   ├── index.html                trang thư viện (tự sinh)
+│   ├── Danh-muc-sach.xlsx        danh mục Excel (tự sinh, giữ cột Đã đọc / Ghi chú)
+│   └── app/                      phần chạy bên trong, không cần mở
+│       ├── reader.html           trang đọc lật trang
+│       ├── template.html         giao diện gốc của trang thư viện
+│       ├── build_catalog.py      quét kệ sách, sinh index.html, Excel, danh sách README
+│       ├── serve.ps1             máy chủ cục bộ localhost:8765
+│       └── lib/                  pdf.js (Apache-2.0), page-flip (MIT)
 └── _Trung-lap/                   bản trùng, bản nháp cũ (giữ trên máy, không đưa lên GitHub)
 ```
 
@@ -42,7 +48,7 @@ BOOKS_SHELVES/
 ## Danh sách sách
 
 <!-- BOOK-LIST:START -->
-_Tự động cập nhật: 168 sách, 26 slide._
+_Tự động cập nhật: 169 sách, 26 slide._
 
 | Chủ đề | Thư mục | Số file |
 |---|---|---:|
@@ -56,7 +62,7 @@ _Tự động cập nhật: 168 sách, 26 slide._
 | Lập trình | [`08.Programming`](08.Programming/) | 26 |
 | Bảo mật | [`09.Security`](09.Security/) | 1 |
 | Não bộ, trí tuệ, nhân quả | [`10.Brain-Mind-Causality`](10.Brain-Mind-Causality/) | 3 |
-| Phân tích dữ liệu & SQL | [`11.Data-Analysis-SQL`](11.Data-Analysis-SQL/) | 14 |
+| Phân tích dữ liệu & SQL | [`11.Data-Analysis-SQL`](11.Data-Analysis-SQL/) | 15 |
 | Kỹ nghệ phần mềm | [`12.Software-Engineering`](12.Software-Engineering/) | 7 |
 | Thị giác máy tính & Âm thanh | [`13.Computer-Vision-Audio`](13.Computer-Vision-Audio/) | 14 |
 | Robotics | [`14.Robotics`](14.Robotics/) | 4 |
@@ -289,6 +295,7 @@ _Tự động cập nhật: 168 sách, 26 slide._
 - [Numerical Python](11.Data-Analysis-SQL/Numerical%20Python%20-%20Robert%20Johansson.pdf) — Robert Johansson · 709 trang
 - [NumPy Cookbook](11.Data-Analysis-SQL/NumPy%20Cookbook%20%282nd%20Ed%29%20-%20Ivan%20Idris.pdf) — Ivan Idris · bản 2nd · 258 trang
 - [Principles of Data Mining](11.Data-Analysis-SQL/Principles%20of%20Data%20Mining%20%28Springer%202016%29.pdf) — Springer 2016 · 530 trang
+- [Python Data Analysis](11.Data-Analysis-SQL/Python%20Data%20Analysis%20-%20Bernd%20Klein.pdf) — Bernd Klein · 514 trang
 - [Python for Data Analysis](11.Data-Analysis-SQL/Python%20for%20Data%20Analysis%20-%20Wes%20McKinney.pdf) — Wes McKinney · 541 trang
 - [SQL for Data Analysis](11.Data-Analysis-SQL/SQL%20for%20Data%20Analysis%20-%20Cathy%20Tanimura.pdf) — Cathy Tanimura · 494 trang
 - [The Data Science Design Manual](11.Data-Analysis-SQL/The%20Data%20Science%20Design%20Manual%20-%20Steven%20Skiena.pdf) — Steven Skiena · 456 trang

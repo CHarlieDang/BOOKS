@@ -35,7 +35,7 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 </head>
 <body>
 <div class="top">
-  <a href="index.html" title="Về thư viện">‹ <span class="hide-sm">Thư viện</span></a>
+  <a href="../index.html" title="Về thư viện">‹ <span class="hide-sm">Thư viện</span></a>
   <div class="title" id="title">Đang mở…</div>
   <a id="orig" target="_blank" rel="noopener" title="Mở bằng trình xem PDF của trình duyệt (phóng to, tìm chữ)">PDF gốc</a>
 </div>
@@ -51,7 +51,7 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 // module scripts never run from file://, so explain here
 if (location.protocol === "file:") {
   const f = new URLSearchParams(location.search).get("f") || "";
-  const url = "../" + f.split("/").map(encodeURIComponent).join("/");
+  const url = "../../" + f.split("/").map(encodeURIComponent).join("/");
   document.getElementById("stage").innerHTML = `<div class="msg"><h2>Cần mở bằng Mo-ke-sach.bat</h2>Trình duyệt không cho trang đọc lật mở file PDF trực tiếp từ ổ đĩa.
   Anh bấm đúp file <b>Mo-ke-sach.bat</b> trong thư mục catalog, trang thư viện sẽ tự mở và đọc được dạng lật trang.<br><br>
   Hoặc <a href="${url}" target="_blank">mở PDF này theo cách thường</a>.</div>`;
@@ -63,7 +63,7 @@ import * as pdfjsLib from "./lib/pdf.min.mjs";
 pdfjsLib.GlobalWorkerOptions.workerSrc = "./lib/pdf.worker.min.mjs";
 const $ = id => document.getElementById(id);
 const f = new URLSearchParams(location.search).get("f") || "";
-const url = "../" + f.split("/").map(encodeURIComponent).join("/");
+const url = "../../" + f.split("/").map(encodeURIComponent).join("/");
 const name = f.split("/").pop().replace(/\.pdf$/i, "");
 document.title = name + " · Mộc thư";
 $("title").textContent = name;
@@ -73,7 +73,7 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 save("mocthu.recent", [f, ...load("mocthu.recent", []).filter(p => p !== f)].slice(0, 50));
 
 function fail(html) { $("stage").innerHTML = `<div class="msg">${html}</div>`; }
-if (!f) fail("Chưa chọn sách. <a href='index.html'>Về thư viện</a>");
+if (!f) fail("Chưa chọn sách. <a href='../index.html'>Về thư viện</a>");
 else start().catch(e => { console.error(e); fail(`Không mở được sách này (${e.message || e}).<br><a href="${url}" target="_blank">Mở PDF theo cách thường</a>`); });
 
 async function start() {
