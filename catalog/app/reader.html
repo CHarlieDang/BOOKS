@@ -63,7 +63,10 @@ import * as pdfjsLib from "./lib/pdf.min.mjs";
 pdfjsLib.GlobalWorkerOptions.workerSrc = "./lib/pdf.worker.min.mjs";
 const $ = id => document.getElementById(id);
 const f = new URLSearchParams(location.search).get("f") || "";
-const url = "../../" + f.split("/").map(encodeURIComponent).join("/");
+const enc = f.split("/").map(encodeURIComponent).join("/");
+// On GitHub Pages (owner.github.io/REPO/) the PDFs are not published: read them from the private repo with the reader's own token
+const GH = location.hostname.endsWith(".github.io") ? { owner: location.hostname.split(".")[0], repo: location.pathname.split("/")[1] } : null;
+const url = GH ? `https://github.com/${GH.owner}/${GH.repo}/blob/main/${enc}` : "../../" + enc;
 const name = f.split("/").pop().replace(/\.pdf$/i, "");
 document.title = name + " · Mộc thư";
 $("title").textContent = name;
@@ -74,10 +77,33 @@ save("mocthu.recent", [f, ...load("mocthu.recent", []).filter(p => p !== f)].sli
 
 function fail(html) { $("stage").innerHTML = `<div class="msg">${html}</div>`; }
 if (!f) fail("Chưa chọn sách. <a href='../index.html'>Về thư viện</a>");
-else start().catch(e => { console.error(e); fail(`Không mở được sách này (${e.message || e}).<br><a href="${url}" target="_blank">Mở PDF theo cách thường</a>`); });
+else start().catch(e => { if (e.ask) return askToken(e.ask); console.error(e); fail(`Không mở được sách này (${e.message || e}).<br><a href="${url}" target="_blank">Mở PDF theo cách thường</a>`); });
+
+function askToken(why) {
+  fail(`<h2>Cần token GitHub</h2>${why}<br><br>Repo sách đang ở chế độ riêng tư, nên trang này cần một token chỉ-đọc của anh
+  (<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">tạo fine-grained token</a>:
+  chọn repo <b>${GH.repo}</b>, quyền <b>Contents: Read-only</b>). Token chỉ lưu trong trình duyệt này.<br><br>
+  <form id="tf"><input id="tk" type="password" placeholder="github_pat_…" style="width:100%;padding:8px;border-radius:6px;border:0" required>
+  <button style="margin-top:8px;padding:8px 16px;border-radius:6px;border:0;cursor:pointer">Lưu và mở sách</button></form><br>
+  Hoặc <a href="${url}" target="_blank" rel="noopener">xem PDF trên GitHub</a> (cần đăng nhập GitHub).`);
+  $("tf").onsubmit = ev => { ev.preventDefault(); save("mocthu.ghtoken", $("tk").value.trim()); location.reload(); };
+}
+
+async function source() {
+  if (!GH) return { url, rangeChunkSize: 1 << 20 };
+  const tok = load("mocthu.ghtoken", "");
+  if (!tok) throw { ask: "Lần đầu đọc sách trên bản web." };
+  $("msg").textContent = "Đang tải sách từ GitHub…";
+  const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${enc}?ref=main`,
+    { headers: { Authorization: `Bearer ${tok}`, Accept: "application/vnd.github.raw" } });
+  if (r.status === 401) { localStorage.removeItem("mocthu.ghtoken"); throw { ask: "Token cũ không còn dùng được (hết hạn hoặc bị thu hồi)." }; }
+  if (r.status === 404) throw new Error("không thấy file trên GitHub: file trên 100 MB chỉ có trên máy, hoặc token chưa được cấp quyền repo này");
+  if (!r.ok) throw new Error(`GitHub trả lỗi ${r.status}`);
+  return { data: new Uint8Array(await r.arrayBuffer()) };
+}
 
 async function start() {
-  const task = pdfjsLib.getDocument({ url, rangeChunkSize: 1 << 20 });
+  const task = pdfjsLib.getDocument(await source());
   task.onProgress = p => { if (p.total) $("msg") && ($("msg").textContent = `Đang tải sách… ${Math.round(100 * p.loaded / p.total)}%`); };
   const pdf = await task.promise;
   const n = pdf.numPages;
