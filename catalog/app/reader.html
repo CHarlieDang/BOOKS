@@ -5,15 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đọc sách · Tàng Thư Các</title>
 <style>
-:root{--side:#ebd7be;--side-ink:#4a3a34;--side-mute:#6b4c40;--bg:#f0e2cd;--btn:#f9f2e4;--line:#d0ae92;--acc:#77574a;--on-acc:#fff;
+:root{--side:#ecdabb;--side-ink:#2a1b12;--side-mute:#553a29;--bg:#f5e9d3;--btn:#fff6e4;--line:#b8965f;--acc:#6a3f28;--on-acc:#fdf3df;
   --serif:-apple-system,"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif}
-body.dark{--side:#362b27;--side-ink:#f9f2e4;--side-mute:#d0ae92;--bg:#2b221f;--btn:#4a3a34;--line:#5c473e;--acc:#d0ae92;--on-acc:#2b221f;color-scheme:dark}
+body.truc{--side:#e5d9b4;--side-ink:#1b2619;--side-mute:#3c4c36;--bg:#f3f1e4;--btn:#fdfcf4;--line:#98a878;--acc:#3f6650;--on-acc:#fff}
 *{box-sizing:border-box}
 @font-face{font-family:"PF";font-weight:400;font-style:normal;font-display:swap;src:url("lib/playfair/400.ttf")}
 @font-face{font-family:"PF";font-weight:600;font-style:normal;font-display:swap;src:url("lib/playfair/600.ttf")}
 @font-face{font-family:"PF";font-weight:500;font-style:italic;font-display:swap;src:url("lib/playfair/500i.ttf")}
-body.mist{--side:#f4e6dc;--side-ink:#3a3734;--side-mute:#6c665f;--bg:#f1ebe6;--btn:#fffdfb;--line:#d9c3a0;--acc:#676145;--on-acc:#fff}
-body.mist .top .title{font-family:"PF",serif;font-weight:600}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden}
@@ -52,14 +50,14 @@ body.warm .pg canvas{mix-blend-mode:multiply}
 .msg{max-width:520px;text-align:center;font-size:15px;line-height:1.6;padding:20px}
 .msg h2{font:600 22px var(--serif);margin:0 0 8px}
 .msg a{color:var(--acc)}
-#pick{position:fixed;z-index:15;font:13px system-ui;padding:5px 10px;border-radius:6px;border:0;background:#77574a;color:#fff;cursor:pointer}
+#pick{position:fixed;z-index:15;font:500 13px system-ui;padding:5px 10px;border-radius:6px;border:0;background:var(--acc);color:var(--on-acc);cursor:pointer}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20}
 .box{background:#fdfbf7;color:#222;color-scheme:light;border-radius:10px;padding:16px;width:min(440px,92vw)}
 .dq{font:italic 14px/1.4 var(--serif);border-left:4px solid var(--acc);padding:4px 8px;margin-bottom:8px;max-height:120px;overflow:auto}
 .box textarea{width:100%;font:14px system-ui;padding:8px;border:1px solid #ccc;border-radius:6px}
 .row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .box button,.panel button,.btnlike{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid #bbb;background:#fff;color:#222;cursor:pointer}
-.box .pri{background:#77574a;color:#fff;border-color:#77574a}
+.box .pri{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(340px,92vw);background:var(--side);color:var(--side-ink);z-index:12;display:flex;flex-direction:column;padding:12px;gap:10px;box-shadow:-4px 0 16px rgba(0,0,0,.4)}
 .panel .ph2{display:flex;justify-content:space-between;align-items:center;font:600 16px var(--serif)}
 .panel .ph2 button,.panel .row button,.btnlike{background:var(--btn);color:var(--side-ink);border-color:var(--line)}
@@ -77,11 +75,17 @@ body.warm .pg canvas{mix-blend-mode:multiply}
 .panel{animation:slidein .3s ease-out}
 @keyframes slidein{from{transform:translateX(100%)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* chữ đậm và nét rõ để đỡ mỏi mắt */
+body{font-weight:500}
+.title{font-family:"PF",serif}
+.top{border-bottom-width:2px}
+.top a,.top button,.top input,.bottom button,.bottom input,.nav{font-weight:500;border-width:1.5px}
+.prog{height:7px}
 </style>
 </head>
-<body>
+<body class="moc">
 <div class="top">
-  <a href="../index.html" title="Về thư viện">‹ <span class="hide-sm">Thư viện</span></a>
+  <a href="../index.html" title="Về Vạn Quyển Lâu">‹ <span class="hide-sm">Vạn Quyển Lâu</span></a>
   <div class="title" id="title">Đang mở…</div>
   <button id="bWarm" title="Nền giấy ấm cho đỡ chói">Nền ấm</button>
   <button id="bNotes" hidden title="Xem và quản lý ghi chú của sách này">Ghi chú</button>
@@ -130,7 +134,7 @@ if (location.protocol === "file:") {
   const f = new URLSearchParams(location.search).get("f") || "";
   const url = "../../" + f.split("/").map(encodeURIComponent).join("/");
   document.getElementById("stage").innerHTML = `<div class="msg"><h2>Cần mở bằng Mo-ke-sach.bat</h2>Trình duyệt không cho trang đọc lật mở file PDF trực tiếp từ ổ đĩa.
-  Anh bấm đúp file <b>Mo-ke-sach.bat</b> trong thư mục catalog, trang thư viện sẽ tự mở và đọc được dạng lật trang.<br><br>
+  Anh bấm đúp file <b>Mo-ke-sach.bat</b> trong thư mục catalog, Tàng Thư Các sẽ tự mở và đọc được dạng lật trang.<br><br>
   Hoặc <a href="${url}" target="_blank">mở PDF này theo cách thường</a>.</div>`;
 }
 </script>
@@ -151,12 +155,11 @@ $("orig").href = url;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 // same theme as the shelf
-const sysDark = matchMedia("(prefers-color-scheme: dark)");
 const paint = () => {
-  const t = localStorage.getItem("mocthu.theme") || (localStorage.getItem("mocthu.dark") === "1" || sysDark.matches ? "dark" : "light");
-  document.body.classList.toggle("dark", t === "dark"); document.body.classList.toggle("mist", t === "mist");
+  const truc = localStorage.getItem("mocthu.theme") === "truc";
+  document.body.classList.toggle("truc", truc); document.body.classList.toggle("moc", !truc);
 };
-sysDark.addEventListener("change", paint); addEventListener("pageshow", paint); paint();
+addEventListener("pageshow", paint); paint();
 save("mocthu.recent", [f, ...load("mocthu.recent", []).filter(p => p !== f)].slice(0, 50));
 
 // ghi chú: mỗi ghi chú lưu vị trí tô sáng bằng tỉ lệ trên trang, nên vẽ lại đúng ở mọi cỡ màn hình
@@ -268,7 +271,7 @@ async function start() {
   const show = cur => {
     lastCur = cur; syncMark();
     $("pnum").value = cur + 1; $("pbar").style.width = (100 * (cur + 1) / n) + "%";
-    const p = load("mocthu.pos", {}); p[f] = { page: cur + 1, total: n, t: Date.now() }; save("mocthu.pos", p);
+    const p = load("mocthu.pos", {}); p[f] = { page: cur + 1, total: n, t: Date.now(), max: Math.max(p[f]?.max || p[f]?.page || 0, cur + 1) }; save("mocthu.pos", p);
     around(cur);
   };
   $("ptotal").textContent = n; $("pnum").max = n; $("bottom").hidden = false;
