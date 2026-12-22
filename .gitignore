@@ -6,3 +6,7 @@ _Trung-lap/
 
 # Cache so trang cua cong cu cap nhat danh muc
 catalog/app/pages-cache.json
+
+# File tao ra khi dong goi tool
+catalog/TangThuCac.exe
+catalog/TangThuCac-chia-se.zip

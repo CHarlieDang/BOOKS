@@ -572,7 +572,7 @@ function openLand() {
   const count = t => BOOKS.filter(b => b.topic === t).length;
   clearTimeout(landTimer);
   $("land").className = "mist";
-  $("land").innerHTML = `<div class="m-hero"><img class="m-art" src="app/art/suong-mai.jpg" alt="">
+  $("land").innerHTML = `<div class="m-hero"><img class="m-art" src="app/art/suong-mai.jpg" alt="" onerror="this.remove()">
     <div class="m-copy"><span class="seal" aria-hidden="true">藏</span><p class="m-eye">Tiên lộ vô tận, thư hải vô nhai</p><h1 id="land-h">Tàng Thư<em>Các</em></h1><p class="m-lead">${lead}</p>
     <button class="m-go" id="land-enter">Tiến vào Tàng Thư Các <span style="font-family:system-ui">→</span></button></div></div>
     <div class="m-veil"></div>
@@ -590,6 +590,8 @@ $("land").onclick = e => {
 };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("land").hidden) closeLand(); });
 if (!sessionStorage.getItem("mocthu.landed")) openLand();
+// tells the local server that a shelf tab is still open (a worker's timer is not slowed down in background tabs)
+if (location.hostname === "localhost") new Worker(URL.createObjectURL(new Blob([`const p = () => fetch("${location.origin}/__ping", { cache: "no-store" }).catch(() => {}); p(); setInterval(p, 15000)`])));
 </script>
 </body>
 </html>

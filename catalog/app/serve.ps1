@@ -15,9 +15,24 @@ Write-Host "Keep this window open while reading. Close it to stop."
 Start-Process $home_url
 $types = @{ '.html'='text/html; charset=utf-8'; '.mjs'='text/javascript'; '.js'='text/javascript'; '.css'='text/css';
             '.pdf'='application/pdf'; '.png'='image/png'; '.jpg'='image/jpeg'; '.ttf'='font/ttf'; '.svg'='image/svg+xml'; '.json'='application/json'; '.txt'='text/plain; charset=utf-8' }
+# Started by TangThuCac.exe (TTC_AUTOSTOP=1): stop once the pages stop pinging, i.e. the shelf tabs are closed.
+$auto = $env:TTC_AUTOSTOP -eq '1'
+$seen = $false; $quietSince = $last = [DateTime]::UtcNow
+$next = $l.GetContextAsync()
 while ($l.IsListening) {
-  $c = $l.GetContext(); $req = $c.Request; $res = $c.Response
+  $ready = $next.Wait(5000)
+  $now = [DateTime]::UtcNow
+  if (($now - $last).TotalSeconds -gt 30) { $quietSince = $now }  # PC slept or a long send: start counting again
+  $last = $now
+  if (-not $ready) {
+    $limit = $(if ($seen) { 90 } else { 600 })
+    if ($auto -and ($now - $quietSince).TotalSeconds -gt $limit) { Write-Host 'TTC_STOPPED'; $l.Stop(); break }
+    continue
+  }
+  $c = $next.Result; $next = $l.GetContextAsync(); $req = $c.Request; $res = $c.Response
+  $quietSince = $now
   try {
+    if ($req.Url.AbsolutePath -eq '/__ping') { $seen = $true; $res.StatusCode = 204; continue }
     $rel = [Uri]::UnescapeDataString($req.Url.AbsolutePath).TrimStart('/').Replace('/', '\')
     if ($rel -eq '') { $res.Redirect('/catalog/index.html'); continue }
     $path = [IO.Path]::GetFullPath((Join-Path $root $rel))

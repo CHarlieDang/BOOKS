@@ -138,6 +138,10 @@ if (location.protocol === "file:") {
   Hoặc <a href="${url}" target="_blank">mở PDF này theo cách thường</a>.</div>`;
 }
 </script>
+<script>
+// tells the local server that a shelf tab is still open (a worker's timer is not slowed down in background tabs)
+if (location.hostname === "localhost") new Worker(URL.createObjectURL(new Blob([`const p = () => fetch("${location.origin}/__ping", { cache: "no-store" }).catch(() => {}); p(); setInterval(p, 15000)`])));
+</script>
 <script src="lib/page-flip.browser.js"></script>
 <script type="module">
 import * as pdfjsLib from "./lib/pdf.min.mjs";
