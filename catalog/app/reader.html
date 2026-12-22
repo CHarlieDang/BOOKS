@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đọc sách · Mộc thư</title>
 <style>
-:root{--side:#3a2418;--side-ink:#e9dccb;--side-mute:#a8927d;--bg:#2b1b12;--btn:#4d3123;--acc:#b4593a;
+:root{--side:#5b311c;--side-ink:#e9dccb;--side-mute:#dcbd9e;--bg:#4f2c1a;--btn:#7a4327;--acc:#bf4a1f;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden}
-body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at center,#4a3022 0%,var(--bg) 70%);color:var(--side-ink);display:flex;flex-direction:column}
-.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--side);border-bottom:1px solid #573a2b}
-.top a,.top button,.top input{font:inherit;color:var(--side-ink);background:var(--btn);border:1px solid #5e3f2e;border-radius:8px;padding:6px 12px;text-decoration:none;cursor:pointer}
-.top a:hover,.top button:hover{background:#5e3f2e}
+body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at center,#8a5536 0%,var(--bg) 70%);color:var(--side-ink);display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--side);border-bottom:1px solid #8a5034}
+.top a,.top button,.top input{font:inherit;color:var(--side-ink);background:var(--btn);border:1px solid #9a5a3a;border-radius:8px;padding:6px 12px;text-decoration:none;cursor:pointer}
+.top a:hover,.top button:hover{background:#9a5a3a}
 .title{flex:1;min-width:0;font:600 16px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .title small{font:12px system-ui;color:var(--side-mute);margin-left:8px}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;padding:14px}
@@ -25,12 +25,12 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 .textLayer span{position:absolute;white-space:pre;color:transparent;transform-origin:0 0;cursor:text}
 .textLayer ::selection{background:rgba(180,89,58,.35)}
 .hl{position:absolute;mix-blend-mode:multiply;pointer-events:none;border-radius:2px}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(58,36,24,.7);color:#fff;font-size:22px;cursor:pointer;z-index:5}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(138,67,35,.85);color:#fff;font-size:22px;cursor:pointer;z-index:5}
 .nav:hover{background:var(--acc)}
 #prev{left:12px}#next{right:12px}
 .bottom{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px 12px;color:var(--side-mute);font-size:13px}
-.bottom input{width:64px;text-align:center;font:inherit;color:var(--side-ink);background:var(--btn);border:1px solid #5e3f2e;border-radius:6px;padding:4px}
-.prog{width:min(360px,40vw);height:4px;border-radius:4px;background:#5a3a2a;overflow:hidden}
+.bottom input{width:64px;text-align:center;font:inherit;color:var(--side-ink);background:var(--btn);border:1px solid #9a5a3a;border-radius:6px;padding:4px}
+.prog{width:min(360px,40vw);height:4px;border-radius:4px;background:#86492b;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--side-ink);transition:width .3s}
 .msg{max-width:520px;text-align:center;font-size:15px;line-height:1.6;padding:20px}
 .msg h2{font:600 22px var(--serif);margin:0 0 8px}
@@ -45,7 +45,7 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 .box .pri{background:var(--acc);color:#fff;border-color:var(--acc)}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(340px,92vw);background:var(--side);color:var(--side-ink);z-index:12;display:flex;flex-direction:column;padding:12px;gap:10px;box-shadow:-4px 0 16px rgba(0,0,0,.4)}
 .panel .ph2{display:flex;justify-content:space-between;align-items:center;font:600 16px var(--serif)}
-.panel .ph2 button,.panel .row button,.btnlike{background:var(--btn);color:var(--side-ink);border-color:#5e3f2e}
+.panel .ph2 button,.panel .row button,.btnlike{background:var(--btn);color:var(--side-ink);border-color:#9a5a3a}
 #plist{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .card{background:#fdfbf7;color:#222;border-radius:8px;padding:8px}
 .card .hd{display:flex;justify-content:space-between;align-items:center;font:600 13px system-ui;color:#8a4a2f}
@@ -54,6 +54,12 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 .card .hd button{font:12px system-ui;padding:2px 8px;border-radius:5px;border:1px solid #bbb;background:#fff;cursor:pointer;margin-left:4px}
 .mute{color:var(--side-mute);margin:0}
 @media (max-width:700px){.title small,.hide-sm{display:none}.nav{width:38px;height:38px;font-size:18px}#prev{left:4px}#next{right:4px}.stage{padding:8px 4px}}
+.top a,.top button,.nav,.row button,.row .btnlike{transition:background .2s,transform .2s,box-shadow .2s}
+.top a:hover,.top button:hover{transform:translateY(-1px)}
+.nav:hover{transform:translateY(-50%) scale(1.1);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.panel{animation:slidein .3s ease-out}
+@keyframes slidein{from{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -175,8 +181,14 @@ async function start() {
   const pos = load("mocthu.pos", {});
   const startAt = Math.min(Math.max((pos[f]?.page || 1) - 1, 0), n - 1);
   const pf = new St.PageFlip(book, { width: w, height: h, size: "fixed", showCover: true, usePortrait: portrait,
-    maxShadowOpacity: .45, flippingTime: 650, mobileScrollSupport: false, startPage: startAt });
+    maxShadowOpacity: .45, flippingTime: matchMedia("(prefers-reduced-motion:reduce)").matches ? 200 : 850, mobileScrollSupport: false, startPage: startAt });
   pf.loadFromHTML(pages);
+  // drawing PDF pages while a page is turning makes the turn stutter, so renders wait for it to land
+  let landed = Promise.resolve(), land = null;
+  pf.on("changeState", e => {
+    if (e.data === "flipping") { if (!land) landed = new Promise(r => land = r); }
+    else if (land) { land(); land = null; }
+  });
 
   // tô sáng của các ghi chú trên trang i (0-based), vẽ đè lên lớp chữ
   const hlHtml = i => notesOf().filter(note => note.page === i + 1).flatMap(note => note.rects.map(r =>
@@ -192,6 +204,7 @@ async function start() {
     if (i < 0 || i >= n || done.has(i)) return;
     done.set(i, true);
     queue = queue.then(async () => {
+      await landed;
       if (!done.has(i)) return;
       const page = await pdf.getPage(i + 1);
       const cssScale = w / page.getViewport({ scale: 1 }).width;
@@ -340,7 +353,13 @@ async function start() {
       .p{font:bold 10pt system-ui,sans-serif;color:#8a4a2f}
       blockquote{margin:6px 0;padding:4px 10px;border-left:4px solid;font-style:italic;background:#faf7f2}
       .t{margin:4px 0 0;white-space:pre-wrap}
-      @media print{body{padding:0}}</style></head><body>
+      @media print{body{padding:0}}.top a,.top button,.nav,.row button,.row .btnlike{transition:background .2s,transform .2s,box-shadow .2s}
+.top a:hover,.top button:hover{transform:translateY(-1px)}
+.nav:hover{transform:translateY(-50%) scale(1.1);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.panel{animation:slidein .3s ease-out}
+@keyframes slidein{from{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
       <h1>${esc(name)}</h1><div class="meta">Ghi chú cá nhân · xuất ngày ${new Date().toLocaleDateString("vi-VN")} · ${mine.length} ghi chú</div>
       <h2>Mục lục</h2><ul>${toc}</ul><h2>Ghi chú</h2>${body}</body></html>`;
     const w2 = open("", "_blank");
