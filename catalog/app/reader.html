@@ -18,6 +18,8 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 .title small{font:12px system-ui;color:var(--side-mute);margin-left:8px}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;padding:14px}
 #book{margin:0 auto}
+/* pdf.js drops measuring canvases into body; without this they squeeze the reading area */
+.hiddenCanvasElement{position:absolute;top:0;left:0;width:0;height:0;display:none}
 .pg{position:relative;background:#fdfbf7;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .pg canvas{width:100%;height:100%;display:block}
 .pg .ph{color:#b9a891;font:13px var(--serif)}
@@ -169,6 +171,7 @@ async function start() {
   const vp1 = (await pdf.getPage(1)).getViewport({ scale: 1 });
   const ratio = vp1.width / vp1.height;
   // fit one page to the stage height; two pages side by side when there is room
+  $("bottom").hidden = false;  // shown before measuring, so the page is sized for the room that is left
   const st = $("stage"), H = st.clientHeight - 28, W = st.clientWidth - 110;
   let h = H, w = Math.round(h * ratio);
   const portrait = 2 * w > W;
@@ -353,13 +356,8 @@ async function start() {
       .p{font:bold 10pt system-ui,sans-serif;color:#77574a}
       blockquote{margin:6px 0;padding:4px 10px;border-left:4px solid;font-style:italic;background:#faf7f2}
       .t{margin:4px 0 0;white-space:pre-wrap}
-      @media print{body{padding:0}}.top a,.top button,.nav,.row button,.row .btnlike{transition:background .2s,transform .2s,box-shadow .2s}
-.top a:hover,.top button:hover{transform:translateY(-1px)}
-.nav:hover{transform:translateY(-50%) scale(1.1);box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.panel{animation:slidein .3s ease-out}
-@keyframes slidein{from{transform:translateX(100%)}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body>
+      @media print{body{padding:0}}
+      </style></head><body>
       <h1>${esc(name)}</h1><div class="meta">Ghi chú cá nhân · xuất ngày ${new Date().toLocaleDateString("vi-VN")} · ${mine.length} ghi chú</div>
       <h2>Mục lục</h2><ul>${toc}</ul><h2>Ghi chú</h2>${body}</body></html>`;
     const w2 = open("", "_blank");
