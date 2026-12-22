@@ -8,6 +8,7 @@
 :root{--side:#4a3a34;--side-ink:#f9f2e4;--side-mute:#d0ae92;--bg:#4a3a34;--btn:#77574a;--acc:#a8836c;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden}
 body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at center,#77574a 0%,var(--bg) 70%);color:var(--side-ink);display:flex;flex-direction:column}
@@ -45,14 +46,14 @@ body.warm .pg canvas{mix-blend-mode:multiply}
 .msg{max-width:520px;text-align:center;font-size:15px;line-height:1.6;padding:20px}
 .msg h2{font:600 22px var(--serif);margin:0 0 8px}
 .msg a{color:#ebd7be}
-#pick{position:fixed;z-index:15;font:13px system-ui;padding:5px 10px;border-radius:6px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+#pick{position:fixed;z-index:15;font:13px system-ui;padding:5px 10px;border-radius:6px;border:0;background:var(--btn);color:#fff;cursor:pointer}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20}
 .box{background:#fdfbf7;color:#222;border-radius:10px;padding:16px;width:min(440px,92vw)}
 .dq{font:italic 14px/1.4 var(--serif);border-left:4px solid var(--acc);padding:4px 8px;margin-bottom:8px;max-height:120px;overflow:auto}
 .box textarea{width:100%;font:14px system-ui;padding:8px;border:1px solid #ccc;border-radius:6px}
 .row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .box button,.panel button,.btnlike{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid #bbb;background:#fff;color:#222;cursor:pointer}
-.box .pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.box .pri{background:var(--btn);color:#fff;border-color:var(--btn)}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(340px,92vw);background:var(--side);color:var(--side-ink);z-index:12;display:flex;flex-direction:column;padding:12px;gap:10px;box-shadow:-4px 0 16px rgba(0,0,0,.4)}
 .panel .ph2{display:flex;justify-content:space-between;align-items:center;font:600 16px var(--serif)}
 .panel .ph2 button,.panel .row button,.btnlike{background:var(--btn);color:var(--side-ink);border-color:#a8836c}
@@ -86,7 +87,7 @@ body.warm .pg canvas{mix-blend-mode:multiply}
   <div class="msg" id="msg">Đang tải sách…</div>
 </div>
 <div class="bottom" id="bottom" hidden>
-  Trang <input id="pnum" type="number" min="1"> / <span id="ptotal"></span>
+  Trang <input id="pnum" type="number" min="1" aria-label="Số trang"> / <span id="ptotal"></span>
   <div class="prog"><i id="pbar"></i></div>
   <span style="white-space:nowrap"><button id="zout" title="Thu nhỏ (phím -)" aria-label="Thu nhỏ">−</button>
     <button id="zfit" title="Vừa khung (phím 0)">100%</button>
@@ -99,7 +100,7 @@ body.warm .pg canvas{mix-blend-mode:multiply}
     <div class="dq" id="dq"></div>
     <textarea id="dt" rows="4" placeholder="Ghi chú của anh (có thể để trống)…"></textarea>
     <div class="row">
-      <select id="dc"><option value="y">Vàng</option><option value="g">Xanh</option><option value="p">Hồng</option></select>
+      <select id="dc" aria-label="Màu ghi chú"><option value="y">Vàng</option><option value="g">Xanh</option><option value="p">Hồng</option></select>
       <span style="flex:1"></span>
       <button id="dcancel">Hủy</button>
       <button id="dsave" class="pri">Lưu</button>
@@ -107,7 +108,7 @@ body.warm .pg canvas{mix-blend-mode:multiply}
   </div>
 </div>
 <aside id="panel" class="panel" hidden>
-  <div class="ph2"><span>Ghi chú của sách này</span><button id="pclose">✕</button></div>
+  <div class="ph2"><span>Ghi chú của sách này</span><button id="pclose" aria-label="Đóng">✕</button></div>
   <div id="plist"></div>
   <div class="row">
     <button id="bExp">Xuất JSON (tất cả sách)</button>
@@ -160,7 +161,7 @@ function askToken(why) {
   fail(`<h2>Cần token GitHub</h2>${why}<br><br>Repo sách đang ở chế độ riêng tư, nên trang này cần một token chỉ-đọc của anh
   (<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">tạo fine-grained token</a>:
   chọn repo <b>${GH.repo}</b>, quyền <b>Contents: Read-only</b>). Token chỉ lưu trong trình duyệt này.<br><br>
-  <form id="tf"><input id="tk" type="password" placeholder="github_pat_…" style="width:100%;padding:8px;border-radius:6px;border:0" required>
+  <form id="tf"><input id="tk" type="password" aria-label="Mã truy cập GitHub" placeholder="github_pat_…" style="width:100%;padding:8px;border-radius:6px;border:0" required>
   <button style="margin-top:8px;padding:8px 16px;border-radius:6px;border:0;cursor:pointer">Lưu và mở sách</button></form><br>
   Hoặc <a href="${url}" target="_blank" rel="noopener">xem PDF trên GitHub</a> (cần đăng nhập GitHub).`);
   $("tf").onsubmit = ev => { ev.preventDefault(); save("mocthu.ghtoken", $("tk").value.trim()); location.reload(); };

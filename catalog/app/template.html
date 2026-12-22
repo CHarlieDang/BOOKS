@@ -8,6 +8,8 @@
 :root{--side:#4a3a34;--side-ink:#f9f2e4;--side-mute:#d0ae92;--side-hi:#77574a;--bg:#f9f2e4;--panel:#ebd7be;--ink:#4a3a34;--mute:#77574a;--line:#ebd7be;--btn:#4a3a34;--acc:#77574a;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.side :focus-visible{outline-color:var(--side-mute)}
 body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
 /* sidebar */
@@ -146,7 +148,7 @@ body.collapsed aside{visibility:hidden;padding:0}
 <main>
   <div class="top">
     <button class="btn menu" id="menu" aria-label="Ẩn/hiện cột chủ đề" title="Ẩn/hiện cột chủ đề">☰</button>
-    <label class="search">🔍<input id="q" type="search" placeholder="Tìm theo tên sách, tác giả, chủ đề…"><kbd>/</kbd></label>
+    <label class="search">🔍<input id="q" type="search" aria-label="Tìm sách" placeholder="Tìm theo tên sách, tác giả, chủ đề…"><kbd>/</kbd></label>
   </div>
   <div class="wrap">
     <div id="home">
@@ -181,7 +183,7 @@ body.collapsed aside{visibility:hidden;padding:0}
             <option value="topic">⇅ Theo chủ đề</option><option value="title">⇅ Tên A→Z</option>
             <option value="pages">⇅ Mỏng → dày</option><option value="year">⇅ Mới nhất</option>
           </select>
-          <div class="seg"><button data-mode="grid" aria-pressed="true" title="Dạng lưới">▦</button><button data-mode="list" aria-pressed="false" title="Dạng danh sách">☰</button></div>
+          <div class="seg"><button data-mode="grid" aria-pressed="true" aria-label="Dạng lưới" title="Dạng lưới">▦</button><button data-mode="list" aria-pressed="false" aria-label="Dạng danh sách" title="Dạng danh sách">☰</button></div>
         </div>
       </div>
       <div class="tabs" id="tabs"></div>
