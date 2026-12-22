@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Đọc sách · Mộc thư</title>
+<title>Đọc sách · Tàng Thư Các</title>
 <style>
 :root{--side:#5b311c;--side-ink:#e9dccb;--side-mute:#dcbd9e;--bg:#4f2c1a;--btn:#7a4327;--acc:#bf4a1f;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
@@ -121,7 +121,7 @@ const enc = f.split("/").map(encodeURIComponent).join("/");
 const GH = location.hostname.endsWith(".github.io") ? { owner: location.hostname.split(".")[0], repo: location.pathname.split("/")[1] } : null;
 const url = GH ? `https://github.com/${GH.owner}/${GH.repo}/blob/main/${enc}` : "../../" + enc;
 const name = f.split("/").pop().replace(/\.pdf$/i, "");
-document.title = name + " · Mộc thư";
+document.title = name + " · Tàng Thư Các";
 $("title").textContent = name;
 $("orig").href = url;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };

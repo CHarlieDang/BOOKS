@@ -1,4 +1,4 @@
-# Mộc thư · Kho sách AI, Dữ liệu & Lập trình
+# Tàng Thư Các · Kho sách AI, Dữ liệu & Lập trình
 
 Kho sách cá nhân phục vụ việc tự học: lập trình Python, phân tích dữ liệu, toán cho máy học, Machine Learning, Deep Learning / NLP / LLM, và các chủ đề liên quan. Sách được xếp theo chủ đề, đặt tên thống nhất và có sẵn một trang tìm kiếm cùng chế độ đọc lật trang ngay trên máy.
 
