@@ -79,6 +79,7 @@ body.warm .pg canvas{mix-blend-mode:multiply}
   <div class="title" id="title">Đang mở…</div>
   <button id="bWarm" title="Nền giấy ấm cho đỡ chói">Nền ấm</button>
   <button id="bNotes" hidden title="Xem và quản lý ghi chú của sách này">Ghi chú</button>
+  <button id="bMark" hidden title="Đánh dấu trang đang xem để quay lại sau">☆ Đánh dấu</button>
   <button id="bImg" hidden title="Tải ảnh trang đang xem (PNG)">Ảnh trang</button>
   <button id="bPdf" hidden title="Mở hộp thoại in, chọn Lưu dưới dạng PDF">In PDF</button>
   <a id="orig" target="_blank" rel="noopener" title="Mở bằng trình xem PDF của trình duyệt (phóng to, tìm chữ)">PDF gốc</a>
@@ -110,6 +111,8 @@ body.warm .pg canvas{mix-blend-mode:multiply}
 <aside id="panel" class="panel" hidden>
   <div class="ph2"><span>Ghi chú của sách này</span><button id="pclose" aria-label="Đóng">✕</button></div>
   <div id="plist"></div>
+  <div class="ph2"><span>Trang đánh dấu</span></div>
+  <div id="blist"></div>
   <div class="row">
     <button id="bExp">Xuất JSON (tất cả sách)</button>
     <label class="btnlike">Nhập JSON<input id="impf" type="file" accept="application/json" hidden></label>
@@ -250,7 +253,7 @@ async function start() {
   };
   let lastCur = startAt;
   const show = cur => {
-    lastCur = cur;
+    lastCur = cur; syncMark();
     $("pnum").value = cur + 1; $("pbar").style.width = (100 * (cur + 1) / n) + "%";
     const p = load("mocthu.pos", {}); p[f] = { page: cur + 1, total: n, t: Date.now() }; save("mocthu.pos", p);
     around(cur);
@@ -352,7 +355,14 @@ async function start() {
       box.append(card);
     }
   };
-  $("bNotes").onclick = () => { $("panel").hidden = !$("panel").hidden; renderList(); };
+  $("bNotes").onclick = () => { $("panel").hidden = !$("panel").hidden; renderList(); renderMarks(); };
+  // bookmarks: page numbers per book in mocthu.bookmarks, keyed by the same f as notes
+  function marks() { return (load("mocthu.bookmarks", {})[f]) || []; }
+  function setMarks(arr) { const b = load("mocthu.bookmarks", {}); b[f] = arr; save("mocthu.bookmarks", b); }
+  function syncMark() { $("bMark").textContent = marks().includes(lastCur + 1) ? "★ Đã đánh dấu" : "☆ Đánh dấu"; }
+  function renderMarks() { $("blist").innerHTML = marks().map(p => `<button data-bp="${p}">Trang ${p}</button>`).join("") || `<div class="empty">Chưa có trang đánh dấu.</div>`; }
+  $("bMark").onclick = () => { const p = lastCur + 1, m = marks(); setMarks(m.includes(p) ? m.filter(x => x !== p) : [...m, p].sort((a, b) => a - b)); syncMark(); renderMarks(); };
+  $("blist").onclick = e => { const p = e.target.dataset.bp; if (p) { $("pnum").value = p; $("pnum").onchange(); } };
   $("pclose").onclick = () => { $("panel").hidden = true; };
 
   $("bExp").onclick = () => {
@@ -408,7 +418,7 @@ async function start() {
     w2.document.open(); w2.document.write(html); w2.document.close();
     setTimeout(() => w2.print(), 300);
   };
-  for (const id of ["bNotes", "bImg", "bPdf"]) $(id).hidden = false;
+  for (const id of ["bNotes", "bMark", "bImg", "bPdf"]) $(id).hidden = false;
 }
 </script>
 </body>
