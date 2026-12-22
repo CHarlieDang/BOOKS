@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đọc sách · Tàng Thư Các</title>
 <style>
-:root{--side:#5b311c;--side-ink:#e9dccb;--side-mute:#dcbd9e;--bg:#4f2c1a;--btn:#7a4327;--acc:#bf4a1f;
+:root{--side:#4a3a34;--side-ink:#f9f2e4;--side-mute:#d0ae92;--bg:#4a3a34;--btn:#77574a;--acc:#a8836c;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden}
-body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at center,#8a5536 0%,var(--bg) 70%);color:var(--side-ink);display:flex;flex-direction:column}
-.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--side);border-bottom:1px solid #8a5034}
-.top a,.top button,.top input{font:inherit;color:var(--side-ink);background:var(--btn);border:1px solid #9a5a3a;border-radius:8px;padding:6px 12px;text-decoration:none;cursor:pointer}
-.top a:hover,.top button:hover{background:#9a5a3a}
+body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at center,#77574a 0%,var(--bg) 70%);color:var(--side-ink);display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--side);border-bottom:1px solid #77574a}
+.top a,.top button,.top input{font:inherit;color:var(--side-ink);background:var(--btn);border:1px solid #a8836c;border-radius:8px;padding:6px 12px;text-decoration:none;cursor:pointer}
+.top a:hover,.top button:hover{background:#a8836c}
 .title{flex:1;min-width:0;font:600 16px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .title small{font:12px system-ui;color:var(--side-mute);margin-left:8px}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;padding:14px}
@@ -25,16 +25,16 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 .textLayer span{position:absolute;white-space:pre;color:transparent;transform-origin:0 0;cursor:text}
 .textLayer ::selection{background:rgba(180,89,58,.35)}
 .hl{position:absolute;mix-blend-mode:multiply;pointer-events:none;border-radius:2px}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(138,67,35,.85);color:#fff;font-size:22px;cursor:pointer;z-index:5}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(168,131,108,.95);color:#fff;font-size:22px;cursor:pointer;z-index:5}
 .nav:hover{background:var(--acc)}
 #prev{left:12px}#next{right:12px}
 .bottom{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px 12px;color:var(--side-mute);font-size:13px}
-.bottom input{width:64px;text-align:center;font:inherit;color:var(--side-ink);background:var(--btn);border:1px solid #9a5a3a;border-radius:6px;padding:4px}
-.prog{width:min(360px,40vw);height:4px;border-radius:4px;background:#86492b;overflow:hidden}
+.bottom input{width:64px;text-align:center;font:inherit;color:var(--side-ink);background:var(--btn);border:1px solid #a8836c;border-radius:6px;padding:4px}
+.prog{width:min(360px,40vw);height:4px;border-radius:4px;background:#77574a;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--side-ink);transition:width .3s}
 .msg{max-width:520px;text-align:center;font-size:15px;line-height:1.6;padding:20px}
 .msg h2{font:600 22px var(--serif);margin:0 0 8px}
-.msg a{color:#f3d28b}
+.msg a{color:#ebd7be}
 #pick{position:fixed;z-index:15;font:13px system-ui;padding:5px 10px;border-radius:6px;border:0;background:var(--acc);color:#fff;cursor:pointer}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20}
 .box{background:#fdfbf7;color:#222;border-radius:10px;padding:16px;width:min(440px,92vw)}
@@ -45,10 +45,10 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 .box .pri{background:var(--acc);color:#fff;border-color:var(--acc)}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(340px,92vw);background:var(--side);color:var(--side-ink);z-index:12;display:flex;flex-direction:column;padding:12px;gap:10px;box-shadow:-4px 0 16px rgba(0,0,0,.4)}
 .panel .ph2{display:flex;justify-content:space-between;align-items:center;font:600 16px var(--serif)}
-.panel .ph2 button,.panel .row button,.btnlike{background:var(--btn);color:var(--side-ink);border-color:#9a5a3a}
+.panel .ph2 button,.panel .row button,.btnlike{background:var(--btn);color:var(--side-ink);border-color:#a8836c}
 #plist{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .card{background:#fdfbf7;color:#222;border-radius:8px;padding:8px}
-.card .hd{display:flex;justify-content:space-between;align-items:center;font:600 13px system-ui;color:#8a4a2f}
+.card .hd{display:flex;justify-content:space-between;align-items:center;font:600 13px system-ui;color:#77574a}
 .card blockquote{margin:6px 0;border-left:3px solid var(--acc);padding-left:8px;font:14px/1.4 var(--serif);max-height:6em;overflow:hidden}
 .card p{margin:4px 0 0;font-size:14px;white-space:pre-wrap}
 .card .hd button{font:12px system-ui;padding:2px 8px;border-radius:5px;border:1px solid #bbb;background:#fff;cursor:pointer;margin-left:4px}
@@ -350,7 +350,7 @@ async function start() {
       h1{font-size:22pt;margin:0 0 4px} .meta{color:#777;font-size:10pt;margin-bottom:20px}
       h2{font-size:14pt;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:26px}
       ul{padding-left:18px;font-size:10.5pt} .n{margin:14px 0;page-break-inside:avoid}
-      .p{font:bold 10pt system-ui,sans-serif;color:#8a4a2f}
+      .p{font:bold 10pt system-ui,sans-serif;color:#77574a}
       blockquote{margin:6px 0;padding:4px 10px;border-left:4px solid;font-style:italic;background:#faf7f2}
       .t{margin:4px 0 0;white-space:pre-wrap}
       @media print{body{padding:0}}.top a,.top button,.nav,.row button,.row .btnlike{transition:background .2s,transform .2s,box-shadow .2s}
