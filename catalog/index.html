@@ -9,6 +9,13 @@
 :root{--bg:#f9f2e4;--panel:#f0e2cd;--ink:#4a3a34;--mute:#77574a;--line:#e3d0b6;--btn:#77574a;--on-btn:#fff;--acc:#77574a;--side:#ebd7be;--side-mute:#6b4c40;--side-hi:#d0ae92;--field:#fff8ec;
   --font:-apple-system,"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif}
 body.dark{--bg:#2b221f;--panel:#3b2f2a;--ink:#f9f2e4;--mute:#d0ae92;--line:#4a3a34;--btn:#d0ae92;--on-btn:#2b221f;--acc:#d0ae92;--side:#362b27;--side-mute:#d0ae92;--side-hi:#5c473e;--field:#2b221f;color-scheme:dark}
+@font-face{font-family:"PF";font-weight:400;font-style:normal;font-display:swap;src:url("app/lib/playfair/400.ttf")}
+@font-face{font-family:"PF";font-weight:600;font-style:normal;font-display:swap;src:url("app/lib/playfair/600.ttf")}
+@font-face{font-family:"PF";font-weight:500;font-style:italic;font-display:swap;src:url("app/lib/playfair/500i.ttf")}
+body.mist{--bg:#fbf7f4;--panel:#f3ebe5;--ink:#3a3734;--mute:#6c665f;--line:#e6d8c6;--btn:#676145;--on-btn:#fff;--acc:#676145;--side:#f4e6dc;--side-mute:#6c665f;--side-hi:#efdccd;--field:#fffdfb}
+body.mist :is(h1,h2,.brand){font-family:"PF",serif;font-weight:600;letter-spacing:0;font-variant-numeric:lining-nums}
+/* mist sidebar: solid brown with beige text so it stands apart from the ivory library */
+body.mist aside{--ink:#f9f2e4;--side:#6b4c40;--side-mute:#ebd7be;--side-hi:#85604f;--line:#8a6a58;--panel:#77574a;--acc:#ebd7be;background:var(--side);border-color:var(--side)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -122,6 +129,35 @@ aside .nav{position:relative;z-index:1}
 #pill{pointer-events:none;position:absolute;left:14px;right:14px;top:0;border-radius:8px;background:var(--side-hi);transition:transform .35s cubic-bezier(.2,.8,.2,1),height .35s}
 .bar i,.bar2 i{transition:width .4s}
 /* landing page */
+.land-theme{position:fixed;bottom:14px;right:18px;z-index:6}
+/* Sương mai landing: painting, one button, then the shelves */
+#land.mist{overflow:hidden;--ink:#4a3a34;--mute:#6b4c40;--btn:#6b4c40;--acc:#6b4c40}#land.mist *{font-variant-numeric:lining-nums!important}
+.m-hero{position:absolute;inset:0;overflow:auto;background:var(--bg)}
+.m-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform-origin:68% 52%;transition:transform 1.5s cubic-bezier(.5,0,.2,1),filter 1.5s}
+.m-copy{position:relative;padding:12vh 0 0 5vw;max-width:520px;transition:opacity .5s,transform .7s}
+#land.mist .m-eye{font:400 18px/1.5 "PF",serif;margin:0;color:var(--mute)}
+#land.mist h1{font:600 clamp(48px,7vw,86px)/1.15 "PF",serif;letter-spacing:0;margin:8px 0 12px}
+#land.mist h1 em{display:block;color:#8a6343;font-weight:500;padding-left:.5em}
+#land.mist .m-lead{font:400 18px/1.55 "PF",serif;color:var(--ink);max-width:380px;margin:0 0 26px}
+.m-go{font:600 19px "PF",serif;color:#fbf7f4;background:#6b4c40;border:0;border-radius:99px;padding:15px 30px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.m-go:hover{transform:translateY(-2px);box-shadow:0 10px 24px #6b4c404d}
+.m-veil{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 68% 52%,#fff 0,#fbf7f4 70%);transition:opacity .7s .55s}
+#land.go .m-art{transform:scale(1.55);filter:blur(5px)}#land.go .m-copy{opacity:0;transform:translateX(-40px)}#land.go .m-veil{opacity:1}
+.m-shelves{position:absolute;inset:0;overflow:auto;visibility:hidden;opacity:0;transition:opacity .5s;background:var(--bg);padding:56px 20px 60px;text-align:center}
+#land.shown .m-shelves{visibility:visible;opacity:1}#land.shown :is(.m-hero,.m-veil){visibility:hidden}
+#land.mist h2{justify-content:center;font:600 34px "PF",serif;margin:0}
+#land.mist .m-sub{font:400 18px "PF",serif;margin:4px auto 16px}
+.m-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.m-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:26px 0;max-width:1100px;margin:auto}
+.m-shelf{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;text-align:center;padding:0 10px;color:var(--mute);font-size:14px;opacity:0;transform:translateY(22px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--i)*45ms)}
+#land.shown .m-shelf{opacity:1;transform:none}
+.m-shelf:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:12px}
+.m-arch{width:84px;height:66px;flex:0 0 auto;margin:0 auto 8px;border:1px solid #d9c3a0;border-bottom:0;border-radius:42px 42px 0 0;display:grid;place-items:center;color:#8a6a34;transition:background .2s}
+.m-shelf:hover .m-arch{background:#efdccd}
+.m-arch .ti{width:34px;height:34px}
+.m-shelf b{display:block;font:600 18px/1.3 "PF",serif;color:var(--ink)}
+@media (max-width:700px){.m-copy{padding:8vh 22px 0}.m-art{top:auto;height:42%;object-position:75% 40%}}
+@media (prefers-reduced-motion:reduce){#land.mist :is(.m-art,.m-copy,.m-veil,.m-shelf,.m-shelves){transition:none!important;transform:none!important;filter:none!important}}
 #land{position:fixed;inset:0;z-index:30;overflow:auto;background:var(--bg)}
 #land .in{max-width:1120px;margin:0 auto;padding:40px 32px}
 #land .hero2{text-align:center;padding:20px 0 30px}
@@ -166,7 +202,7 @@ body.collapsed aside{visibility:hidden;padding:0;margin:0;border:0}
   <button class="nav" data-view="recent" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Mở gần đây <span class="n" id="n-recent"></span></button>
   <div class="side-h">Chủ đề</div>
   <div id="side-topics"></div>
-  <button class="btn" id="dark" aria-pressed="false" style="width:100%;margin:6px 0;flex-shrink:0"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg> Nền tối</button>
+  <button class="btn" id="dark" style="width:100%;margin:6px 0;flex-shrink:0"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg> <span id="mode"></span></button>
   <div class="goal"><b>ĐÃ MỞ</b> <span id="g-txt"></span><div class="bar"><i id="g-bar"></i></div>Số sách anh đã mở trên trang này</div>
 </aside>
 <main>
@@ -337,9 +373,15 @@ const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const narrow = () => matchMedia("(max-width:860px)").matches;
 // follow the system until the button is used; "mocthu.dark"="1" is a choice made with the old button
 const sysDark = matchMedia("(prefers-color-scheme: dark)");
-const theme = () => localStorage.getItem("mocthu.theme") || (localStorage.getItem("mocthu.dark") === "1" ? "dark" : sysDark.matches ? "dark" : "light");
-const paint = () => { const on = theme() === "dark"; document.body.classList.toggle("dark", on); $("dark").setAttribute("aria-pressed", on); };
-$("dark").onclick = () => { try { localStorage.setItem("mocthu.theme", theme() === "dark" ? "light" : "dark"); } catch {} paint(); };
+const MODES = { light: "Nâu be", dark: "Tối", mist: "Sương mai" };
+const theme = () => { const t = localStorage.getItem("mocthu.theme"); return MODES[t] ? t : localStorage.getItem("mocthu.dark") === "1" || sysDark.matches ? "dark" : "light"; };
+const paint = () => {
+  const t = theme();
+  document.body.classList.toggle("dark", t === "dark"); document.body.classList.toggle("mist", t === "mist");
+  $("mode").textContent = "Màu: " + MODES[t];
+};
+const nextTheme = () => { const k = Object.keys(MODES); try { localStorage.setItem("mocthu.theme", k[(k.indexOf(theme()) + 1) % k.length]); } catch {} paint(); };
+$("dark").onclick = nextTheme;
 sysDark.addEventListener("change", paint);
 addEventListener("pageshow", paint);
 paint();
@@ -432,17 +474,37 @@ addEventListener("resize", mark);
 mark();
 // landing page: once per tab session, so coming back from the reader goes straight to the shelf
 const app = document.querySelector(".app");
-function closeLand() { $("land").hidden = true; app.inert = false; try { sessionStorage.setItem("mocthu.landed", "1"); } catch {} mark(); }
+let landTimer;
+function closeLand() { clearTimeout(landTimer); $("land").hidden = true; app.inert = false; try { sessionStorage.setItem("mocthu.landed", "1"); } catch {} mark(); }
 function openLand() {
   const pos = POS();
   const next = BOOKS.filter(b => pos[b.path] && stat(b, pos) === "reading").sort((a, b) => pos[b.path].t - pos[a.path].t)[0];
-  $("land").innerHTML = `<div class="in"><div class="hero2"><h1 id="land-h">Tàng Thư Các</h1>
-    <p>${BOOKS.length} tài liệu trong ${topics.length} kho sách. Đọc, ghi chú và theo dõi tiến độ ngay trên máy của bạn.</p>
-    <button class="btn dark" id="land-go">Vào thư viện ›</button>${next ? `<a class="btn" ${link(next)} data-p="${esc(next.path)}" title="${esc(next.title)}">Đọc tiếp cuốn đang dở</a>` : ""}</div>
-    <div class="shelves">${topics.map(([t, vi]) => `<button class="shelf" data-topic="${esc(t)}">${icon(t)}<b>${esc(vi)}</b><span>${BOOKS.filter(b => b.topic === t).length} tài liệu</span></button>`).join("")}</div></div>`;
-  $("land").hidden = false; app.inert = true; $("land-go").focus();
+  const lead = `${BOOKS.length} tài liệu trong ${topics.length} kho sách. Đọc, ghi chú và theo dõi tiến độ ngay trên máy của bạn.`;
+  const resume = next ? `<a class="btn" ${link(next)} data-p="${esc(next.path)}" title="${esc(next.title)}">Đọc tiếp cuốn đang dở</a>` : "";
+  const swap = `<button class="btn land-theme" id="land-theme">Màu: ${MODES[theme()]}</button>`;
+  const count = t => BOOKS.filter(b => b.topic === t).length;
+  clearTimeout(landTimer);
+  $("land").className = theme() === "mist" ? "mist" : "";
+  $("land").innerHTML = theme() === "mist" ? `<div class="m-hero"><img class="m-art" src="app/art/suong-mai.jpg" alt="">
+    <div class="m-copy"><p class="m-eye">Chào mừng đến với</p><h1 id="land-h">Tàng Thư<em>Các</em></h1><p class="m-lead">${lead}</p>
+    <button class="m-go" id="land-enter">Tiến vào Tàng Thư Các <span style="font-family:system-ui">→</span></button></div></div>
+    <div class="m-veil"></div>
+    <div class="m-shelves"><h2>Các kho sách</h2><p class="m-sub">${topics.length} ngăn kệ, mỗi ngăn một miền tri thức.</p>
+    <div class="m-acts"><button class="btn dark" id="land-go">Vào thư viện ›</button>${resume}</div>
+    <div class="m-grid">${topics.map(([t, vi], i) => `<button class="m-shelf" style="--i:${i}" data-topic="${esc(t)}"><div class="m-arch">${icon(t)}</div><b>${esc(vi)}</b>${count(t)} tài liệu</button>`).join("")}</div></div>${swap}`
+    : `<div class="in"><div class="hero2"><h1 id="land-h">Tàng Thư Các</h1><p>${lead}</p>
+    <button class="btn dark" id="land-go">Vào thư viện ›</button>${resume}</div>
+    <div class="shelves">${topics.map(([t, vi]) => `<button class="shelf" data-topic="${esc(t)}">${icon(t)}<b>${esc(vi)}</b><span>${count(t)} tài liệu</span></button>`).join("")}</div></div>${swap}`;
+  $("land").hidden = false; app.inert = true; ($("land-enter") || $("land-go")).focus();
 }
-$("land").onclick = e => { if (e.target.closest("#land-go,[data-topic]")) closeLand(); };
+$("land").onclick = e => {
+  if (e.target.closest("#land-theme")) { nextTheme(); openLand(); $("land-theme").focus(); }
+  else if (e.target.closest("#land-enter")) {
+    $("land").classList.add("go");
+    landTimer = setTimeout(() => { $("land").classList.add("shown"); $("land-go").focus(); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 1250);
+  }
+  else if (e.target.closest("#land-go,[data-topic]")) closeLand();
+};
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("land").hidden) closeLand(); });
 if (!sessionStorage.getItem("mocthu.landed")) openLand();
 </script>
