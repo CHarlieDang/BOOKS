@@ -78,7 +78,7 @@ _Tự động cập nhật: 176 sách, 26 slide._
 | Kỹ nghệ phần mềm | [`12.Software-Engineering`](12.Software-Engineering/) | 7 |
 | Thị giác máy tính & Âm thanh | [`13.Computer-Vision-Audio`](13.Computer-Vision-Audio/) | 14 |
 | Robotics | [`14.Robotics`](14.Robotics/) | 4 |
-| Chinese_Chess | [`15.Chinese_Chess`](15.Chinese_Chess/) | 7 |
+| Cờ tướng | [`15.Chinese_Chess`](15.Chinese_Chess/) | 7 |
 
 ### 01 · AI tổng quan
 - [Algorithms for Decision Making](01.AI-General/Algorithms%20for%20Decision%20Making%20-%20Kochenderfer%2C%20Wheeler%2C%20Wray.pdf) — Kochenderfer, Wheeler, Wray · 690 trang
@@ -345,7 +345,7 @@ _Tự động cập nhật: 176 sách, 26 slide._
 - [Robotics Vision and Control](14.Robotics/Robotics%20Vision%20and%20Control%20%281st%20Ed%2C%20Springer%202011%29.pdf) — bản 1st · Springer 2011 · 572 trang
 - [Robotics Vision and Control](14.Robotics/Robotics%20Vision%20and%20Control%20%282nd%20Ed%2C%20Springer%202017%29.pdf) — bản 2nd · Springer 2017 · 697 trang
 
-### 15 · Chinese_Chess
+### 15 · Cờ tướng
 - [2017 - co tuong nhap mon](15.Chinese_Chess/2017%20-%20co%20tuong%20nhap%20mon%20-%20shopcotuong.com.pdf) — shopcotuong.com · 198 trang
 - [Co The chon loc Tap1 (Tap chi Nguoi Choi Co) (Bigkool.net)](15.Chinese_Chess/Co%20The%20chon%20loc%20Tap1%20%28Tap%20chi%20Nguoi%20Choi%20Co%29%20%28Bigkool.net%29.pdf) — 108 trang
 - [Co The chon loc Tap2 (106 Co The Bach Cuc Tuong Ky) (Bigkool.net.net)](15.Chinese_Chess/Co%20The%20chon%20loc%20Tap2%20%28106%20Co%20The%20Bach%20Cuc%20Tuong%20Ky%29%20%28Bigkool.net.net%29.pdf) — 110 trang
