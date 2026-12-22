@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden}
-body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at center,#77574a 0%,var(--bg) 70%);color:var(--side-ink);display:flex;flex-direction:column}
+body{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at center,#77574a 0%,var(--bg) 70%);color:var(--side-ink);display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--side);border-bottom:1px solid #77574a}
 .top a,.top button,.top input{font:inherit;color:var(--side-ink);background:var(--btn);border:1px solid #a8836c;border-radius:8px;padding:6px 12px;text-decoration:none;cursor:pointer}
 .top a:hover,.top button:hover{background:#a8836c}
@@ -18,6 +18,10 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 .title small{font:12px system-ui;color:var(--side-mute);margin-left:8px}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;padding:14px}
 #book{margin:0 auto}
+/* warm paper: multiply turns the white of the PDF into cream and leaves the ink dark */
+body.warm .pg{background:#f9f2e4}
+body.warm .pg canvas{mix-blend-mode:multiply}
+.top button[aria-pressed=true]{background:var(--side-ink);color:var(--side)}
 .scroller{position:absolute;inset:0;overflow:auto;display:flex;padding:14px}
 #zbox{margin:auto;flex:none}
 .bottom button{font:inherit;color:var(--side-ink);background:var(--btn);border:1px solid #a8836c;border-radius:6px;min-width:32px;padding:4px 8px;cursor:pointer}
@@ -59,7 +63,7 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 .card p{margin:4px 0 0;font-size:14px;white-space:pre-wrap}
 .card .hd button{font:12px system-ui;padding:2px 8px;border-radius:5px;border:1px solid #bbb;background:#fff;cursor:pointer;margin-left:4px}
 .mute{color:var(--side-mute);margin:0}
-@media (max-width:700px){.title small,.hide-sm,.prog{display:none}.nav{width:38px;height:38px;font-size:18px}#prev{left:4px}#next{right:4px}.stage{padding:8px 4px}}
+@media (max-width:700px){.top{gap:6px;padding:8px;overflow-x:auto}.top a,.top button{white-space:nowrap;padding:6px 8px}.title small,.hide-sm,.prog{display:none}.nav{width:38px;height:38px;font-size:18px}#prev{left:4px}#next{right:4px}.stage{padding:8px 4px}}
 .top a,.top button,.nav,.row button,.row .btnlike{transition:background .2s,transform .2s,box-shadow .2s}
 .top a:hover,.top button:hover{transform:translateY(-1px)}
 .nav:hover{transform:translateY(-50%) scale(1.1);box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -72,6 +76,7 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 <div class="top">
   <a href="../index.html" title="Về thư viện">‹ <span class="hide-sm">Thư viện</span></a>
   <div class="title" id="title">Đang mở…</div>
+  <button id="bWarm" title="Nền giấy ấm cho đỡ chói">Nền ấm</button>
   <button id="bNotes" hidden title="Xem và quản lý ghi chú của sách này">Ghi chú</button>
   <button id="bImg" hidden title="Tải ảnh trang đang xem (PNG)">Ảnh trang</button>
   <button id="bPdf" hidden title="Mở hộp thoại in, chọn Lưu dưới dạng PDF">In PDF</button>
@@ -143,6 +148,10 @@ const COL_HEX = { y: "#ffe066", g: "#a7e3a0", p: "#f5a7c0" };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const notesOf = () => load("mocthu.notes", []).filter(n => n.f === f).sort((a, b) => a.page - b.page || a.t - b.t);
 
+// on by default, the choice is remembered
+const warm = on => { document.body.classList.toggle("warm", on); $("bWarm").setAttribute("aria-pressed", on); };
+warm(load("mocthu.warm", true));
+$("bWarm").onclick = () => { const on = !document.body.classList.contains("warm"); save("mocthu.warm", on); warm(on); };
 function fail(html) { $("stage").innerHTML = `<div class="msg">${html}</div>`; }
 if (!f) fail("Chưa chọn sách. <a href='../index.html'>Về thư viện</a>");
 else start().catch(e => { if (e.ask) return askToken(e.ask); console.error(e); fail(`Không mở được sách này (${e.message || e}).<br><a href="${url}" target="_blank">Mở PDF theo cách thường</a>`); });
