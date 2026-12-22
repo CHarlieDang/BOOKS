@@ -8,6 +8,8 @@
 :root{--side:#4a3a34;--side-ink:#f9f2e4;--side-mute:#d0ae92;--side-hi:#77574a;--bg:#f9f2e4;--panel:#ebd7be;--ink:#4a3a34;--mute:#77574a;--line:#ebd7be;--btn:#4a3a34;--acc:#77574a;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.side :focus-visible{outline-color:var(--side-mute)}
 body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
 /* sidebar */
@@ -129,6 +131,17 @@ body.collapsed aside{visibility:hidden;padding:0}
   .cover{font-size:8.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.card-n{background:#fdfbf7;border-radius:12px;padding:14px 18px;margin-top:10px}
+.card-n blockquote{margin:0 0 6px;font:italic 15px/1.5 var(--serif);border-left:3px solid var(--acc);padding-left:10px}
+.card-n p{margin:4px 0}
+.card-n .m{font-size:12.5px;color:var(--mute)}
+.card-n a{color:var(--acc);text-decoration:none}
+.card-n a:hover{text-decoration:underline}
+/* dark library: the palette's dark brown as the ground, cream as ink */
+body.dark{--bg:#4a3a34;--panel:#5c463d;--ink:#f9f2e4;--mute:#d0ae92;--line:#77574a;--btn:#ebd7be;--acc:#d0ae92;--side:#3a2d28;--side-hi:#77574a;--side-ink:#f9f2e4;--side-mute:#d0ae92}
+body.dark .btn{background:#5c463d;color:var(--ink)}
+body.dark .btn.dark{background:var(--btn);border-color:var(--btn);color:#4a3a34}
+body.dark .card-n{background:#5c463d}
 </style>
 </head>
 <body>
@@ -141,12 +154,13 @@ body.collapsed aside{visibility:hidden;padding:0}
   <button class="nav" data-view="recent" aria-pressed="false">🕘 Mở gần đây <span class="n" id="n-recent"></span></button>
   <div class="side-h">Chủ đề</div>
   <div id="side-topics"></div>
+  <button class="btn" id="dark" aria-pressed="false" style="width:100%;margin:6px 0">🌙 Nền tối</button>
   <div class="goal"><b>ĐÃ MỞ</b> <span id="g-txt"></span><div class="bar"><i id="g-bar"></i></div>Số sách anh đã mở trên trang này</div>
 </aside>
 <main>
   <div class="top">
     <button class="btn menu" id="menu" aria-label="Ẩn/hiện cột chủ đề" title="Ẩn/hiện cột chủ đề">☰</button>
-    <label class="search">🔍<input id="q" type="search" placeholder="Tìm theo tên sách, tác giả, chủ đề…"><kbd>/</kbd></label>
+    <label class="search">🔍<input id="q" type="search" aria-label="Tìm sách" placeholder="Tìm theo tên sách, tác giả, chủ đề…"><kbd>/</kbd></label>
   </div>
   <div class="wrap">
     <div id="home">
@@ -163,6 +177,11 @@ body.collapsed aside{visibility:hidden;padding:0}
       <div class="sec-h"><div><div class="eyebrow">Mở gần đây</div><h2>Tiếp tục hành trình</h2></div></div>
       <div class="cont" id="cont"></div>
     </section>
+    <section id="review-sec" hidden>
+      <div class="sec-h"><div><div class="eyebrow">Ôn lại</div><h2>Ghi chú cũ</h2></div><div class="tools"><button class="btn" id="rnew">Xem bộ khác</button><button class="btn" id="rhide">Ẩn mục này</button></div></div>
+      <div id="review"></div>
+    </section>
+    <button class="btn" id="rshow" hidden>Hiện mục Ôn lại</button>
     <section>
       <div class="sec-h"><div><div class="eyebrow">Tiến độ</div><h2>Hành trình đọc của bạn</h2></div><button class="btn dark" id="go">Vào thư viện ›</button></div>
       <div class="kpis" id="kpis"></div>
@@ -181,7 +200,8 @@ body.collapsed aside{visibility:hidden;padding:0}
             <option value="topic">⇅ Theo chủ đề</option><option value="title">⇅ Tên A→Z</option>
             <option value="pages">⇅ Mỏng → dày</option><option value="year">⇅ Mới nhất</option>
           </select>
-          <div class="seg"><button data-mode="grid" aria-pressed="true" title="Dạng lưới">▦</button><button data-mode="list" aria-pressed="false" title="Dạng danh sách">☰</button></div>
+          <select class="btn" id="stat" aria-label="Lọc theo trạng thái"><option value="">Mọi trạng thái</option><option value="new">Chưa đọc</option><option value="reading">Đang đọc</option><option value="done">Đã đọc xong</option></select>
+          <div class="seg"><button data-mode="grid" aria-pressed="true" aria-label="Dạng lưới" title="Dạng lưới">▦</button><button data-mode="list" aria-pressed="false" aria-label="Dạng danh sách" title="Dạng danh sách">☰</button></div>
         </div>
       </div>
       <div class="tabs" id="tabs"></div>
@@ -282,6 +302,9 @@ document.addEventListener("click", e => {
 // desktop: collapse the sidebar (remembered); phone: slide it in over the page
 const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const narrow = () => matchMedia("(max-width:860px)").matches;
+const setDark = on => { document.body.classList.toggle("dark", on); $("dark").setAttribute("aria-pressed", on); try { localStorage.setItem("mocthu.dark", on ? "1" : "0"); } catch {} };
+$("dark").onclick = () => setDark(!document.body.classList.contains("dark"));
+setDark(localStorage.getItem("mocthu.dark") === "1");
 if (localStorage.getItem("mocthu.collapsed") === "1") document.body.classList.add("collapsed");
 $("menu").onclick = () => {
   if (narrow()) return document.body.classList.toggle("open");
@@ -296,7 +319,18 @@ function card(b, w) {
 }
 const wrapRows = (rows, w) => mode === "list" ? `<ul class="list">${rows.map(b => card(b, w)).join("")}</ul>` : `<div class="grid">${rows.map(b => card(b, w)).join("")}</div>`;
 // overview: progress comes from the reader's saved page and notes in this browser
+function review() {
+  const hide = localStorage.getItem("mocthu.hideReview") === "1";
+  let notes = []; try { notes = JSON.parse(localStorage.getItem("mocthu.notes")) || []; } catch {}
+  notes = notes.filter(n => byPath.has(n.f));
+  $("review-sec").hidden = hide || !notes.length; $("rshow").hidden = !hide;
+  $("review").innerHTML = [...notes].sort(() => Math.random() - 0.5).slice(0, 5).map(n => { const b = byPath.get(n.f); return `<div class="card-n"><blockquote>${esc((n.quote || "").slice(0, 200))}</blockquote>${n.text ? `<p>${esc(n.text)}</p>` : ""}<div class="m"><a ${link(b)} data-p="${esc(b.path)}">${esc(b.title)}</a> · Trang ${n.page}</div></div>`; }).join("");
+}
+$("rnew").onclick = review;
+$("rhide").onclick = () => { localStorage.setItem("mocthu.hideReview", "1"); review(); };
+$("rshow").onclick = () => { localStorage.removeItem("mocthu.hideReview"); review(); };
 function home() {
+  review();
   const pos = POS(), notes = (() => { try { return JSON.parse(localStorage.getItem("mocthu.notes")) || []; } catch { return []; } })();
   const frac = b => { const p = pos[b.path]; return p && p.total ? Math.min(p.page / p.total, 1) : 0; };
   const done = b => { const p = pos[b.path]; return !!p && p.page >= p.total - 1 && p.page > 1; };  // two-page view stops one short
@@ -316,12 +350,14 @@ function home() {
 const goLib = () => document.querySelector("aside [data-view=all]").click();
 $("go").onclick = goLib;
 addEventListener("pageshow", e => { if (e.persisted) { side(); cont(); home(); } });
+const stat = (b, pos) => { const p = pos[b.path]; return !p ? "new" : p.page >= p.total - 1 && p.page > 1 ? "done" : "reading"; };  // same rule as the overview
 function render() {
   $("home").hidden = view !== "home"; $("lib").hidden = view === "home";
   if (view === "home") return home();
   const w = fold($("q").value).split(/\s+/).filter(Boolean), sort = $("sort").value;
   let rows = view === "recent" ? recent().map(p => byPath.get(p)).filter(Boolean) : BOOKS;
-  rows = rows.filter(b => (!topic || b.topic === topic) && !($("noslide").checked && b.kind !== "Sách") && w.every(x => b.key.includes(x)));
+  const pos = POS(), st = $("stat").value;
+  rows = rows.filter(b => (!st || stat(b, pos) === st) && (!topic || b.topic === topic) && !($("noslide").checked && b.kind !== "Sách") && w.every(x => b.key.includes(x)));
   const by = {title: (a, b) => a.title.localeCompare(b.title, "vi"), pages: (a, b) => (a.pages || 1e9) - (b.pages || 1e9), year: (a, b) => (b.year || 0) - (a.year || 0)}[sort];
   if (by) rows = [...rows].sort(by);
   $("count-b").textContent = rows.length;
@@ -333,7 +369,7 @@ function render() {
   $("list").innerHTML = [...g].map(([k, bs]) => `<div class="group">${esc(k)} · ${bs.length}</div>${wrapRows(bs, w)}`).join("");
 }
 $("q").oninput = () => view === "home" ? goLib() : render();
-$("sort").onchange = $("noslide").onchange = render;
+$("sort").onchange = $("noslide").onchange = $("stat").onchange = render;
 document.addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); } });
 $("tip").hidden = READ;
 side(); cont(); render();
