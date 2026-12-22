@@ -8,6 +8,7 @@
 :root{--side:#3a2418;--side-ink:#e9dccb;--side-mute:#a8927d;--bg:#2b1b12;--btn:#4d3123;--acc:#b4593a;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden}
 body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at center,#4a3022 0%,var(--bg) 70%);color:var(--side-ink);display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--side);border-bottom:1px solid #573a2b}
@@ -17,9 +18,13 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 .title small{font:12px system-ui;color:var(--side-mute);margin-left:8px}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;padding:14px}
 #book{margin:0 auto}
-.pg{background:#fdfbf7;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pg{position:relative;background:#fdfbf7;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .pg canvas{width:100%;height:100%;display:block}
 .pg .ph{color:#b9a891;font:13px var(--serif)}
+.textLayer{position:absolute;inset:0;overflow:hidden;line-height:1}
+.textLayer span{position:absolute;white-space:pre;color:transparent;transform-origin:0 0;cursor:text}
+.textLayer ::selection{background:rgba(180,89,58,.35)}
+.hl{position:absolute;mix-blend-mode:multiply;pointer-events:none;border-radius:2px}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(58,36,24,.7);color:#fff;font-size:22px;cursor:pointer;z-index:5}
 .nav:hover{background:var(--acc)}
 #prev{left:12px}#next{right:12px}
@@ -30,6 +35,24 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 .msg{max-width:520px;text-align:center;font-size:15px;line-height:1.6;padding:20px}
 .msg h2{font:600 22px var(--serif);margin:0 0 8px}
 .msg a{color:#f3d28b}
+#pick{position:fixed;z-index:15;font:13px system-ui;padding:5px 10px;border-radius:6px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20}
+.box{background:#fdfbf7;color:#222;border-radius:10px;padding:16px;width:min(440px,92vw)}
+.dq{font:italic 14px/1.4 var(--serif);border-left:4px solid var(--acc);padding:4px 8px;margin-bottom:8px;max-height:120px;overflow:auto}
+.box textarea{width:100%;font:14px system-ui;padding:8px;border:1px solid #ccc;border-radius:6px}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.box button,.panel button,.btnlike{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid #bbb;background:#fff;color:#222;cursor:pointer}
+.box .pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(340px,92vw);background:var(--side);color:var(--side-ink);z-index:12;display:flex;flex-direction:column;padding:12px;gap:10px;box-shadow:-4px 0 16px rgba(0,0,0,.4)}
+.panel .ph2{display:flex;justify-content:space-between;align-items:center;font:600 16px var(--serif)}
+.panel .ph2 button,.panel .row button,.btnlike{background:var(--btn);color:var(--side-ink);border-color:#5e3f2e}
+#plist{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.card{background:#fdfbf7;color:#222;border-radius:8px;padding:8px}
+.card .hd{display:flex;justify-content:space-between;align-items:center;font:600 13px system-ui;color:#8a4a2f}
+.card blockquote{margin:6px 0;border-left:3px solid var(--acc);padding-left:8px;font:14px/1.4 var(--serif);max-height:6em;overflow:hidden}
+.card p{margin:4px 0 0;font-size:14px;white-space:pre-wrap}
+.card .hd button{font:12px system-ui;padding:2px 8px;border-radius:5px;border:1px solid #bbb;background:#fff;cursor:pointer;margin-left:4px}
+.mute{color:var(--side-mute);margin:0}
 @media (max-width:700px){.title small,.hide-sm{display:none}.nav{width:38px;height:38px;font-size:18px}#prev{left:4px}#next{right:4px}.stage{padding:8px 4px}}
 </style>
 </head>
@@ -37,6 +60,9 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 <div class="top">
   <a href="../index.html" title="Về thư viện">‹ <span class="hide-sm">Thư viện</span></a>
   <div class="title" id="title">Đang mở…</div>
+  <button id="bNotes" hidden title="Xem và quản lý ghi chú của sách này">Ghi chú</button>
+  <button id="bImg" hidden title="Tải ảnh trang đang xem (PNG)">Ảnh trang</button>
+  <button id="bPdf" hidden title="Mở hộp thoại in, chọn Lưu dưới dạng PDF">In PDF</button>
   <a id="orig" target="_blank" rel="noopener" title="Mở bằng trình xem PDF của trình duyệt (phóng to, tìm chữ)">PDF gốc</a>
 </div>
 <div class="stage" id="stage">
@@ -47,6 +73,27 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
   <div class="prog"><i id="pbar"></i></div>
   <span class="hide-sm">← → để lật trang</span>
 </div>
+<button id="pick" hidden>+ Ghi chú</button>
+<div id="dlg" class="dlg" hidden>
+  <div class="box">
+    <div class="dq" id="dq"></div>
+    <textarea id="dt" rows="4" placeholder="Ghi chú của anh (có thể để trống)…"></textarea>
+    <div class="row">
+      <select id="dc"><option value="y">Vàng</option><option value="g">Xanh</option><option value="p">Hồng</option></select>
+      <span style="flex:1"></span>
+      <button id="dcancel">Hủy</button>
+      <button id="dsave" class="pri">Lưu</button>
+    </div>
+  </div>
+</div>
+<aside id="panel" class="panel" hidden>
+  <div class="ph2"><span>Ghi chú của sách này</span><button id="pclose">✕</button></div>
+  <div id="plist"></div>
+  <div class="row">
+    <button id="bExp">Xuất JSON (tất cả sách)</button>
+    <label class="btnlike">Nhập JSON<input id="impf" type="file" accept="application/json" hidden></label>
+  </div>
+</aside>
 <script>
 // module scripts never run from file://, so explain here
 if (location.protocol === "file:") {
@@ -74,6 +121,12 @@ $("orig").href = url;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 save("mocthu.recent", [f, ...load("mocthu.recent", []).filter(p => p !== f)].slice(0, 50));
+
+// ghi chú: mỗi ghi chú lưu vị trí tô sáng bằng tỉ lệ trên trang, nên vẽ lại đúng ở mọi cỡ màn hình
+const COL = { y: "rgba(255,224,102,.55)", g: "rgba(167,227,160,.55)", p: "rgba(245,167,192,.55)" };
+const COL_HEX = { y: "#ffe066", g: "#a7e3a0", p: "#f5a7c0" };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const notesOf = () => load("mocthu.notes", []).filter(n => n.f === f).sort((a, b) => a.page - b.page || a.t - b.t);
 
 function fail(html) { $("stage").innerHTML = `<div class="msg">${html}</div>`; }
 if (!f) fail("Chưa chọn sách. <a href='../index.html'>Về thư viện</a>");
@@ -117,13 +170,20 @@ async function start() {
   if (!portrait && 2 * w > W) { w = Math.floor(W / 2); h = Math.round(w / ratio); }
   st.innerHTML = `<button class="nav" id="prev" aria-label="Trang trước">‹</button><div id="book"></div><button class="nav" id="next" aria-label="Trang sau">›</button>`;
   const book = $("book");
-  for (let i = 1; i <= n; i++) book.insertAdjacentHTML("beforeend", `<div class="pg" data-density="${i === 1 || i === n ? "hard" : "soft"}"><span class="ph">${i}</span></div>`);
+  for (let i = 1; i <= n; i++) book.insertAdjacentHTML("beforeend", `<div class="pg" data-i="${i - 1}" data-density="${i === 1 || i === n ? "hard" : "soft"}"><span class="ph">${i}</span></div>`);
   const pages = [...book.children];
   const pos = load("mocthu.pos", {});
   const startAt = Math.min(Math.max((pos[f]?.page || 1) - 1, 0), n - 1);
   const pf = new St.PageFlip(book, { width: w, height: h, size: "fixed", showCover: true, usePortrait: portrait,
     maxShadowOpacity: .45, flippingTime: 650, mobileScrollSupport: false, startPage: startAt });
   pf.loadFromHTML(pages);
+
+  // tô sáng của các ghi chú trên trang i (0-based), vẽ đè lên lớp chữ
+  const hlHtml = i => notesOf().filter(note => note.page === i + 1).flatMap(note => note.rects.map(r =>
+    `<div class="hl" style="left:${r.x * 100}%;top:${r.y * 100}%;width:${r.w * 100}%;height:${r.h * 100}%;background:${COL[note.color] || COL.y}"></div>`)).join("");
+  const refreshHl = () => {
+    for (const i of done.keys()) { pages[i].querySelectorAll(".hl").forEach(e => e.remove()); pages[i].insertAdjacentHTML("beforeend", hlHtml(i)); }
+  };
 
   // render pages lazily; keep only pages near the current one in memory
   const dpr = Math.min(window.devicePixelRatio || 1, 2), done = new Map();
@@ -134,11 +194,19 @@ async function start() {
     queue = queue.then(async () => {
       if (!done.has(i)) return;
       const page = await pdf.getPage(i + 1);
-      const vp = page.getViewport({ scale: (w * dpr) / page.getViewport({ scale: 1 }).width });
+      const cssScale = w / page.getViewport({ scale: 1 }).width;
+      const vp = page.getViewport({ scale: cssScale * dpr });
       const c = document.createElement("canvas");
       c.width = Math.round(vp.width); c.height = Math.round(vp.height);
       await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
-      if (done.has(i)) pages[i].replaceChildren(c);
+      // lớp chữ trong suốt đặt đúng chỗ chữ trên ảnh, để bôi chọn được
+      const tl = document.createElement("div");
+      tl.className = "textLayer";
+      tl.style.setProperty("--scale-factor", cssScale);
+      // page-flip kéo trang bằng chuột và chặn việc bôi chọn, nên không cho sự kiện từ lớp chữ đi tới nó
+      for (const t of ["pointerdown", "mousedown", "touchstart"]) tl.addEventListener(t, e => e.stopPropagation());
+      await new pdfjsLib.TextLayer({ textContentSource: await page.getTextContent(), container: tl, viewport: page.getViewport({ scale: cssScale }) }).render();
+      if (done.has(i)) { pages[i].replaceChildren(c, tl); pages[i].insertAdjacentHTML("beforeend", hlHtml(i)); }
       page.cleanup();
     }).catch(e => console.warn("page", i + 1, e));
   };
@@ -146,7 +214,9 @@ async function start() {
     for (const i of [...done.keys()]) if (Math.abs(i - cur) > 12) { done.delete(i); pages[i].innerHTML = `<span class="ph">${i + 1}</span>`; }
     for (const d of [0, 1, -1, 2, 3, -2, 4, 5]) render(cur + d);
   };
+  let lastCur = startAt;
   const show = cur => {
+    lastCur = cur;
     $("pnum").value = cur + 1; $("pbar").style.width = (100 * (cur + 1) / n) + "%";
     const p = load("mocthu.pos", {}); p[f] = { page: cur + 1, total: n, t: Date.now() }; save("mocthu.pos", p);
     around(cur);
@@ -158,11 +228,127 @@ async function start() {
   $("next").onclick = () => pf.flipNext();
   $("pnum").onchange = () => { const v = Math.min(Math.max(+$("pnum").value || 1, 1), n); pf.turnToPage(v - 1); show(v - 1); };
   document.addEventListener("keydown", e => {
-    if (e.target.tagName === "INPUT") return;
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") pf.flipNext();
     if (e.key === "ArrowLeft" || e.key === "PageUp") pf.flipPrev();
   });
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => location.reload(), 400); });
+
+  // ---- ghi chú ----
+  let pending = null;
+  // tỉ lệ 0..1 của từng dải chọn so với trang
+  const rectsOf = (range, pg) => {
+    const b = pg.getBoundingClientRect();
+    return [...range.getClientRects()].filter(r => r.width > 1 && r.height > 1).map(r => ({
+      x: (r.left - b.left) / b.width, y: (r.top - b.top) / b.height, w: r.width / b.width, h: r.height / b.height }));
+  };
+  // giữ nguyên vùng chọn khi bấm nút "+ Ghi chú"
+  $("pick").addEventListener("pointerdown", e => e.preventDefault());
+  $("book").addEventListener("pointerup", () => setTimeout(() => {
+    const sel = getSelection(), quote = sel.toString().trim();
+    pending = null; $("pick").hidden = true;
+    if (!quote || !sel.rangeCount) return;
+    const r = sel.getRangeAt(0);
+    const el = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement;
+    const pg = el?.closest(".pg");
+    if (!pg || !pg.dataset.i) return;
+    pending = { page: +pg.dataset.i + 1, quote: quote.slice(0, 2000), rects: rectsOf(r, pg) };
+    const b = r.getBoundingClientRect();
+    Object.assign($("pick").style, { left: b.right + "px", top: b.bottom + 6 + "px" });
+    $("pick").hidden = false;
+  }, 0));
+  $("pick").onclick = () => {
+    if (!pending) return;
+    $("dq").textContent = pending.quote.slice(0, 300);
+    $("dt").value = ""; $("pick").hidden = true; $("dlg").hidden = false; $("dt").focus();
+  };
+  $("dcancel").onclick = () => { pending = null; $("dlg").hidden = true; };
+  $("dsave").onclick = () => {
+    if (!pending) return;
+    const list = load("mocthu.notes", []);
+    list.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), f, ...pending,
+      text: $("dt").value.trim(), color: $("dc").value, t: Date.now() });
+    save("mocthu.notes", list);
+    pending = null; $("dlg").hidden = true; getSelection().removeAllRanges();
+    refreshHl(); renderList();
+  };
+
+  const renderList = () => {
+    const mine = notesOf(), box = $("plist");
+    box.replaceChildren();
+    if (!mine.length) box.insertAdjacentHTML("beforeend", `<p class="mute">Chưa có ghi chú cho sách này. Bôi chọn chữ trên trang rồi bấm "+ Ghi chú".</p>`);
+    for (const note of mine) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="hd"><span>Trang ${note.page}</span><span><button data-go>Đến</button><button data-del>Xóa</button></span></div>
+        <blockquote style="border-color:${COL_HEX[note.color] || COL_HEX.y}"></blockquote><p></p>`;
+      card.querySelector("blockquote").textContent = note.quote;
+      card.querySelector("p").textContent = note.text || "";
+      card.querySelector("[data-go]").onclick = () => { pf.turnToPage(note.page - 1); show(note.page - 1); };
+      card.querySelector("[data-del]").onclick = () => {
+        if (!confirm("Xóa ghi chú này?")) return;
+        save("mocthu.notes", load("mocthu.notes", []).filter(x => x.id !== note.id));
+        refreshHl(); renderList();
+      };
+      box.append(card);
+    }
+  };
+  $("bNotes").onclick = () => { $("panel").hidden = !$("panel").hidden; renderList(); };
+  $("pclose").onclick = () => { $("panel").hidden = true; };
+
+  $("bExp").onclick = () => {
+    const blob = new Blob([JSON.stringify({ app: "mocthu-notes", v: 1, notes: load("mocthu.notes", []) }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "ghi-chu-mocthu.json"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $("impf").onchange = async e => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    let incoming;
+    try { incoming = JSON.parse(await file.text()).notes; } catch { incoming = null; }
+    // file nhập vào không đáng tin: chỉ nhận ghi chú đúng cấu trúc
+    const ok = x => x && typeof x.id === "string" && typeof x.f === "string" && Number.isInteger(x.page) && COL[x.color]
+      && Array.isArray(x.rects) && x.rects.every(r => [r.x, r.y, r.w, r.h].every(Number.isFinite));
+    if (!Array.isArray(incoming)) return alert("File không đúng định dạng ghi chú.");
+    const cur = load("mocthu.notes", []), ids = new Set(cur.map(x => x.id));
+    const add = incoming.filter(x => ok(x) && !ids.has(x.id));
+    save("mocthu.notes", [...cur, ...add]);
+    alert(`Đã nhập ${add.length} ghi chú mới.`);
+    refreshHl(); renderList();
+  };
+
+  $("bImg").onclick = () => {
+    const c = pages[lastCur]?.querySelector("canvas");
+    if (!c) return alert("Trang này chưa tải xong, thử lại sau giây lát.");
+    const a = document.createElement("a");
+    a.href = c.toDataURL("image/png"); a.download = `${name}-trang-${lastCur + 1}.png`; a.click();
+  };
+
+  $("bPdf").onclick = () => {
+    const mine = notesOf();
+    if (!mine.length) return alert("Sách này chưa có ghi chú.");
+    const toc = mine.map(x => `<li>Trang ${x.page}: ${esc(x.quote.slice(0, 80))}${x.quote.length > 80 ? "…" : ""}</li>`).join("");
+    const body = mine.map(x => `<div class="n"><div class="p">Trang ${x.page}</div>
+      <blockquote style="border-color:${COL_HEX[x.color] || COL_HEX.y}">${esc(x.quote)}</blockquote>${x.text ? `<p class="t">${esc(x.text)}</p>` : ""}</div>`).join("");
+    const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Ghi chú · ${esc(name)}</title><style>
+      body{font:12pt/1.55 Georgia,"Times New Roman",serif;color:#222;max-width:680px;margin:0 auto;padding:24px}
+      h1{font-size:22pt;margin:0 0 4px} .meta{color:#777;font-size:10pt;margin-bottom:20px}
+      h2{font-size:14pt;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:26px}
+      ul{padding-left:18px;font-size:10.5pt} .n{margin:14px 0;page-break-inside:avoid}
+      .p{font:bold 10pt system-ui,sans-serif;color:#8a4a2f}
+      blockquote{margin:6px 0;padding:4px 10px;border-left:4px solid;font-style:italic;background:#faf7f2}
+      .t{margin:4px 0 0;white-space:pre-wrap}
+      @media print{body{padding:0}}</style></head><body>
+      <h1>${esc(name)}</h1><div class="meta">Ghi chú cá nhân · xuất ngày ${new Date().toLocaleDateString("vi-VN")} · ${mine.length} ghi chú</div>
+      <h2>Mục lục</h2><ul>${toc}</ul><h2>Ghi chú</h2>${body}</body></html>`;
+    const w2 = open("", "_blank");
+    if (!w2) return alert("Trình duyệt đang chặn cửa sổ mới. Cho phép pop-up cho trang này rồi thử lại.");
+    w2.document.open(); w2.document.write(html); w2.document.close();
+    setTimeout(() => w2.print(), 300);
+  };
+  for (const id of ["bNotes", "bImg", "bPdf"]) $(id).hidden = false;
 }
 </script>
 </body>
