@@ -131,16 +131,16 @@ aside .nav{position:relative;z-index:1}
 /* landing page */
 .land-theme{position:fixed;bottom:14px;right:18px;z-index:6}
 /* Sương mai landing: painting, one button, then the shelves */
-#land.mist{overflow:hidden}#land.mist *{font-variant-numeric:lining-nums!important}
+#land.mist{overflow:hidden;--ink:#4a3a34;--mute:#6b4c40;--btn:#6b4c40;--acc:#6b4c40}#land.mist *{font-variant-numeric:lining-nums!important}
 .m-hero{position:absolute;inset:0;overflow:auto;background:var(--bg)}
 .m-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform-origin:68% 52%;transition:transform 1.5s cubic-bezier(.5,0,.2,1),filter 1.5s}
 .m-copy{position:relative;padding:12vh 0 0 5vw;max-width:520px;transition:opacity .5s,transform .7s}
 #land.mist .m-eye{font:400 18px/1.5 "PF",serif;margin:0;color:var(--mute)}
 #land.mist h1{font:600 clamp(48px,7vw,86px)/1.15 "PF",serif;letter-spacing:0;margin:8px 0 12px}
-#land.mist h1 em{display:block;color:#8a6a34;font-weight:500;padding-left:.5em}
+#land.mist h1 em{display:block;color:#8a6343;font-weight:500;padding-left:.5em}
 #land.mist .m-lead{font:400 18px/1.55 "PF",serif;color:var(--ink);max-width:380px;margin:0 0 26px}
-.m-go{font:600 19px "PF",serif;color:#fff;background:#676145;border:0;border-radius:99px;padding:15px 30px;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.m-go:hover{transform:translateY(-2px);box-shadow:0 10px 24px #6761454d}
+.m-go{font:600 19px "PF",serif;color:#fbf7f4;background:#6b4c40;border:0;border-radius:99px;padding:15px 30px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.m-go:hover{transform:translateY(-2px);box-shadow:0 10px 24px #6b4c404d}
 .m-veil{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 68% 52%,#fff 0,#fbf7f4 70%);transition:opacity .7s .55s}
 #land.go .m-art{transform:scale(1.55);filter:blur(5px)}#land.go .m-copy{opacity:0;transform:translateX(-40px)}#land.go .m-veil{opacity:1}
 .m-shelves{position:absolute;inset:0;overflow:auto;visibility:hidden;opacity:0;transition:opacity .5s;background:var(--bg);padding:56px 20px 60px;text-align:center}
