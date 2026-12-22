@@ -131,6 +131,10 @@ body.collapsed aside{visibility:hidden;padding:0}
   .cover{font-size:8.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.card-n{background:#fdfbf7;border-radius:12px;padding:14px 18px;margin-top:10px}
+.card-n blockquote{margin:0 0 6px;font:italic 15px/1.5 var(--serif);border-left:3px solid var(--acc);padding-left:10px}
+.card-n p{margin:4px 0}
+.card-n .m{font-size:12.5px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -165,6 +169,11 @@ body.collapsed aside{visibility:hidden;padding:0}
       <div class="sec-h"><div><div class="eyebrow">Mở gần đây</div><h2>Tiếp tục hành trình</h2></div></div>
       <div class="cont" id="cont"></div>
     </section>
+    <section id="review-sec" hidden>
+      <div class="sec-h"><div><div class="eyebrow">Ôn lại</div><h2>Ghi chú cũ</h2></div><div class="tools"><button class="btn" id="rnew">Xem bộ khác</button><button class="btn" id="rhide">Ẩn mục này</button></div></div>
+      <div id="review"></div>
+    </section>
+    <button class="btn" id="rshow" hidden>Hiện mục Ôn lại</button>
     <section>
       <div class="sec-h"><div><div class="eyebrow">Tiến độ</div><h2>Hành trình đọc của bạn</h2></div><button class="btn dark" id="go">Vào thư viện ›</button></div>
       <div class="kpis" id="kpis"></div>
@@ -299,7 +308,18 @@ function card(b, w) {
 }
 const wrapRows = (rows, w) => mode === "list" ? `<ul class="list">${rows.map(b => card(b, w)).join("")}</ul>` : `<div class="grid">${rows.map(b => card(b, w)).join("")}</div>`;
 // overview: progress comes from the reader's saved page and notes in this browser
+function review() {
+  const hide = localStorage.getItem("mocthu.hideReview") === "1";
+  let notes = []; try { notes = JSON.parse(localStorage.getItem("mocthu.notes")) || []; } catch {}
+  notes = notes.filter(n => byPath.has(n.f));
+  $("review-sec").hidden = hide || !notes.length; $("rshow").hidden = !hide;
+  $("review").innerHTML = [...notes].sort(() => Math.random() - 0.5).slice(0, 5).map(n => { const b = byPath.get(n.f); return `<div class="card-n"><blockquote>${esc((n.quote || "").slice(0, 200))}</blockquote>${n.text ? `<p>${esc(n.text)}</p>` : ""}<div class="m"><a ${link(b)} data-p="${esc(b.path)}">${esc(b.title)}</a> · Trang ${n.page}</div></div>`; }).join("");
+}
+$("rnew").onclick = review;
+$("rhide").onclick = () => { localStorage.setItem("mocthu.hideReview", "1"); review(); };
+$("rshow").onclick = () => { localStorage.removeItem("mocthu.hideReview"); review(); };
 function home() {
+  review();
   const pos = POS(), notes = (() => { try { return JSON.parse(localStorage.getItem("mocthu.notes")) || []; } catch { return []; } })();
   const frac = b => { const p = pos[b.path]; return p && p.total ? Math.min(p.page / p.total, 1) : 0; };
   const done = b => { const p = pos[b.path]; return !!p && p.page >= p.total - 1 && p.page > 1; };  // two-page view stops one short
