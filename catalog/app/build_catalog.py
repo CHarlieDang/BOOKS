@@ -15,6 +15,7 @@ TOPIC_VI = {
     "09.Security": "Bảo mật", "10.Brain-Mind-Causality": "Não bộ, trí tuệ, nhân quả",
     "11.Data-Analysis-SQL": "Phân tích dữ liệu & SQL", "12.Software-Engineering": "Kỹ nghệ phần mềm",
     "13.Computer-Vision-Audio": "Thị giác máy tính & Âm thanh", "14.Robotics": "Robotics",
+    "15.Chinese_Chess": "Cờ tướng",
 }
 
 def pages(p):
@@ -68,7 +69,7 @@ for p in sorted(ROOT.rglob("*.pdf")):
     sub = "/".join(rel.parts[1:-1])
     title, author, ed, pub, year, kind = parse(p.stem, str(rel.parent))
     rows.append(dict(title=title, author=author, edition=ed, publisher=pub, year=year, kind=kind,
-                     topic=top, topic_vi=TOPIC_VI.get(top, top.split(".", 1)[1].replace("-", " ")), sub=sub,
+                     topic=top, topic_vi=TOPIC_VI.get(top, top.split(".", 1)[1].replace("-", " ").replace("_", " ")), sub=sub,
                      path=rel.as_posix(), mb=round(st.st_size / 2**20, 1), pages=n))
 rows.sort(key=lambda r: (r["topic"], r["sub"], r["kind"] != "Sách", r["title"].lower()))
 assert len(rows) > 0 and all(r["title"] for r in rows), "Không tìm thấy sách nào - kiểm tra lại thư mục"
