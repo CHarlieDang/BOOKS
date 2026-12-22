@@ -48,7 +48,7 @@ BOOKS_SHELVES/
 ## Danh sách sách
 
 <!-- BOOK-LIST:START -->
-_Tự động cập nhật: 169 sách, 26 slide._
+_Tự động cập nhật: 176 sách, 26 slide._
 
 | Chủ đề | Thư mục | Số file |
 |---|---|---:|
@@ -66,6 +66,7 @@ _Tự động cập nhật: 169 sách, 26 slide._
 | Kỹ nghệ phần mềm | [`12.Software-Engineering`](12.Software-Engineering/) | 7 |
 | Thị giác máy tính & Âm thanh | [`13.Computer-Vision-Audio`](13.Computer-Vision-Audio/) | 14 |
 | Robotics | [`14.Robotics`](14.Robotics/) | 4 |
+| Chinese_Chess | [`15.Chinese_Chess`](15.Chinese_Chess/) | 7 |
 
 ### 01 · AI tổng quan
 - [Algorithms for Decision Making](01.AI-General/Algorithms%20for%20Decision%20Making%20-%20Kochenderfer%2C%20Wheeler%2C%20Wray.pdf) — Kochenderfer, Wheeler, Wray · 690 trang
@@ -331,4 +332,13 @@ _Tự động cập nhật: 169 sách, 26 slide._
 - [Robotics](14.Robotics/Robotics%20%28Springer%202009%29.pdf) — Springer 2009 · 644 trang
 - [Robotics Vision and Control](14.Robotics/Robotics%20Vision%20and%20Control%20%281st%20Ed%2C%20Springer%202011%29.pdf) — bản 1st · Springer 2011 · 572 trang
 - [Robotics Vision and Control](14.Robotics/Robotics%20Vision%20and%20Control%20%282nd%20Ed%2C%20Springer%202017%29.pdf) — bản 2nd · Springer 2017 · 697 trang
+
+### 15 · Chinese_Chess
+- [2017 - co tuong nhap mon](15.Chinese_Chess/2017%20-%20co%20tuong%20nhap%20mon%20-%20shopcotuong.com.pdf) — shopcotuong.com · 198 trang
+- [Co The chon loc Tap1 (Tap chi Nguoi Choi Co) (Bigkool.net)](15.Chinese_Chess/Co%20The%20chon%20loc%20Tap1%20%28Tap%20chi%20Nguoi%20Choi%20Co%29%20%28Bigkool.net%29.pdf) — 108 trang
+- [Co The chon loc Tap2 (106 Co The Bach Cuc Tuong Ky) (Bigkool.net.net)](15.Chinese_Chess/Co%20The%20chon%20loc%20Tap2%20%28106%20Co%20The%20Bach%20Cuc%20Tuong%20Ky%29%20%28Bigkool.net.net%29.pdf) — 110 trang
+- [Mai Hoa Pho (Vuong Tai Viet](15.Chinese_Chess/Mai%20Hoa%20Pho%20%28Vuong%20Tai%20Viet%20-%2072%20trang%20%28ban%20dep%29%29%20%28bigkool.net%29.pdf) — 72 trang (ban dep)) (bigkool.net) · 72 trang
+- [Mai Hoa Pho va Phan Mai Hoa (Vuong Tai Viet – Ba Kiet Nhan) (Bigkool.net)](15.Chinese_Chess/Mai%20Hoa%20Pho%20va%20Phan%20Mai%20Hoa%20%28Vuong%20Tai%20Viet%20%E2%80%93%20Ba%20Kiet%20Nhan%29%20%28Bigkool.net%29.pdf) — 88 trang
+- [Phan Mai Hoa Pho Full (Ba Kiet Nhan](15.Chinese_Chess/Phan%20Mai%20Hoa%20Pho%20Full%20%28Ba%20Kiet%20Nhan%20-%20dich%20Vu%20Van%20Kien%29%20%28Bigkool.net%29.pdf) — dich Vu Van Kien) (Bigkool.net) · 7 trang
+- [Quat Trung Bi Full (Chu Tan Trinh 1632) (Bigkool.net)](15.Chinese_Chess/Quat%20Trung%20Bi%20Full%20%28Chu%20Tan%20Trinh%201632%29%20%28Bigkool.net%29.pdf) — 190 trang
 <!-- BOOK-LIST:END -->
