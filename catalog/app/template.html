@@ -236,7 +236,8 @@ body.truc .book:nth-child(4n) .cover,body.truc li:nth-child(4n) .cover{--bgc:#7e
 .search{min-width:0}.search input{min-width:0;width:100%}
 /* bát quái đồ */
 body[class]{--yin:var(--ink);--yang:var(--field)}
-.hero>div:first-child{flex:1}
+.hero{flex-wrap:wrap}.hero>div:first-child{flex:1 1 520px}
+@media(max-width:860px){.hero>div:first-child{flex:none}}
 .bagua{width:132px;height:132px;flex:0 0 auto;align-self:center;color:var(--gold);filter:drop-shadow(0 4px 10px #0002)}
 @media(max-width:860px){.bagua{width:104px;height:104px;align-self:flex-start}}
 /* ===== chữ đậm và nét rõ để đỡ mỏi mắt ===== */
