@@ -183,6 +183,7 @@ body.collapsed aside{visibility:hidden;padding:0}
             <option value="topic">⇅ Theo chủ đề</option><option value="title">⇅ Tên A→Z</option>
             <option value="pages">⇅ Mỏng → dày</option><option value="year">⇅ Mới nhất</option>
           </select>
+          <select class="btn" id="stat" aria-label="Lọc theo trạng thái"><option value="">Mọi trạng thái</option><option value="new">Chưa đọc</option><option value="reading">Đang đọc</option><option value="done">Đã đọc xong</option></select>
           <div class="seg"><button data-mode="grid" aria-pressed="true" aria-label="Dạng lưới" title="Dạng lưới">▦</button><button data-mode="list" aria-pressed="false" aria-label="Dạng danh sách" title="Dạng danh sách">☰</button></div>
         </div>
       </div>
@@ -318,12 +319,14 @@ function home() {
 const goLib = () => document.querySelector("aside [data-view=all]").click();
 $("go").onclick = goLib;
 addEventListener("pageshow", e => { if (e.persisted) { side(); cont(); home(); } });
+const stat = (b, pos) => { const p = pos[b.path]; return !p ? "new" : p.page >= p.total - 1 && p.page > 1 ? "done" : "reading"; };  // same rule as the overview
 function render() {
   $("home").hidden = view !== "home"; $("lib").hidden = view === "home";
   if (view === "home") return home();
   const w = fold($("q").value).split(/\s+/).filter(Boolean), sort = $("sort").value;
   let rows = view === "recent" ? recent().map(p => byPath.get(p)).filter(Boolean) : BOOKS;
-  rows = rows.filter(b => (!topic || b.topic === topic) && !($("noslide").checked && b.kind !== "Sách") && w.every(x => b.key.includes(x)));
+  const pos = POS(), st = $("stat").value;
+  rows = rows.filter(b => (!st || stat(b, pos) === st) && (!topic || b.topic === topic) && !($("noslide").checked && b.kind !== "Sách") && w.every(x => b.key.includes(x)));
   const by = {title: (a, b) => a.title.localeCompare(b.title, "vi"), pages: (a, b) => (a.pages || 1e9) - (b.pages || 1e9), year: (a, b) => (b.year || 0) - (a.year || 0)}[sort];
   if (by) rows = [...rows].sort(by);
   $("count-b").textContent = rows.length;
@@ -335,7 +338,7 @@ function render() {
   $("list").innerHTML = [...g].map(([k, bs]) => `<div class="group">${esc(k)} · ${bs.length}</div>${wrapRows(bs, w)}`).join("");
 }
 $("q").oninput = () => view === "home" ? goLib() : render();
-$("sort").onchange = $("noslide").onchange = render;
+$("sort").onchange = $("noslide").onchange = $("stat").onchange = render;
 document.addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); } });
 $("tip").hidden = READ;
 side(); cont(); render();
