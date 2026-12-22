@@ -5,17 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tàng Thư Các · Kệ sách</title>
 <style>
-/* brown and beige, macOS layout; text never under 13px except inside cover thumbnails */
-:root{--bg:#f9f2e4;--panel:#f0e2cd;--ink:#4a3a34;--mute:#77574a;--line:#e3d0b6;--btn:#77574a;--on-btn:#fff;--acc:#77574a;--side:#ebd7be;--side-mute:#6b4c40;--side-hi:#d0ae92;--field:#fff8ec;
+/* hai chế độ tu tiên: Trầm Mộc (mặc định) và Trúc Giản; chữ không nhỏ hơn 13px trừ trong bìa sách */
+:root{--bg:#f5e9d3;--panel:#ecdabb;--ink:#2a1b12;--mute:#553a29;--line:#b8965f;--btn:#6a3f28;--on-btn:#fdf3df;--acc:#6a3f28;--side:#3a2419;--side-mute:#6e4f3c;--side-hi:#d0ae92;--gold:#b08a45;--field:#fff6e4;
   --font:-apple-system,"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif}
-body.dark{--bg:#2b221f;--panel:#3b2f2a;--ink:#f9f2e4;--mute:#d0ae92;--line:#4a3a34;--btn:#d0ae92;--on-btn:#2b221f;--acc:#d0ae92;--side:#362b27;--side-mute:#d0ae92;--side-hi:#5c473e;--field:#2b221f;color-scheme:dark}
+body.truc{--bg:#f3f1e4;--panel:#e6e9d6;--ink:#1b2619;--mute:#3c4c36;--line:#98a878;--btn:#3f6650;--on-btn:#fff;--acc:#3f6650;--side:#e5d9b4;--gold:#9a8a4c;--field:#fdfcf4}
 @font-face{font-family:"PF";font-weight:400;font-style:normal;font-display:swap;src:url("app/lib/playfair/400.ttf")}
 @font-face{font-family:"PF";font-weight:600;font-style:normal;font-display:swap;src:url("app/lib/playfair/600.ttf")}
 @font-face{font-family:"PF";font-weight:500;font-style:italic;font-display:swap;src:url("app/lib/playfair/500i.ttf")}
-body.mist{--bg:#fbf7f4;--panel:#f3ebe5;--ink:#3a3734;--mute:#6c665f;--line:#e6d8c6;--btn:#676145;--on-btn:#fff;--acc:#676145;--side:#f4e6dc;--side-mute:#6c665f;--side-hi:#efdccd;--field:#fffdfb}
-body.mist :is(h1,h2,.brand){font-family:"PF",serif;font-weight:600;letter-spacing:0;font-variant-numeric:lining-nums}
-/* mist sidebar: solid brown with beige text so it stands apart from the ivory library */
-body.mist aside{--ink:#f9f2e4;--side:#6b4c40;--side-mute:#ebd7be;--side-hi:#85604f;--line:#8a6a58;--panel:#77574a;--acc:#ebd7be;background:var(--side);border-color:var(--side)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -182,66 +178,145 @@ body.collapsed aside{visibility:hidden;padding:0;margin:0;border:0}
 }
 @media (prefers-reduced-transparency:reduce){aside,.top{background:var(--side);backdrop-filter:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== chung ===== */
+body[class] :is(h1,h2,h3,.brand,.group,.side-h,.kpis b,.stats b,.realm b){font-family:"PF",serif;letter-spacing:0!important;text-transform:none;font-variant-numeric:lining-nums}
+body[class] .side-h{font-size:16px}
+body[class] .group{font-size:18px;display:flex;align-items:center;gap:12px}
+body[class] .group::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.cover .t{font-family:"PF",serif}
+.grid .cover{padding-left:2.4em}
+/* gáy đóng chỉ như cổ thư */
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.15em;border-right:1px solid color-mix(in srgb,var(--fg) 55%,transparent);
+  background:repeating-linear-gradient(180deg,transparent 0 3.6em,color-mix(in srgb,var(--fg) 70%,transparent) 3.6em 3.75em)}
+/* cảnh giới */
+.realm{margin:26px 0 0;border:1px solid var(--gold);border-radius:14px;padding:18px 22px;background:var(--panel);display:flex;gap:20px;align-items:center;box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px color-mix(in srgb,var(--gold) 55%,transparent)}
+.realm .orb{width:86px;height:86px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font:600 34px "PF",serif;color:var(--on-btn);background:radial-gradient(circle at 35% 30%,var(--gold),var(--btn) 70%);box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--gold)}
+.realm .info{flex:1;min-width:0}
+.realm b{font-size:26px;display:block}
+.realm .m{color:var(--mute);font-size:15px}
+.ladder{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ladder span{font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.ladder span.on{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+.seal{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:9px;background:#9d2f22;color:#fbf0e4;font:600 34px/1 serif;box-shadow:inset 0 0 0 3px #9d2f22,inset 0 0 0 4px #fbf0e4aa}
+#land .seal{margin:0 0 18px}
+
+/* ===== Bản 1: Trầm Mộc Đồng Cổ ===== */
+body.moc{background:radial-gradient(900px 500px at 75% -5%,#fff4d6,transparent 70%),var(--bg) fixed}
+body.moc aside{--ink:#f8e9c8;--side-mute:#d8bd8a;--side-hi:#6a432c;--line:#8a6a3c;--panel:#54362a;--acc:#e0bd74;
+  background:repeating-linear-gradient(90deg,#00000000 0 38px,#00000030 38px 40px),linear-gradient(180deg,#46291b,#2f1d14);border:2px solid #b08a45;box-shadow:inset 0 0 0 3px #2f1d14,inset 0 0 0 4px #b08a4588}
+body.moc .brand{color:#f0d294;font-size:21px}
+body.moc .side-h{color:#e0bd74;text-align:center;border-block:1px solid #b08a4566;padding:6px;margin:10px 0 4px}
+body.moc h2{background:linear-gradient(180deg,#6a432c,#4a2c1d);color:#f6dfa9;border:2px solid #b08a45;border-radius:6px;padding:4px 22px;display:inline-flex;box-shadow:0 4px 10px #3b2a2033}
+body.moc h2 .badge{background:#f6dfa9;color:#3b2a20}
+/* kệ gỗ dưới mỗi hàng sách */
+body.moc .grid{row-gap:34px}
+body.moc .grid .book{position:relative}
+body.moc .grid .cover::after{content:"";position:absolute;inset:6px 6px 6px calc(1.15em + 6px);border:1px solid #b08a4577;pointer-events:none}
+body.moc .grid .book::before{content:"";position:absolute;left:-9px;right:-9px;top:calc((100% - 0px));height:0;border-top:7px solid #7a5235;border-bottom:3px solid #4a2c1d;top:auto;bottom:-16px}
+
+/* ===== Bản 2: Trúc Giản Ngọc Thư ===== */
+body.truc aside{--ink:#2e3a2c;--side-mute:#4f5c44;--side-hi:#c5d3b4;--line:#b7a874;--panel:#d9cc9f;
+  background:repeating-linear-gradient(90deg,#efe4c0 0 24px,#d7c794 24px 25px,#f6edce 25px 27px);border:0;border-radius:6px;border-block:8px double #7b6a35}
+body.truc .top{background:#f3f1e4e6}
+body.truc h2{border-left:8px solid #5f8f74;padding-left:14px}
+body.truc .realm{border-radius:6px;border-block:6px double var(--gold)}
+body.truc .grid .cover{border-radius:4px;box-shadow:0 0 0 1px #9a8a4c,0 6px 14px #2e3a2c2e}
+body.truc :is(.cont,.kpis div,.prg button){border-radius:4px;border-top:3px solid #7ea48a}
+
+/* màu bìa riêng cho từng bản */
+body.moc .book:nth-child(4n+1) .cover,body.moc li:nth-child(4n+1) .cover{--bgc:#5a3424!important;--fg:#f3dcae!important}
+body.moc .book:nth-child(4n+2) .cover,body.moc li:nth-child(4n+2) .cover{--bgc:#27364a!important;--fg:#ecd9ac!important}
+body.moc .book:nth-child(4n+3) .cover,body.moc li:nth-child(4n+3) .cover{--bgc:#d9c08f!important;--fg:#3b2a20!important}
+body.moc .book:nth-child(4n) .cover,body.moc li:nth-child(4n) .cover{--bgc:#6e2a23!important;--fg:#f3dcae!important}
+body.truc .book:nth-child(4n+1) .cover,body.truc li:nth-child(4n+1) .cover{--bgc:#3f6650!important;--fg:#f4f1de!important}
+body.truc .book:nth-child(4n+2) .cover,body.truc li:nth-child(4n+2) .cover{--bgc:#dfe8d5!important;--fg:#2e3a2c!important}
+body.truc .book:nth-child(4n+3) .cover,body.truc li:nth-child(4n+3) .cover{--bgc:#d8c48d!important;--fg:#3a3320!important}
+body.truc .book:nth-child(4n) .cover,body.truc li:nth-child(4n) .cover{--bgc:#7ea48a!important;--fg:#15241a!important}
+
+.search{min-width:0}.search input{min-width:0;width:100%}
+/* bát quái đồ */
+body[class]{--yin:var(--ink);--yang:var(--field)}
+.hero{flex-wrap:wrap}.hero>div:first-child{flex:1 1 520px}
+@media(max-width:860px){.hero>div:first-child{flex:none}}
+.bagua{width:132px;height:132px;flex:0 0 auto;align-self:center;color:var(--gold);filter:drop-shadow(0 4px 10px #0002)}
+@media(max-width:860px){.bagua{width:104px;height:104px;align-self:flex-start}}
+/* ===== chữ đậm và nét rõ để đỡ mỏi mắt ===== */
+body[class]{font-weight:500}
+body.moc aside{--ink:#fff3d6;--side-mute:#ecd3a2;--line:#b08a45}
+body.truc aside{--ink:#1b2619;--side-mute:#35422b;--line:#8a7a3e}
+body[class] :is(.nav,.tab,.btn,.sub,.tip,.m,.count,.rp,.chk,.pill,.ladder span,.card-n p,blockquote,input,select){font-weight:500}
+body[class] :is(.nav[aria-pressed=true],.tab[aria-pressed=true],.book .cap,.list b,.card-n a){font-weight:700}
+body[class] :is(.stats span,.kpis span,.prg small,.book .m,.list .m){font-size:15px}
+body[class] .ladder span{font-size:14px;border-width:1.5px}
+body[class] .ti{stroke-width:2.1}
+body[class] :is(.bar,.bar2,.bar i,.bar2 i){height:7px}
+body[class] :is(.hero,.tabs,.top,.list li a){border-bottom-width:2px}
+body[class] :is(.stats,.prg button){border-width:2px}
+body[class] .stats{border-width:0 0 0 2px}
+body[class] .realm{border-width:2px}
+body[class] .group::after{height:2px}
+@media(max-width:860px){body[class] .stats{border-left-width:0}.realm{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
-<body>
+<body class="moc">
 <dialog id="setbox" aria-labelledby="set-h"><h2 id="set-h">Cài đặt</h2><p>Chế độ màu</p><div class="modes"></div><form method="dialog"><button class="btn dark">Xong</button></form></dialog>
 <div id="land" role="dialog" aria-modal="true" aria-labelledby="land-h" hidden></div>
 <div class="app">
 <aside>
   <i id="pill"></i>
   <div class="brand"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="3" width="3" height="14" rx="1"/><rect x="7" y="5" width="3" height="12" rx="1"/><rect x="12" y="2" width="3" height="15" rx="1" transform="rotate(-8 13 10)"/></svg>Tàng Thư Các</div>
-  <button class="nav" data-view="home" aria-pressed="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg> Tổng quan</button>
-  <button class="nav" data-view="all" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15 5l4-1 3 15-4 1z"/></svg> Thư viện <span class="n" id="n-all"></span></button>
-  <button class="nav" data-view="recent" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Mở gần đây <span class="n" id="n-recent"></span></button>
-  <div class="side-h">Chủ đề</div>
+  <button class="nav" data-view="home" aria-pressed="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg> Động Phủ</button>
+  <button class="nav" data-view="all" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15 5l4-1 3 15-4 1z"/></svg> Vạn Quyển Lâu <span class="n" id="n-all"></span></button>
+  <button class="nav" data-view="recent" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Vừa tham ngộ <span class="n" id="n-recent"></span></button>
+  <div class="side-h">Các điện</div>
   <div id="side-topics"></div>
   <button class="btn" id="settings" aria-haspopup="dialog" style="width:100%;margin:6px 0;flex-shrink:0"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg> Cài đặt</button>
-  <div class="goal"><b>ĐÃ MỞ</b> <span id="g-txt"></span><div class="bar"><i id="g-bar"></i></div>Số sách anh đã mở trên trang này</div>
+  <div class="goal"><b>Đã khai mở</b> <span id="g-txt"></span><div class="bar"><i id="g-bar"></i></div>Số bí tịch đạo hữu đã mở</div>
 </aside>
 <main>
   <div class="top">
-    <button class="btn menu" id="menu" aria-label="Ẩn/hiện cột chủ đề" title="Ẩn/hiện cột chủ đề"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <label class="search"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" type="search" aria-label="Tìm sách" placeholder="Tìm theo tên sách, tác giả, chủ đề…"><kbd>/</kbd></label>
+    <button class="btn menu" id="menu" aria-label="Ẩn/hiện cột các điện" title="Ẩn/hiện cột các điện"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <label class="search"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" type="search" aria-label="Tìm sách" placeholder="Tra cứu bí tịch, tác giả, điện…"><kbd>/</kbd></label>
   </div>
   <div class="wrap">
     <div id="home">
     <div class="hero">
       <div>
         <h1 id="hello"></h1>
-        <p class="sub">Mỗi trang sách là một hành trình mới. Hôm nay bạn muốn đọc gì?</p>
+        <p class="sub">Mỗi trang sách là một bước tu hành. Hôm nay đạo hữu muốn tham ngộ gì?</p>
         <p class="tip" id="tip" hidden>Mẹo: bấm đúp <b>catalog\Mo-ke-sach.bat</b> để đọc sách dạng lật trang ngay trên trang này.</p>
       </div>
       <div class="stats" id="stats"></div>
     </div>
+    <div id="realm"></div>
     <section id="cont-sec" hidden>
-      <div class="sec-h"><div><h2>Tiếp tục hành trình</h2></div></div>
+      <div class="sec-h"><div><h2>Tiếp tục tu luyện</h2></div></div>
       <div class="cont" id="cont"></div>
     </section>
     <section id="review-sec" hidden>
-      <div class="sec-h"><div><h2>Ghi chú cũ</h2></div><div class="tools"><button class="btn" id="rnew">Xem bộ khác</button><button class="btn" id="rhide">Ẩn mục này</button></div></div>
+      <div class="sec-h"><div><h2>Bế quan ôn luyện</h2></div><div class="tools"><button class="btn" id="rnew">Xem bộ khác</button><button class="btn" id="rhide">Ẩn mục này</button></div></div>
       <div id="review"></div>
     </section>
-    <button class="btn" id="rshow" hidden>Hiện mục Ôn lại</button>
+    <button class="btn" id="rshow" hidden>Hiện mục Bế quan ôn luyện</button>
     <section>
-      <div class="sec-h"><div><h2>Hành trình đọc của bạn</h2></div><button class="btn dark" id="go">Vào thư viện ›</button></div>
+      <div class="sec-h"><div><h2>Tu hành lục</h2></div><button class="btn dark" id="go">Vào Vạn Quyển Lâu ›</button></div>
       <div class="kpis" id="kpis"></div>
       <div id="reading"></div>
-      <div class="group">Tiến độ theo chủ đề</div>
+      <div class="group">Tiến cảnh từng điện</div>
       <div class="prg" id="prg"></div>
     </section>
     </div>
     <div id="lib" hidden>
     <section>
       <div class="sec-h">
-        <div><h2 id="lib-h">Thư viện của tôi <span class="badge" id="count-b"></span></h2></div>
+        <div><h2 id="lib-h">Vạn Quyển Lâu <span class="badge" id="count-b"></span></h2></div>
         <div class="tools">
           <label class="chk"><input type="checkbox" id="noslide"> Ẩn slide</label>
           <select class="btn" id="sort" aria-label="Sắp xếp">
             <option value="topic">⇅ Theo chủ đề</option><option value="title">⇅ Tên A→Z</option>
             <option value="pages">⇅ Mỏng → dày</option><option value="year">⇅ Mới nhất</option>
           </select>
-          <select class="btn" id="stat" aria-label="Lọc theo trạng thái"><option value="">Mọi trạng thái</option><option value="new">Chưa đọc</option><option value="reading">Đang đọc</option><option value="done">Đã đọc xong</option></select>
+          <select class="btn" id="stat" aria-label="Lọc theo trạng thái"><option value="">Mọi trạng thái</option><option value="new">Chưa khai mở</option><option value="reading">Đang tham ngộ</option><option value="done">Đã lĩnh hội</option></select>
           <div class="seg"><button data-mode="grid" aria-pressed="true" aria-label="Dạng lưới" title="Dạng lưới"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button><button data-mode="list" aria-pressed="false" aria-label="Dạng danh sách" title="Dạng danh sách"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg></button></div>
         </div>
       </div>
@@ -322,9 +397,9 @@ let topic = "", view = "home", mode = "grid";
 const topics = [...new Map(BOOKS.map(b => [b.topic, b.topic_vi])).entries()];
 const byPath = new Map(BOOKS.map(b => [b.path, b]));
 const hr = new Date().getHours();
-$("hello").textContent = (hr < 11 ? "Chào buổi sáng" : hr < 14 ? "Chào buổi trưa" : hr < 18 ? "Chào buổi chiều" : "Chào buổi tối") + ", Charlie.";
+$("hello").textContent = (hr < 11 ? "Chào buổi sáng" : hr < 14 ? "Chào buổi trưa" : hr < 18 ? "Chào buổi chiều" : "Chào buổi tối") + ", đạo hữu Charlie.";
 const nBooks = BOOKS.filter(b => b.kind === "Sách").length;
-$("stats").innerHTML = `<div><b>${nBooks}</b><span>cuốn sách</span></div><div><b>${BOOKS.length - nBooks}</b><span>bộ slide</span></div><div><b>${topics.length}</b><span>chủ đề</span></div>`;
+$("stats").innerHTML = `<div><b>${nBooks}</b><span>bí tịch</span></div><div><b>${BOOKS.length - nBooks}</b><span>ngọc giản (slide)</span></div><div><b>${topics.length}</b><span>điện</span></div>`;
 $("n-all").textContent = BOOKS.length;
 function side() {
   const r = recent().filter(p => byPath.has(p));
@@ -365,22 +440,20 @@ document.addEventListener("click", e => {
 // desktop: collapse the sidebar (remembered); phone: slide it in over the page
 const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 const narrow = () => matchMedia("(max-width:860px)").matches;
-// follow the system until the button is used; "mocthu.dark"="1" is a choice made with the old button
-const sysDark = matchMedia("(prefers-color-scheme: dark)");
-const MODES = { light: "Nâu be", dark: "Tối", mist: "Sương mai" };
-const theme = () => { const t = localStorage.getItem("mocthu.theme"); return MODES[t] ? t : localStorage.getItem("mocthu.dark") === "1" || sysDark.matches ? "dark" : "light"; };
+// giá trị cũ (light/dark/mist) rơi về Trầm Mộc
+const MODES = { moc: "Trầm Mộc", truc: "Trúc Giản" };
+const theme = () => localStorage.getItem("mocthu.theme") === "truc" ? "truc" : "moc";
 const paint = () => {
   const t = theme();
-  document.body.classList.toggle("dark", t === "dark"); document.body.classList.toggle("mist", t === "mist");
-  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === t));
+  Object.keys(MODES).forEach(k => document.body.classList.toggle(k, k === t));
+  document.querySelectorAll("[data-theme-set]").forEach(b => b.setAttribute("aria-pressed", b.dataset.themeSet === t));
 };
-document.querySelector(".modes").innerHTML = Object.entries(MODES).map(([k, v]) => `<button class="btn" data-mode="${k}">${v}</button>`).join("");
+document.querySelector(".modes").innerHTML = Object.entries(MODES).map(([k, v]) => `<button class="btn" data-theme-set="${k}">${v}</button>`).join("");
 $("settings").onclick = () => $("setbox").showModal();
 $("setbox").onclick = e => {
-  const m = e.target.closest("[data-mode]");
-  if (m) { try { localStorage.setItem("mocthu.theme", m.dataset.mode); } catch {} paint(); }
+  const m = e.target.closest("[data-theme-set]");
+  if (m) { try { localStorage.setItem("mocthu.theme", m.dataset.themeSet); } catch {} paint(); }
 };
-sysDark.addEventListener("change", paint);
 addEventListener("pageshow", paint);
 paint();
 if (localStorage.getItem("mocthu.collapsed") === "1") document.body.classList.add("collapsed");
@@ -407,19 +480,36 @@ function review() {
 $("rnew").onclick = review;
 $("rhide").onclick = () => { localStorage.setItem("mocthu.hideReview", "1"); review(); };
 $("rshow").onclick = () => { localStorage.removeItem("mocthu.hideReview"); review(); };
+// cảnh giới tính theo trang xa nhất đã đọc tới của từng cuốn, nên lật lại trang cũ không bị tụt
+const REALMS = [["Luyện Khí",0],["Trúc Cơ",300],["Kim Đan",1000],["Nguyên Anh",2500],["Hóa Thần",5000],["Luyện Hư",9000],["Hợp Thể",15000],["Đại Thừa",22000],["Độ Kiếp",30000]];
+function realm(pos) {
+  const n = Object.values(pos).reduce((s, p) => s + (p.max || p.page || 0), 0);
+  let i = REALMS.length - 1; while (n < REALMS[i][1]) i--;
+  const next = REALMS[i + 1], pct = next ? 100 * (n - REALMS[i][1]) / (next[1] - REALMS[i][1]) : 100;
+  $("realm").innerHTML = `<div class="realm"><div class="orb">${i + 1}</div><div class="info">
+    <span class="m">Cảnh giới hiện tại</span><b>${REALMS[i][0]}</b>
+    <div class="bar2" style="width:100%;margin:8px 0 6px"><i style="width:${pct}%"></i></div>
+    <span class="m">${n} trang đã tham ngộ${next ? ` · còn ${next[1] - n} trang nữa đột phá ${next[0]}` : ""}</span>
+    <div class="ladder">${REALMS.map(([r], k) => `<span class="${k === i ? "on" : ""}">${r}</span>`).join("")}</div></div></div>`;
+}
+// bát quái tiên thiên: Càn ở trên, thuận chiều kim đồng hồ; hào đầu nằm trong cùng (1 = dương, 0 = âm)
+const hao = ["111","011","010","001","000","100","101","110"].map((q, k) => `<path transform="rotate(${k * 45} 100 100)" d="${[...q].map((d, j) => d === "1" ? `M80 ${46 - j * 11}h40` : `M80 ${46 - j * 11}h16m8 0h16`).join("")}"/>`).join("");
+$("stats").insertAdjacentHTML("beforebegin", `<svg class="bagua" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true"><path d="M62.5 9.5h75L190.5 62.5v75L137.5 190.5h-75L9.5 137.5v-75z" stroke-width="2"/><circle cx="100" cy="100" r="44" stroke-width="1.5"/><g stroke-width="6">${hao}</g>
+  <g stroke="none"><circle cx="100" cy="100" r="36" fill="var(--yang)"/><path fill="var(--yin)" d="M100 64a36 36 0 0 1 0 72a18 18 0 0 1 0-36a18 18 0 0 0 0-36z"/><circle cx="100" cy="82" r="5.5" fill="var(--yin)"/><circle cx="100" cy="118" r="5.5" fill="var(--yang)"/></g><circle cx="100" cy="100" r="36" stroke-width="1.5"/></svg>`);
 function home() {
   review();
-  const pos = POS(), notes = (() => { try { return JSON.parse(localStorage.getItem("mocthu.notes")) || []; } catch { return []; } })();
+  const pos = POS(); realm(pos);
+  const notes = (() => { try { return JSON.parse(localStorage.getItem("mocthu.notes")) || []; } catch { return []; } })();
   const frac = b => { const p = pos[b.path]; return p && p.total ? Math.min(p.page / p.total, 1) : 0; };
   const done = b => { const p = pos[b.path]; return !!p && p.page >= p.total - 1 && p.page > 1; };  // two-page view stops one short
   const open = BOOKS.filter(b => pos[b.path]).sort((a, b) => pos[b.path].t - pos[a.path].t);
   const now = open.filter(b => !done(b));
-  $("kpis").innerHTML = [[now.length, "đang đọc"], [open.length - now.length, "đã đọc xong"],
-    [open.reduce((n, b) => n + (pos[b.path].page || 0), 0), "trang đã tới"], [notes.length, "ghi chú"]]
+  $("kpis").innerHTML = [[now.length, "đang tham ngộ"], [open.length - now.length, "đã lĩnh hội"],
+    [open.reduce((n, b) => n + (pos[b.path].page || 0), 0), "trang đã tới"], [notes.length, "tâm đắc"]]
     .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
-  $("reading").innerHTML = now.length ? `<div class="group">Đang đọc</div>${'<ul class="list">' + now.slice(0, 5).map(b =>
+  $("reading").innerHTML = now.length ? `<div class="group">Đang tham ngộ</div>${'<ul class="list">' + now.slice(0, 5).map(b =>
     `<li><a ${link(b)} data-p="${esc(b.path)}">${cover(b)}<div><b>${esc(b.title)}</b><div class="m">Trang ${pos[b.path].page} / ${pos[b.path].total} · ${Math.round(100 * frac(b))}%</div></div></a></li>`).join("")}</ul>`
-    : `<div class="empty">Chưa đọc dở cuốn nào. Mở một cuốn trong thư viện để bắt đầu.</div>`;
+    : `<div class="empty">Chưa tham ngộ dở cuốn nào. Mở một bí tịch trong Vạn Quyển Lâu để bắt đầu.</div>`;
   $("prg").innerHTML = topics.map(([t, vi]) => {
     const bs = BOOKS.filter(b => b.topic === t), pct = 100 * bs.reduce((n, b) => n + frac(b), 0) / bs.length;
     return `<button data-topic="${t}"><b>${esc(vi)}</b><span class="bar2"><i style="width:${pct}%"></i></span><small>${pct && pct < 10 ? pct.toFixed(1) : Math.round(pct)}% · đã mở ${bs.filter(b => pos[b.path]).length}/${bs.length} · xong ${bs.filter(done).length}</small></button>`;
@@ -439,8 +529,8 @@ function render() {
   const by = {title: (a, b) => a.title.localeCompare(b.title, "vi"), pages: (a, b) => (a.pages || 1e9) - (b.pages || 1e9), year: (a, b) => (b.year || 0) - (a.year || 0)}[sort];
   if (by) rows = [...rows].sort(by);
   $("count-b").textContent = rows.length;
-  $("count").textContent = view === "recent" ? "Sách anh đã mở từ trang này, mới nhất trước" : `${rows.length} kết quả`;
-  if (!rows.length) { $("list").innerHTML = `<div class="empty">${view === "recent" ? "Chưa mở cuốn nào. Bấm vào một cuốn sách để bắt đầu." : "Không tìm thấy. Thử từ khóa khác?"}</div>`; return; }
+  $("count").textContent = view === "recent" ? "Bí tịch đạo hữu vừa mở, mới nhất trước" : `${rows.length} kết quả`;
+  if (!rows.length) { $("list").innerHTML = `<div class="empty">${view === "recent" ? "Chưa mở cuốn nào. Bấm vào một bí tịch để bắt đầu." : "Không tìm thấy. Thử từ khóa khác?"}</div>`; return; }
   if (sort !== "topic" || view === "recent") { $("list").innerHTML = wrapRows(rows, w); return; }
   const g = new Map();
   rows.forEach(b => { const k = b.topic_vi + (b.sub ? " › " + b.sub : ""); (g.get(k) || g.set(k, []).get(k)).push(b); });
@@ -477,18 +567,18 @@ function closeLand() { clearTimeout(landTimer); $("land").hidden = true; app.ine
 function openLand() {
   const pos = POS();
   const next = BOOKS.filter(b => pos[b.path] && stat(b, pos) === "reading").sort((a, b) => pos[b.path].t - pos[a.path].t)[0];
-  const lead = `${BOOKS.length} tài liệu trong ${topics.length} kho sách. Đọc, ghi chú và theo dõi tiến độ ngay trên máy của bạn.`;
-  const resume = next ? `<a class="btn" ${link(next)} data-p="${esc(next.path)}" title="${esc(next.title)}">Đọc tiếp cuốn đang dở</a>` : "";
+  const lead = `${BOOKS.length} bí tịch trong ${topics.length} điện. Tham ngộ, ghi tâm đắc và đột phá cảnh giới.`;
+  const resume = next ? `<a class="btn" ${link(next)} data-p="${esc(next.path)}" title="${esc(next.title)}">Tham ngộ tiếp</a>` : "";
   const count = t => BOOKS.filter(b => b.topic === t).length;
   clearTimeout(landTimer);
   $("land").className = "mist";
   $("land").innerHTML = `<div class="m-hero"><img class="m-art" src="app/art/suong-mai.jpg" alt="">
-    <div class="m-copy"><p class="m-eye">Chào mừng đến với</p><h1 id="land-h">Tàng Thư<em>Các</em></h1><p class="m-lead">${lead}</p>
+    <div class="m-copy"><span class="seal" aria-hidden="true">藏</span><p class="m-eye">Tiên lộ vô tận, thư hải vô nhai</p><h1 id="land-h">Tàng Thư<em>Các</em></h1><p class="m-lead">${lead}</p>
     <button class="m-go" id="land-enter">Tiến vào Tàng Thư Các <span style="font-family:system-ui">→</span></button></div></div>
     <div class="m-veil"></div>
-    <div class="m-shelves"><h2>Các kho sách</h2><p class="m-sub">${topics.length} ngăn kệ, mỗi ngăn một miền tri thức.</p>
-    <div class="m-acts"><button class="btn dark" id="land-go">Vào thư viện ›</button>${resume}</div>
-    <div class="m-grid">${topics.map(([t, vi], i) => `<button class="m-shelf" style="--i:${i}" data-topic="${esc(t)}"><div class="m-arch">${icon(t)}</div><b>${esc(vi)}</b>${count(t)} tài liệu</button>`).join("")}</div></div>`;
+    <div class="m-shelves"><h2>Chư Điện</h2><p class="m-sub">${topics.length} điện, mỗi điện một mạch truyền thừa.</p>
+    <div class="m-acts"><button class="btn dark" id="land-go">Vào Vạn Quyển Lâu ›</button>${resume}</div>
+    <div class="m-grid">${topics.map(([t, vi], i) => `<button class="m-shelf" style="--i:${i}" data-topic="${esc(t)}"><div class="m-arch">${icon(t)}</div><b>${esc(vi)}</b>${count(t)} bí tịch</button>`).join("")}</div></div>`;
   $("land").hidden = false; app.inert = true; $("land-enter").focus();
 }
 $("land").onclick = e => {
