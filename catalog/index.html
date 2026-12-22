@@ -63,6 +63,16 @@ select.btn{padding-right:8px}
 .seg button[aria-pressed=true]{background:var(--panel);color:var(--ink)}
 .count{color:var(--mute);font-size:12.5px;margin:14px 0 4px}
 .group{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:22px 0 10px}
+/* overview */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:14px}
+.kpis div{background:var(--panel);border-radius:12px;padding:14px}
+.kpis b{display:block;font:600 26px var(--serif)}
+.kpis span,.prg small{font-size:12px;color:var(--mute)}
+.prg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.prg button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px;transition:background .2s,transform .2s}
+.prg button:hover,.prg button:focus-visible{background:var(--panel);transform:translateY(-2px)}
+.prg .bar2{display:block;width:100%;margin:8px 0 4px}
+.prg small{display:block}
 /* grid of covers */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
 .book{text-decoration:none;color:inherit;display:block}
@@ -126,7 +136,8 @@ body.collapsed aside{visibility:hidden;padding:0}
 <aside>
   <i id="pill"></i>
   <div class="brand"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="3" width="3" height="14" rx="1"/><rect x="7" y="5" width="3" height="12" rx="1"/><rect x="12" y="2" width="3" height="15" rx="1" transform="rotate(-8 13 10)"/></svg>Tàng Thư Các</div>
-  <button class="nav" data-view="all" aria-pressed="true">📚 Thư viện <span class="n" id="n-all"></span></button>
+  <button class="nav" data-view="home" aria-pressed="true">🏠 Tổng quan</button>
+  <button class="nav" data-view="all" aria-pressed="false">📚 Thư viện <span class="n" id="n-all"></span></button>
   <button class="nav" data-view="recent" aria-pressed="false">🕘 Mở gần đây <span class="n" id="n-recent"></span></button>
   <div class="side-h">Chủ đề</div>
   <div id="side-topics"></div>
@@ -138,6 +149,7 @@ body.collapsed aside{visibility:hidden;padding:0}
     <label class="search">🔍<input id="q" type="search" placeholder="Tìm theo tên sách, tác giả, chủ đề…"><kbd>/</kbd></label>
   </div>
   <div class="wrap">
+    <div id="home">
     <div class="hero">
       <div>
         <div class="eyebrow">Thư viện của bạn</div>
@@ -151,6 +163,15 @@ body.collapsed aside{visibility:hidden;padding:0}
       <div class="sec-h"><div><div class="eyebrow">Mở gần đây</div><h2>Tiếp tục hành trình</h2></div></div>
       <div class="cont" id="cont"></div>
     </section>
+    <section>
+      <div class="sec-h"><div><div class="eyebrow">Tiến độ</div><h2>Hành trình đọc của bạn</h2></div><button class="btn dark" id="go">Vào thư viện ›</button></div>
+      <div class="kpis" id="kpis"></div>
+      <div id="reading"></div>
+      <div class="group">Tiến độ theo chủ đề</div>
+      <div class="prg" id="prg"></div>
+    </section>
+    </div>
+    <div id="lib" hidden>
     <section>
       <div class="sec-h">
         <div><div class="eyebrow">Bộ sưu tập</div><h2 id="lib-h">Thư viện của tôi <span class="badge" id="count-b"></span></h2></div>
@@ -167,6 +188,7 @@ body.collapsed aside{visibility:hidden;padding:0}
       <div class="count" id="count"></div>
       <div id="list"></div>
     </section>
+    </div>
   </div>
 </main>
 </div>
@@ -213,7 +235,7 @@ document.addEventListener("click", e => {
   try { localStorage.setItem(RKEY, JSON.stringify([a.dataset.p, ...recent().filter(p => p !== a.dataset.p)].slice(0, 50))); } catch {}
   setTimeout(() => { side(); cont(); }, 0);
 });
-let topic = "", view = "all", mode = "grid";
+let topic = "", view = "home", mode = "grid";
 const topics = [...new Map(BOOKS.map(b => [b.topic, b.topic_vi])).entries()];
 const byPath = new Map(BOOKS.map(b => [b.path, b]));
 const hr = new Date().getHours();
@@ -241,7 +263,7 @@ $("tabs").innerHTML = `<button class="tab" data-topic="" aria-pressed="true">T�
   topics.map(([t, vi]) => `<button class="tab" data-topic="${t}" aria-pressed="false">${esc(vi)}</button>`).join("");
 function setTopic(t) {
   topic = t; view = "all";
-  document.querySelectorAll("[data-topic]").forEach(x => x.setAttribute("aria-pressed", x.dataset.topic === t && (t !== "" || x.classList.contains("tab"))));
+  document.querySelectorAll(".nav[data-topic],.tab[data-topic]").forEach(x => x.setAttribute("aria-pressed", x.dataset.topic === t && (t !== "" || x.classList.contains("tab"))));
   document.querySelectorAll("[data-view]").forEach(x => x.setAttribute("aria-pressed", x.dataset.view === "all" && !t));
   document.body.classList.remove("open"); render();
   if (!calm()) $("list").animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}], {duration:300,easing:"ease-out"});
@@ -273,7 +295,30 @@ function card(b, w) {
     <div class="cap">${hl(b.title, w)}</div><div class="m">${b.author ? hl(b.author, w) + "<br>" : ""}${esc(meta)}</div></a>`;
 }
 const wrapRows = (rows, w) => mode === "list" ? `<ul class="list">${rows.map(b => card(b, w)).join("")}</ul>` : `<div class="grid">${rows.map(b => card(b, w)).join("")}</div>`;
+// overview: progress comes from the reader's saved page and notes in this browser
+function home() {
+  const pos = POS(), notes = (() => { try { return JSON.parse(localStorage.getItem("mocthu.notes")) || []; } catch { return []; } })();
+  const frac = b => { const p = pos[b.path]; return p && p.total ? Math.min(p.page / p.total, 1) : 0; };
+  const done = b => { const p = pos[b.path]; return !!p && p.page >= p.total - 1 && p.page > 1; };  // two-page view stops one short
+  const open = BOOKS.filter(b => pos[b.path]).sort((a, b) => pos[b.path].t - pos[a.path].t);
+  const now = open.filter(b => !done(b));
+  $("kpis").innerHTML = [[now.length, "đang đọc"], [open.length - now.length, "đã đọc xong"],
+    [open.reduce((n, b) => n + (pos[b.path].page || 0), 0), "trang đã tới"], [notes.length, "ghi chú"]]
+    .map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+  $("reading").innerHTML = now.length ? `<div class="group">Đang đọc</div>${'<ul class="list">' + now.slice(0, 5).map(b =>
+    `<li><a ${link(b)} data-p="${esc(b.path)}">${cover(b)}<div><b>${esc(b.title)}</b><div class="m">Trang ${pos[b.path].page} / ${pos[b.path].total} · ${Math.round(100 * frac(b))}%</div></div></a></li>`).join("")}</ul>`
+    : `<div class="empty">Chưa đọc dở cuốn nào. Mở một cuốn trong thư viện để bắt đầu.</div>`;
+  $("prg").innerHTML = topics.map(([t, vi]) => {
+    const bs = BOOKS.filter(b => b.topic === t), pct = 100 * bs.reduce((n, b) => n + frac(b), 0) / bs.length;
+    return `<button data-topic="${t}"><b>${esc(vi)}</b><span class="bar2"><i style="width:${pct}%"></i></span><small>${pct && pct < 10 ? pct.toFixed(1) : Math.round(pct)}% · đã mở ${bs.filter(b => pos[b.path]).length}/${bs.length} · xong ${bs.filter(done).length}</small></button>`;
+  }).join("");
+}
+const goLib = () => document.querySelector("aside [data-view=all]").click();
+$("go").onclick = goLib;
+addEventListener("pageshow", e => { if (e.persisted) { side(); cont(); home(); } });
 function render() {
+  $("home").hidden = view !== "home"; $("lib").hidden = view === "home";
+  if (view === "home") return home();
   const w = fold($("q").value).split(/\s+/).filter(Boolean), sort = $("sort").value;
   let rows = view === "recent" ? recent().map(p => byPath.get(p)).filter(Boolean) : BOOKS;
   rows = rows.filter(b => (!topic || b.topic === topic) && !($("noslide").checked && b.kind !== "Sách") && w.every(x => b.key.includes(x)));
@@ -287,7 +332,8 @@ function render() {
   rows.forEach(b => { const k = b.topic_vi + (b.sub ? " › " + b.sub : ""); (g.get(k) || g.set(k, []).get(k)).push(b); });
   $("list").innerHTML = [...g].map(([k, bs]) => `<div class="group">${esc(k)} · ${bs.length}</div>${wrapRows(bs, w)}`).join("");
 }
-$("q").oninput = $("sort").onchange = $("noslide").onchange = render;
+$("q").oninput = () => view === "home" ? goLib() : render();
+$("sort").onchange = $("noslide").onchange = render;
 document.addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); } });
 $("tip").hidden = READ;
 side(); cont(); render();
