@@ -18,6 +18,10 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 .title small{font:12px system-ui;color:var(--side-mute);margin-left:8px}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;padding:14px}
 #book{margin:0 auto}
+.scroller{position:absolute;inset:0;overflow:auto;display:flex;padding:14px}
+#zbox{margin:auto;flex:none}
+.bottom button{font:inherit;color:var(--side-ink);background:var(--btn);border:1px solid #a8836c;border-radius:6px;min-width:32px;padding:4px 8px;cursor:pointer}
+.bottom button:disabled{opacity:.4;cursor:default}
 /* pdf.js drops measuring canvases into body; without this they squeeze the reading area */
 .hiddenCanvasElement{position:absolute;top:0;left:0;width:0;height:0;display:none}
 .pg{position:relative;background:#fdfbf7;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -55,7 +59,7 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 .card p{margin:4px 0 0;font-size:14px;white-space:pre-wrap}
 .card .hd button{font:12px system-ui;padding:2px 8px;border-radius:5px;border:1px solid #bbb;background:#fff;cursor:pointer;margin-left:4px}
 .mute{color:var(--side-mute);margin:0}
-@media (max-width:700px){.title small,.hide-sm{display:none}.nav{width:38px;height:38px;font-size:18px}#prev{left:4px}#next{right:4px}.stage{padding:8px 4px}}
+@media (max-width:700px){.title small,.hide-sm,.prog{display:none}.nav{width:38px;height:38px;font-size:18px}#prev{left:4px}#next{right:4px}.stage{padding:8px 4px}}
 .top a,.top button,.nav,.row button,.row .btnlike{transition:background .2s,transform .2s,box-shadow .2s}
 .top a:hover,.top button:hover{transform:translateY(-1px)}
 .nav:hover{transform:translateY(-50%) scale(1.1);box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -79,6 +83,9 @@ body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgrou
 <div class="bottom" id="bottom" hidden>
   Trang <input id="pnum" type="number" min="1"> / <span id="ptotal"></span>
   <div class="prog"><i id="pbar"></i></div>
+  <span style="white-space:nowrap"><button id="zout" title="Thu nhỏ (phím -)" aria-label="Thu nhỏ">−</button>
+    <button id="zfit" title="Vừa khung (phím 0)">100%</button>
+    <button id="zin" title="Phóng to (phím +)" aria-label="Phóng to">+</button></span>
   <span class="hide-sm">← → để lật trang</span>
 </div>
 <button id="pick" hidden>+ Ghi chú</button>
@@ -177,7 +184,7 @@ async function start() {
   const portrait = 2 * w > W;
   if (portrait && w > W) { w = W; h = Math.round(w / ratio); }
   if (!portrait && 2 * w > W) { w = Math.floor(W / 2); h = Math.round(w / ratio); }
-  st.innerHTML = `<button class="nav" id="prev" aria-label="Trang trước">‹</button><div id="book"></div><button class="nav" id="next" aria-label="Trang sau">›</button>`;
+  st.innerHTML = `<button class="nav" id="prev" aria-label="Trang trước">‹</button><div class="scroller"><div id="zbox"><div id="book"></div></div></div><button class="nav" id="next" aria-label="Trang sau">›</button>`;
   const book = $("book");
   for (let i = 1; i <= n; i++) book.insertAdjacentHTML("beforeend", `<div class="pg" data-i="${i - 1}" data-density="${i === 1 || i === n ? "hard" : "soft"}"><span class="ph">${i}</span></div>`);
   const pages = [...book.children];
@@ -202,6 +209,7 @@ async function start() {
 
   // render pages lazily; keep only pages near the current one in memory
   const dpr = Math.min(window.devicePixelRatio || 1, 2), done = new Map();
+  let zoom = 1;
   let queue = Promise.resolve();
   const render = i => {
     if (i < 0 || i >= n || done.has(i)) return;
@@ -211,7 +219,7 @@ async function start() {
       if (!done.has(i)) return;
       const page = await pdf.getPage(i + 1);
       const cssScale = w / page.getViewport({ scale: 1 }).width;
-      const vp = page.getViewport({ scale: cssScale * dpr });
+      const vp = page.getViewport({ scale: cssScale * Math.min(dpr * Math.max(zoom, 1), 4) });  // sharper when zoomed
       const c = document.createElement("canvas");
       c.width = Math.round(vp.width); c.height = Math.round(vp.height);
       await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
@@ -240,6 +248,27 @@ async function start() {
   $("ptotal").textContent = n; $("pnum").max = n; $("bottom").hidden = false;
   pf.on("flip", e => show(e.data));
   show(startAt);
+  // zoom: scale the whole book and let the box around it scroll
+  const ZOOMS = [.75, 1, 1.25, 1.5, 2, 2.5, 3], zbox = $("zbox");
+  let base = null;
+  const setZoom = z => {
+    if (z === zoom || !z) return;
+    base ||= [book.offsetWidth, book.offsetHeight];
+    zoom = z;
+    Object.assign(zbox.style, z === 1 ? { width: "", height: "" } : { width: base[0] * z + "px", height: base[1] * z + "px" });
+    Object.assign(book.style, z === 1 ? { width: "", margin: "", transform: "" } : { width: base[0] + "px", margin: 0, transform: `scale(${z})`, transformOrigin: "0 0" });
+    pf.getSettings().showPageCorners = z === 1;
+    $("zfit").textContent = Math.round(z * 100) + "%";
+    $("zout").disabled = z === ZOOMS[0]; $("zin").disabled = z === ZOOMS.at(-1);
+    for (const i of done.keys()) if (Math.abs(i - lastCur) > 5) pages[i].innerHTML = `<span class="ph">${i + 1}</span>`;
+    done.clear(); around(lastCur);
+  };
+  const step = d => setZoom(ZOOMS[ZOOMS.indexOf(zoom) + d]);
+  $("zin").onclick = () => step(1);
+  $("zout").onclick = () => step(-1);
+  $("zfit").onclick = () => setZoom(1);
+  // page-flip measures drags wrongly on a scaled book, so while zoomed dragging only scrolls
+  for (const t of ["mousedown", "touchstart"]) zbox.addEventListener(t, e => { if (zoom !== 1) e.stopPropagation(); }, true);
   $("prev").onclick = () => pf.flipPrev();
   $("next").onclick = () => pf.flipNext();
   $("pnum").onchange = () => { const v = Math.min(Math.max(+$("pnum").value || 1, 1), n); pf.turnToPage(v - 1); show(v - 1); };
@@ -247,6 +276,10 @@ async function start() {
     if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") pf.flipNext();
     if (e.key === "ArrowLeft" || e.key === "PageUp") pf.flipPrev();
+    if (e.ctrlKey || e.metaKey) return;  // leave the browser's own zoom alone
+    if (e.key === "+" || e.key === "=") step(1);
+    if (e.key === "-") step(-1);
+    if (e.key === "0") setZoom(1);
   });
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => location.reload(), 400); });
 
