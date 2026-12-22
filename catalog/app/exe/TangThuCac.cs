@@ -140,9 +140,9 @@ class MainForm : Form
     bool shared;         // chạy từ bản .zip chia sẻ (exe nằm ngoài catalog)
     Theme theme;
     Header header = new Header();
-    Tile open = new Tile { Text = "Tiến vào Tàng Thư Các", Sub = "Cập nhật danh mục rồi mở trình duyệt", Primary = true };
-    Tile update = new Tile { Text = "Thu thập Kinh Thư", Sub = "Chỉ quét lại sách mới" };
-    Label logTitle = new Label { Text = "Tiến trình đăng kí", AutoSize = true };
+    Tile open = new Tile { Text = "Tiến vào Tàng Thư Các", Sub = "Chào mừng bạn tới con đường tu đạo", Primary = true };
+    Tile update = new Tile { Text = "Thu thập Kinh Thư", Sub = "Các hạ bấm vào đây để có thể khởi động pháp trận" };
+    Label logTitle = new Label { Text = "Tiến trình hệ thống Tàng Thư Các", AutoSize = true };
     TextBox log = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, BorderStyle = BorderStyle.FixedSingle };
     Label status = new Label { AutoSize = true };
     LinkLabel mode = new LinkLabel { AutoSize = true };
