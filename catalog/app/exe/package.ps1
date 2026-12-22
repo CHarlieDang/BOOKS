@@ -8,10 +8,13 @@ if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
 $app = New-Item -ItemType Directory -Force (Join-Path $tmp 'catalog\app')
 Copy-Item $exe $tmp
 Copy-Item (Join-Path $catalog '*.bat') (Join-Path $tmp 'catalog')
-foreach ($f in 'build_catalog.py', 'template.html', 'reader.html', 'serve.ps1') { Copy-Item (Join-Path $catalog "app\$f") $app }
-Copy-Item (Join-Path $catalog 'app\lib') $app -Recurse
+foreach ($d in 'web', 'scripts', 'lib') { Copy-Item (Join-Path $catalog "app\$d") $app -Recurse }
+New-Item -ItemType Directory (Join-Path $app 'assets') | Out-Null
+Copy-Item (Join-Path $catalog 'app\assets\fonts') (Join-Path $app 'assets') -Recurse  # no art
+# pycache has no place in the shared copy
+Get-ChildItem $app -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
 # the home page greets the owner by name: remove it from the shared copy
-$tpl = Join-Path $app 'template.html'
+$tpl = Join-Path $app 'web\template.html'
 $utf8 = New-Object Text.UTF8Encoding $false
 $html = [IO.File]::ReadAllText($tpl, $utf8)
 [IO.File]::WriteAllText($tpl, ($html -replace ' Charlie\.";', '.";'), $utf8)

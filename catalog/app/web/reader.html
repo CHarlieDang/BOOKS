@@ -9,9 +9,9 @@
   --serif:-apple-system,"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif}
 body.truc{--side:#e5d9b4;--side-ink:#1b2619;--side-mute:#3c4c36;--bg:#f3f1e4;--btn:#fdfcf4;--line:#98a878;--acc:#3f6650;--on-acc:#fff}
 *{box-sizing:border-box}
-@font-face{font-family:"PF";font-weight:400;font-style:normal;font-display:swap;src:url("lib/playfair/400.ttf")}
-@font-face{font-family:"PF";font-weight:600;font-style:normal;font-display:swap;src:url("lib/playfair/600.ttf")}
-@font-face{font-family:"PF";font-weight:500;font-style:italic;font-display:swap;src:url("lib/playfair/500i.ttf")}
+@font-face{font-family:"PF";font-weight:400;font-style:normal;font-display:swap;src:url("../assets/fonts/400.ttf")}
+@font-face{font-family:"PF";font-weight:600;font-style:normal;font-display:swap;src:url("../assets/fonts/600.ttf")}
+@font-face{font-family:"PF";font-weight:500;font-style:italic;font-display:swap;src:url("../assets/fonts/500i.ttf")}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden}
@@ -85,7 +85,7 @@ body{font-weight:500}
 </head>
 <body class="moc">
 <div class="top">
-  <a href="../index.html" title="Về Vạn Quyển Lâu">‹ <span class="hide-sm">Vạn Quyển Lâu</span></a>
+  <a href="../../index.html" title="Về Vạn Quyển Lâu">‹ <span class="hide-sm">Vạn Quyển Lâu</span></a>
   <div class="title" id="title">Đang mở…</div>
   <button id="bWarm" title="Nền giấy ấm cho đỡ chói">Nền ấm</button>
   <button id="bNotes" hidden title="Xem và quản lý ghi chú của sách này">Ghi chú</button>
@@ -132,7 +132,7 @@ body{font-weight:500}
 // module scripts never run from file://, so explain here
 if (location.protocol === "file:") {
   const f = new URLSearchParams(location.search).get("f") || "";
-  const url = "../../" + f.split("/").map(encodeURIComponent).join("/");
+  const url = "../../../" + f.split("/").map(encodeURIComponent).join("/");
   document.getElementById("stage").innerHTML = `<div class="msg"><h2>Cần mở bằng Mo-ke-sach.bat</h2>Trình duyệt không cho trang đọc lật mở file PDF trực tiếp từ ổ đĩa.
   Anh bấm đúp file <b>Mo-ke-sach.bat</b> trong thư mục catalog, Tàng Thư Các sẽ tự mở và đọc được dạng lật trang.<br><br>
   Hoặc <a href="${url}" target="_blank">mở PDF này theo cách thường</a>.</div>`;
@@ -142,16 +142,16 @@ if (location.protocol === "file:") {
 // tells the local server that a shelf tab is still open (a worker's timer is not slowed down in background tabs)
 if (location.hostname === "localhost") new Worker(URL.createObjectURL(new Blob([`const p = () => fetch("${location.origin}/__ping", { cache: "no-store" }).catch(() => {}); p(); setInterval(p, 15000)`])));
 </script>
-<script src="lib/page-flip.browser.js"></script>
+<script src="../lib/page-flip.browser.js"></script>
 <script type="module">
-import * as pdfjsLib from "./lib/pdf.min.mjs";
-pdfjsLib.GlobalWorkerOptions.workerSrc = "./lib/pdf.worker.min.mjs";
+import * as pdfjsLib from "../lib/pdf.min.mjs";
+pdfjsLib.GlobalWorkerOptions.workerSrc = "../lib/pdf.worker.min.mjs";
 const $ = id => document.getElementById(id);
 const f = new URLSearchParams(location.search).get("f") || "";
 const enc = f.split("/").map(encodeURIComponent).join("/");
 // On GitHub Pages (owner.github.io/REPO/) the PDFs are not published: read them from the private repo with the reader's own token
 const GH = location.hostname.endsWith(".github.io") ? { owner: location.hostname.split(".")[0], repo: location.pathname.split("/")[1] } : null;
-const url = GH ? `https://github.com/${GH.owner}/${GH.repo}/blob/main/${enc}` : "../../" + enc;
+const url = GH ? `https://github.com/${GH.owner}/${GH.repo}/blob/main/${enc}` : "../../../" + enc;
 const name = f.split("/").pop().replace(/\.pdf$/i, "");
 document.title = name + " · Tàng Thư Các";
 $("title").textContent = name;
@@ -177,7 +177,7 @@ const warm = on => { document.body.classList.toggle("warm", on); $("bWarm").setA
 warm(load("mocthu.warm", true));
 $("bWarm").onclick = () => { const on = !document.body.classList.contains("warm"); save("mocthu.warm", on); warm(on); };
 function fail(html) { $("stage").innerHTML = `<div class="msg">${html}</div>`; }
-if (!f) fail("Chưa chọn sách. <a href='../index.html'>Về thư viện</a>");
+if (!f) fail("Chưa chọn sách. <a href='../../index.html'>Về thư viện</a>");
 else start().catch(e => { if (e.ask) return askToken(e.ask); console.error(e); fail(`Không mở được sách này (${e.message || e}).<br><a href="${url}" target="_blank">Mở PDF theo cách thường</a>`); });
 
 function askToken(why) {

@@ -11,6 +11,14 @@ Kho sách cá nhân phục vụ việc tự học: lập trình Python, phân t�
 | Lọc, ghi chú trong Excel | Mở `catalog/Danh-muc-sach.xlsx`: có lọc sẵn, cột "Mở" để bấm mở sách, cột "Đã đọc" và "Ghi chú" để tự điền. |
 | Thêm sách mới | Thả file vào đúng thư mục chủ đề, đặt tên theo quy tắc bên dưới. Lần tới mở `Mo-ke-sach.bat`, danh mục tự cập nhật (hoặc bấm `catalog/Cap-nhat-danh-muc.bat`). |
 
+## App TangThuCac.exe (Windows)
+
+Một cửa sổ có hai nút thay cho hai file .bat, không hiện cửa sổ đen, nhật ký xem ngay trong app.
+
+- **Tạo app:** bấm đúp `catalog/app/exe/build-exe.bat` (dùng trình biên dịch có sẵn của Windows), được `catalog/TangThuCac.exe`. File .exe không nằm trên git, sửa code xong thì biên dịch lại.
+- **Dùng:** mở `catalog/TangThuCac.exe` rồi bấm nút mở kệ sách hoặc cập nhật danh mục. Đóng cửa sổ thì app thu xuống khay hệ thống; đóng hết tab trình duyệt thì máy chủ tự tắt.
+- **Chia sẻ:** chạy `powershell -ExecutionPolicy Bypass -File catalog/app/exe/package.ps1` để tạo `catalog/TangThuCac-chia-se.zip` (chỉ app và giao diện, không có sách, tranh hay dữ liệu đọc). Người nhận giải nén, mở `TangThuCac.exe` và chọn thư mục sách của họ. Máy người nhận cần cài Python.
+
 `Mo-ke-sach.bat` bật một máy chủ nhỏ chỉ chạy trong máy (http://localhost:8765), vì trình duyệt không cho trang web tự đọc file PDF trên ổ đĩa. Đóng cửa sổ đen là tắt. Cập nhật danh mục cần Python cùng hai thư viện `openpyxl` và `pypdf` (file .bat tự cài ở lần đầu).
 
 ## Cấu trúc thư mục
@@ -24,11 +32,15 @@ BOOKS_SHELVES/
 │   ├── index.html                trang thư viện (tự sinh)
 │   ├── Danh-muc-sach.xlsx        danh mục Excel (tự sinh, giữ cột Đã đọc / Ghi chú)
 │   └── app/                      phần chạy bên trong, không cần mở
-│       ├── reader.html           trang đọc lật trang
-│       ├── template.html         giao diện gốc của trang thư viện
-│       ├── build_catalog.py      quét kệ sách, sinh index.html, Excel, danh sách README
-│       ├── serve.ps1             máy chủ cục bộ localhost:8765
-│       └── lib/                  pdf.js (Apache-2.0), page-flip (MIT)
+│       ├── web/                  giao diện
+│       │   ├── template.html     giao diện gốc của trang thư viện
+│       │   └── reader.html       trang đọc lật trang
+│       ├── scripts/
+│       │   ├── build_catalog.py  quét kệ sách, sinh index.html, Excel, danh sách README
+│       │   └── serve.ps1         máy chủ cục bộ localhost:8765
+│       ├── assets/               tranh (art/) và phông chữ (fonts/)
+│       ├── lib/                  pdf.js (Apache-2.0), page-flip (MIT)
+│       └── exe/                  mã nguồn TangThuCac.exe, build-exe.bat, package.ps1
 └── _Trung-lap/                   bản trùng, bản nháp cũ (giữ trên máy, không đưa lên GitHub)
 ```
 

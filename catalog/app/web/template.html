@@ -9,9 +9,9 @@
 :root{--bg:#f5e9d3;--panel:#ecdabb;--ink:#2a1b12;--mute:#553a29;--line:#b8965f;--btn:#6a3f28;--on-btn:#fdf3df;--acc:#6a3f28;--side:#3a2419;--side-mute:#6e4f3c;--side-hi:#d0ae92;--gold:#b08a45;--field:#fff6e4;
   --font:-apple-system,"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif}
 body.truc{--bg:#f3f1e4;--panel:#e6e9d6;--ink:#1b2619;--mute:#3c4c36;--line:#98a878;--btn:#3f6650;--on-btn:#fff;--acc:#3f6650;--side:#e5d9b4;--gold:#9a8a4c;--field:#fdfcf4}
-@font-face{font-family:"PF";font-weight:400;font-style:normal;font-display:swap;src:url("app/lib/playfair/400.ttf")}
-@font-face{font-family:"PF";font-weight:600;font-style:normal;font-display:swap;src:url("app/lib/playfair/600.ttf")}
-@font-face{font-family:"PF";font-weight:500;font-style:italic;font-display:swap;src:url("app/lib/playfair/500i.ttf")}
+@font-face{font-family:"PF";font-weight:400;font-style:normal;font-display:swap;src:url("app/assets/fonts/400.ttf")}
+@font-face{font-family:"PF";font-weight:600;font-style:normal;font-display:swap;src:url("app/assets/fonts/600.ttf")}
+@font-face{font-family:"PF";font-weight:500;font-style:italic;font-display:swap;src:url("app/assets/fonts/500i.ttf")}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -384,7 +384,7 @@ function hl(text, words) {
 }
 // "recent" = books opened from this page, kept in this browser only
 const READ = location.protocol.startsWith("http");  // flipbook reader needs the local server (Mo-ke-sach.bat)
-const link = b => READ ? `href="app/reader.html?f=${encodeURIComponent(b.path)}"` : `href="${b.href}" target="_blank" rel="noopener"`;
+const link = b => READ ? `href="app/web/reader.html?f=${encodeURIComponent(b.path)}"` : `href="${b.href}" target="_blank" rel="noopener"`;
 const POS = () => { try { return JSON.parse(localStorage.getItem("mocthu.pos")) || {}; } catch { return {}; } };
 const RKEY = "mocthu.recent";
 const recent = () => { try { return JSON.parse(localStorage.getItem(RKEY)) || []; } catch { return []; } };
@@ -572,7 +572,7 @@ function openLand() {
   const count = t => BOOKS.filter(b => b.topic === t).length;
   clearTimeout(landTimer);
   $("land").className = "mist";
-  $("land").innerHTML = `<div class="m-hero"><img class="m-art" src="app/art/suong-mai.jpg" alt="" onerror="this.remove()">
+  $("land").innerHTML = `<div class="m-hero"><img class="m-art" src="app/assets/art/suong-mai.jpg" alt="" onerror="this.remove()">
     <div class="m-copy"><span class="seal" aria-hidden="true">藏</span><p class="m-eye">Tiên lộ vô tận, thư hải vô nhai</p><h1 id="land-h">Tàng Thư<em>Các</em></h1><p class="m-lead">${lead}</p>
     <button class="m-go" id="land-enter">Tiến vào Tàng Thư Các <span style="font-family:system-ui">→</span></button></div></div>
     <div class="m-veil"></div>

@@ -16,7 +16,7 @@ class Theme
 {
     public Color Bg, Head, HeadInk, Ink, Btn, OnBtn, Panel, Gold;
     static Color C(string h) { return ColorTranslator.FromHtml(h); }
-    // cùng bảng màu với catalog/app/template.html
+    // cùng bảng màu với catalog/app/web/template.html
     public static readonly Theme Moc = new Theme { Bg = C("#f5e9d3"), Head = C("#3a2419"), HeadInk = C("#fff3d6"), Ink = C("#2a1b12"), Btn = C("#6a3f28"), OnBtn = C("#fdf3df"), Panel = C("#ecdabb"), Gold = C("#b08a45") };
     public static readonly Theme Truc = new Theme { Bg = C("#f3f1e4"), Head = C("#e5d9b4"), HeadInk = C("#1b2619"), Ink = C("#1b2619"), Btn = C("#3f6650"), OnBtn = Color.White, Panel = C("#e6e9d6"), Gold = C("#9a8a4c") };
 }
@@ -206,7 +206,7 @@ class MainForm : Form
             var saved = ReadSetting("folder");
             if (saved != "" && Directory.Exists(saved)) Install(saved); else PickFolder();
         }
-        Ui.LoadFonts(Path.Combine(catalog ?? Path.Combine(exeDir, "catalog"), @"app\lib\playfair"));
+        Ui.LoadFonts(Path.Combine(catalog ?? Path.Combine(exeDir, "catalog"), @"app\assets\fonts"));
         Paint_();
     }
 
