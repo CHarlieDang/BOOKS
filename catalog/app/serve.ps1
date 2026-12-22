@@ -14,7 +14,7 @@ Write-Host "Book shelf running at $home_url"
 Write-Host "Keep this window open while reading. Close it to stop."
 Start-Process $home_url
 $types = @{ '.html'='text/html; charset=utf-8'; '.mjs'='text/javascript'; '.js'='text/javascript'; '.css'='text/css';
-            '.pdf'='application/pdf'; '.png'='image/png'; '.svg'='image/svg+xml'; '.json'='application/json'; '.txt'='text/plain; charset=utf-8' }
+            '.pdf'='application/pdf'; '.png'='image/png'; '.jpg'='image/jpeg'; '.ttf'='font/ttf'; '.svg'='image/svg+xml'; '.json'='application/json'; '.txt'='text/plain; charset=utf-8' }
 while ($l.IsListening) {
   $c = $l.GetContext(); $req = $c.Request; $res = $c.Response
   try {

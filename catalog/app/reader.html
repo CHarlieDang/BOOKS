@@ -9,6 +9,11 @@
   --serif:-apple-system,"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif}
 body.dark{--side:#362b27;--side-ink:#f9f2e4;--side-mute:#d0ae92;--bg:#2b221f;--btn:#4a3a34;--line:#5c473e;--acc:#d0ae92;--on-acc:#2b221f;color-scheme:dark}
 *{box-sizing:border-box}
+@font-face{font-family:"PF";font-weight:400;font-style:normal;font-display:swap;src:url("lib/playfair/400.ttf")}
+@font-face{font-family:"PF";font-weight:600;font-style:normal;font-display:swap;src:url("lib/playfair/600.ttf")}
+@font-face{font-family:"PF";font-weight:500;font-style:italic;font-display:swap;src:url("lib/playfair/500i.ttf")}
+body.mist{--side:#f4e6dc;--side-ink:#3a3734;--side-mute:#6c665f;--bg:#f1ebe6;--btn:#fffdfb;--line:#d9c3a0;--acc:#676145;--on-acc:#fff}
+body.mist .top .title{font-family:"PF",serif;font-weight:600}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden}
@@ -147,7 +152,10 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 // same theme as the shelf
 const sysDark = matchMedia("(prefers-color-scheme: dark)");
-const paint = () => document.body.classList.toggle("dark", (localStorage.getItem("mocthu.theme") || (localStorage.getItem("mocthu.dark") === "1" || sysDark.matches ? "dark" : "light")) === "dark");
+const paint = () => {
+  const t = localStorage.getItem("mocthu.theme") || (localStorage.getItem("mocthu.dark") === "1" || sysDark.matches ? "dark" : "light");
+  document.body.classList.toggle("dark", t === "dark"); document.body.classList.toggle("mist", t === "mist");
+};
 sysDark.addEventListener("change", paint); addEventListener("pageshow", paint); paint();
 save("mocthu.recent", [f, ...load("mocthu.recent", []).filter(p => p !== f)].slice(0, 50));
 

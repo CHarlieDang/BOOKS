@@ -24,3 +24,6 @@ macOS / Apple Books layout (floating translucent sidebar, pill buttons, segmente
 
 ## Check before committing
 Open both pages at desktop and narrow width, light and dark, switch shelves, flip pages, look for console errors.
+
+## Sương mai (third colour mode)
+`mocthu.theme` is `light` | `dark` | `mist`; the colour button cycles them. Mist has its own landing (painting in `catalog/app/art/`, one enter button, transition, then shelves) and uses Playfair Display (`app/lib/playfair/`, full TTF: subset files break Vietnamese spacing) for headings and the landing. No wide letter-spacing on Vietnamese text. The art is the owner's image: keep it out of `app/lib`, which GitHub Pages publishes.
