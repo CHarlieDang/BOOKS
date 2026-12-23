@@ -47,6 +47,7 @@ BOOKS_SHELVES/
 │       ├── assets/               tranh (art/) và phông chữ (fonts/)
 │       ├── lib/                  pdf.js (Apache-2.0), page-flip (MIT)
 │       └── exe/                  mã nguồn TangThuCac.exe, build-exe.bat, package.ps1
+├── OperationLog/move-log.csv      nhật ký đổi tên, chuyển sách (để hoàn tác)
 └── _Trung-lap/                   bản trùng, bản nháp cũ (giữ trên máy, không đưa lên GitHub)
 ```
 
