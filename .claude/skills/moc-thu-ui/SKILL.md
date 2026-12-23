@@ -26,3 +26,4 @@ Open both pages at desktop and narrow width, both colour modes, switch shelves, 
 
 ## Landing
 Always the painting from `catalog/app/assets/art/` in its own fixed colours, one enter button "Tiến vào Tàng Thư Các", transition, then "Chư Điện". The art is the owner's image: keep it out of `app/lib`, which GitHub Pages publishes.
+Chư Điện has a painted map (`HALLS` in template.html, art `app/assets/art/map*`) and the grid, switched by a button (`mocthu.halls`). A new topic folder shows only in the grid until it gets a spot in `HALLS`. Without the art (Pages, share zip) only the grid shows.
