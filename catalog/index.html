@@ -151,6 +151,23 @@ aside .nav{position:relative;z-index:1}
 .m-shelf:hover .m-arch{background:#efdccd}
 .m-arch .ti{width:34px;height:34px}
 .m-shelf b{display:block;font:600 18px/1.3 "PF",serif;color:var(--ink)}
+/* bản đồ Chư Điện trên tranh: nhãn giấy giữ màu riêng như tranh */
+#mapbox{overflow-x:auto;margin:0 -20px}
+.m-shelves:has(#mapbox:not([hidden])){padding-top:14px;padding-bottom:14px}.m-shelves:has(#mapbox:not([hidden])) .m-acts{margin-bottom:12px}
+#hmap{display:block;width:max(1100px,min(100%,calc((100vh - 190px) * 1.79)));max-width:1376px;height:auto;margin:auto;user-select:none;transition:transform 1.1s cubic-bezier(.5,0,.2,1),filter 1.1s}
+#hmap .node{cursor:pointer;outline:none}#hmap .tag rect{fill:#fbf3df;stroke:#7a5a32;stroke-width:1.2}
+#hmap .node:hover rect,#hmap .node:focus-visible rect{fill:#fff;stroke:#9d2f22;stroke-width:2.5}
+#hmap .name{font:600 13px "PF",serif;fill:#2a1b12}#hmap .star{font:13px var(--font);fill:#8a5f0a}#hmap .num{font:700 13px var(--font);fill:#fff}
+#bob{animation:bob 2.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-4px)}}
+#veil{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#veil i{position:absolute;top:-15%;width:85vw;height:130%;opacity:0;background:url(app/assets/art/map-may.webp) center/100% 100%;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .9s}
+#veil i:first-child{left:-10%;transform:translateX(-110%)}#veil i:last-child{right:-10%;transform:translateX(110%) scaleX(-1)}
+#veil.on i:first-child{transform:none;opacity:1}#veil.on i:last-child{transform:scaleX(-1);opacity:1}
+#hall{position:fixed;inset:0;z-index:4;overflow:auto;padding:76px 16px 24px;background:#e9dcc0 url(app/assets/art/map.jpg) no-repeat;background-size:330% auto}
+#hall>.btn{position:fixed;top:16px;left:16px;min-height:44px;font-size:16px;box-shadow:0 4px 14px #0008;border:2px solid #f3e3c0}
+.scroll{max-width:940px;margin:0 auto;background:var(--bg);border:2px solid var(--line);border-block-width:12px;border-radius:10px;padding:20px 22px;text-align:left;box-shadow:0 18px 50px #0007}
+.scroll h2,.scroll>p{text-align:center}.scroll>p{margin:4px 0 12px}
+@media (prefers-reduced-motion:reduce){#bob{animation:none}#hmap,#veil i{transition:none}}
 @media (max-width:700px){.m-copy{padding:8vh 22px 0}.m-art{top:auto;height:42%;object-position:75% 40%}}
 @media (prefers-reduced-motion:reduce){#land.mist :is(.m-art,.m-copy,.m-veil,.m-shelf,.m-shelves){transition:none!important;transform:none!important;filter:none!important}}
 #setbox{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:22px 24px;width:min(360px,calc(100vw - 32px))}
@@ -268,6 +285,7 @@ body[class] .group::after{height:2px}
   <button class="nav" data-view="home" aria-pressed="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg> Động Phủ</button>
   <button class="nav" data-view="all" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15 5l4-1 3 15-4 1z"/></svg> Vạn Quyển Lâu <span class="n" id="n-all"></span></button>
   <button class="nav" data-view="recent" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Vừa tham ngộ <span class="n" id="n-recent"></span></button>
+  <button class="nav" id="nav-halls" aria-haspopup="dialog"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg> Chư Điện</button>
   <div class="side-h">Các điện</div>
   <div id="side-topics"></div>
   <button class="btn" id="settings" aria-haspopup="dialog" style="width:100%;margin:6px 0;flex-shrink:0"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg> Cài đặt</button>
@@ -564,7 +582,7 @@ mark();
 const app = document.querySelector(".app");
 let landTimer;
 function closeLand() { clearTimeout(landTimer); $("land").hidden = true; app.inert = false; try { sessionStorage.setItem("mocthu.landed", "1"); } catch {} mark(); }
-function openLand() {
+function openLand(shelves) {
   const pos = POS();
   const next = BOOKS.filter(b => pos[b.path] && stat(b, pos) === "reading").sort((a, b) => pos[b.path].t - pos[a.path].t)[0];
   const lead = `${BOOKS.length} bí tịch trong ${topics.length} điện. Tham ngộ, ghi tâm đắc và đột phá cảnh giới.`;
@@ -577,18 +595,143 @@ function openLand() {
     <button class="m-go" id="land-enter">Tiến vào Tàng Thư Các <span style="font-family:system-ui">→</span></button></div></div>
     <div class="m-veil"></div>
     <div class="m-shelves"><h2>Chư Điện</h2><p class="m-sub">${topics.length} điện, mỗi điện một mạch truyền thừa.</p>
-    <div class="m-acts"><button class="btn dark" id="land-go">Vào Vạn Quyển Lâu ›</button>${resume}</div>
+    <div class="m-acts"><button class="btn dark" id="land-go">Vào Vạn Quyển Lâu ›</button>${resume}<button class="btn" id="land-view"></button></div>
+    <div id="mapbox"></div>
     <div class="m-grid">${topics.map(([t, vi], i) => `<button class="m-shelf" style="--i:${i}" data-topic="${esc(t)}"><div class="m-arch">${icon(t)}</div><b>${esc(vi)}</b>${count(t)} bí tịch</button>`).join("")}</div></div>`;
-  $("land").hidden = false; app.inert = true; $("land-enter").focus();
+  $("land").insertAdjacentHTML("beforeend", '<div id="veil"><i></i><i></i></div>');
+  $("land").hidden = false; app.inert = true;
+  showHalls();
+  if (shelves === true) { $("land").classList.add("go", "shown"); $("land-go").focus(); centre(); }
+  else $("land-enter").focus();
+}
+$("nav-halls").onclick = () => { document.body.classList.remove("open"); openLand(true); };
+
+/* ---- bản đồ Chư Điện ---- */
+// [số thư mục chủ đề, chân điện x, y, nhãn x, y, điểm đi qua để tới điện này] trên tranh 1376×768
+const HALLS = [[1,190,668,190,700,[]],[6,566,605,566,636,[[300,590],[400,560],[470,590]]],[8,314,515,314,545,[[470,580],[420,540]]],[7,461,437,455,462,[[390,515],[440,485]]],[12,586,438,578,398,[[520,455]]],[11,700,502,700,532,[[640,455],[665,490]]],[2,892,478,892,508,[[790,440]]],[3,972,405,990,432,[[930,440]]],[13,773,368,790,393,[[880,370]]],[4,622,320,600,344,[[710,370]]],[14,746,268,735,205,[[660,300]]],[5,866,297,866,322,[[790,290]]],[9,933,214,925,237,[[905,280]]],[10,1076,264,1086,290,[[950,265],[1030,262]]],[15,1142,150,1150,176,[[1052,222],[1042,200],[1095,175]]]];
+const PT = HALLS.map(h => [h[1], h[2]]);
+const hallTopic = i => topics.find(([t]) => parseInt(t, 10) === HALLS[i][0]);
+const curve = a => a.slice(1).map((c, k) => { const p = j => a[Math.max(0, Math.min(a.length - 1, j))], z = p(k - 1), b = p(k), d = p(k + 2);
+  return `C${b[0] + (c[0] - z[0]) / 6} ${b[1] + (c[1] - z[1]) / 6} ${c[0] - (d[0] - b[0]) / 6} ${c[1] - (d[1] - b[1]) / 6} ${c[0]} ${c[1]}`; }).join("");
+const route = i => `M${PT[0]}` + HALLS.slice(1, i + 1).map((h, k) => curve([PT[k], ...h[5], PT[k + 1]])).join("");
+// trang đã tới xa nhất / tổng trang; cuốn đã xong tính đủ
+function progress(books) {
+  const pos = POS(); let read = 0, all = 0;
+  for (const b of books) {
+    const p = pos[b.path], n = b.pages || (p && p.total) || 0; all += n;
+    if (p) read += stat(b, pos) === "done" ? n : Math.min(p.max || p.page || 0, n);
+  }
+  return all ? 100 * read / all : 0;
+}
+const state = p => p >= 100 ? ["Đã thông quan", "#9d2f22"] : p > 0 ? ["Đang tham ngộ", "#8a5f0a"] : ["Chưa khai phá", "#6f685e"];
+// tranh không có trên GitHub Pages và gói chia sẻ: ở đó chỉ còn lưới
+let hasMap = true, at = 0, busy = false;
+const art = new Image(); art.onerror = () => { hasMap = false; if ($("mapbox")) showHalls(); }; art.src = "app/assets/art/map.jpg";
+const viewPref = () => { try { return localStorage.getItem("mocthu.halls"); } catch { return null; } };
+const mapOn = () => hasMap && (viewPref() || (innerWidth > 700 ? "map" : "grid")) === "map";
+const wait = ms => new Promise(r => setTimeout(r, calm() ? 0 : ms));
+const landOpen = () => !$("land").hidden;
+function showHalls() {
+  const on = mapOn();
+  $("land-view").hidden = !hasMap; $("land-view").textContent = on ? "Xem dạng lưới" : "Xem bản đồ";
+  $("mapbox").hidden = !on; $("land").querySelector(".m-grid").hidden = on;
+  if (on) draw();
+}
+function draw() {
+  const pos = POS(), last = BOOKS.filter(b => pos[b.path]).sort((a, b) => pos[b.path].t - pos[a.path].t)[0];
+  const k = last ? HALLS.findIndex((h, i) => (hallTopic(i) || [])[0] === last.topic) : 0;
+  at = Math.max(k, 0); busy = false;
+  const nodes = HALLS.map(([, x, y, lx, ly], i) => {
+    const tp = hallTopic(i); if (!tp) return "";
+    const [t, vi] = tp, pct = progress(BOOKS.filter(b => b.topic === t)), [st, col] = state(pct);
+    const w = Math.max(96, vi.length * 7.4 + 34), stars = [pct > 0, pct >= 50, pct >= 100].map(on => on ? "★" : "☆").join("");
+    return `<g class="node" tabindex="0" role="button" data-i="${i}" aria-label="Ải ${i + 1}: ${esc(vi)}, ${st}"><circle cx="${x}" cy="${y - 22}" r="34" fill="transparent"/>
+      <circle cx="${x}" cy="${y}" r="6" fill="${col}" stroke="#fbf3df" stroke-width="2"/>
+      <g class="tag"><rect x="${lx - w / 2}" y="${ly - 14}" width="${w}" height="36" rx="5"/>
+      <circle cx="${lx - w / 2}" cy="${ly + 4}" r="12" fill="${col}" stroke="#fbf3df" stroke-width="2"/><text class="num" x="${lx - w / 2}" y="${ly + 9}" text-anchor="middle">${i + 1}</text>
+      <text class="name" x="${lx + 6}" y="${ly + 1}" text-anchor="middle">${esc(vi)}</text><text class="star" x="${lx + 6}" y="${ly + 17}" text-anchor="middle">${stars}</text></g></g>`;
+  }).join("");
+  $("mapbox").innerHTML = `<svg id="hmap" viewBox="0 0 1376 768" role="group" aria-label="Bản đồ Chư Điện">
+    <defs><filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+    <linearGradient id="qi" gradientUnits="userSpaceOnUse" x1="-132" x2="-34" y1="0" y2="0"><stop offset="0" stop-color="#bfe8e0" stop-opacity="0"/><stop offset="1" stop-color="#8fd4c8"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b9ccd2"/><stop offset="1" stop-color="#6d8791"/></linearGradient></defs>
+    <image href="app/assets/art/map.jpg" width="1376" height="768"/>
+    <path d="${route(14)}" fill="none" stroke="#6a3f28" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" opacity=".65"/>
+    <path id="trod" d="${route(14)}" fill="none" stroke="#b3261a" stroke-width="4.5" stroke-linecap="round" opacity=".85"/><path id="road" d="${route(14)}" fill="none"/>${nodes}
+    <g id="rider" pointer-events="none"><g id="bob"><g id="face">
+      <ellipse cx="0" cy="6" rx="34" ry="7" fill="#fff" opacity=".75" filter="url(#blur)"/>
+      <path id="trail" d="M-34 2C-70-2-96 8-132 4" fill="none" stroke="url(#qi)" stroke-width="7" stroke-linecap="round" opacity="0"/>
+      <path d="M-30-3L34-5 52 0 34 4-30 3Z" fill="url(#steel)" stroke="#2a1b12"/><path d="M-28 0H44" stroke="#fff" stroke-width=".8"/>
+      <path d="M-32-9l6 2v14l-6 2zM-44-3h12v6h-12z" fill="#8a6a34" stroke="#2a1b12"/><circle cx="-46" cy="0" r="3.5" fill="#5f8f74"/><path d="M-46 3q-8 6-6 14m6-14q-2 8 2 13" fill="none" stroke="#b3261a" stroke-width="1.6"/>
+      <image href="app/assets/art/map-nhan-vat.png" x="-38" y="-106" width="76" height="106"/></g></g></g></svg>`;
+  place(PT[at]); trodTo(pathLen(at));
+}
+let dir = 1, px = 0;
+function place([x, y], flying) {
+  if (flying && Math.abs(x - px) > .3) dir = x > px ? 1 : -1;
+  px = x; $("rider").setAttribute("transform", `translate(${x - (flying ? 0 : 40 * dir)} ${y - (flying ? 26 : 6)})`);
+  $("face").setAttribute("transform", `scale(${dir} 1)`); $("trail").setAttribute("opacity", flying ? 1 : 0);
+}
+const trodTo = l => { $("trod").style.strokeDasharray = `${l} 99999`; $("trod").style.display = l ? "" : "none"; };
+function pathLen(i) { if (!i) return 0; const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", route(i)); return p.getTotalLength(); }
+function centre() { const box = $("mapbox"); if (box && !box.hidden) box.scrollLeft = PT[at][0] / 1376 * box.scrollWidth - box.clientWidth / 2; }
+async function fly(i) {
+  if (busy) return; busy = true;
+  const svg = $("hmap"), alive = () => svg.isConnected && landOpen();  // đóng Chư Điện giữa chừng thì thôi
+  const from = pathLen(at), to = pathLen(i);
+  if (i !== at) await new Promise(done => {
+    const dur = calm() ? 0 : Math.min(3000, 600 + Math.abs(to - from) * 1.4), t0 = performance.now();
+    const step = now => {
+      if (!alive()) return done();
+      const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2, l = from + (to - from) * e, p = $("road").getPointAtLength(l);
+      place([p.x, p.y], true); trodTo(l); if (k < 1) requestAnimationFrame(step); else done();
+    };
+    requestAnimationFrame(step);
+  });
+  if (!alive()) return;
+  at = i; place(PT[i]); await wait(350);
+  if (!alive()) return;
+  const [, x, y] = HALLS[i];
+  svg.style.transformOrigin = `${x / 13.76}% ${y / 7.68}%`; svg.style.transform = "scale(3.2)"; svg.style.filter = "blur(2px)";
+  await wait(550); if (!alive()) return;
+  $("veil").classList.add("on"); await wait(950); if (!alive()) return;
+  enterHall(i); $("veil").classList.remove("on"); busy = false;
+}
+function enterHall(i) {
+  const [t, vi] = hallTopic(i), [, x, y] = HALLS[i], books = BOOKS.filter(b => b.topic === t), pct = progress(books);
+  const mid = v => Math.max(0, Math.min(100, v * 100));
+  $("land").insertAdjacentHTML("beforeend", `<div id="hall" style="background-position:${mid((x / 1376 * 3.3 - .5) / 2.3)}% ${mid((y / 768 * 3.3 - .6) / 2.3)}%">
+    <button class="btn dark" id="hall-back">‹ Về bản đồ</button>
+    <div class="scroll"><h2>${esc(vi)}</h2><p>Ải ${i + 1} · ${state(pct)[0]} · ${books.length} bí tịch</p><div class="bar2" style="width:100%"><i style="width:${pct}%"></i></div>${wrapRows(books, [])}</div></div>`);
+  $("land").querySelector(".m-shelves").inert = true;
+  $("hall-back").focus();
+}
+async function leaveHall() {
+  if (busy || !$("hall")) return; busy = true;
+  $("veil").classList.add("on"); await wait(950);
+  if (!landOpen() || !$("hall")) return;
+  const i = at; $("hall").remove(); $("land").querySelector(".m-shelves").inert = false;
+  draw(); centre(); $("veil").classList.remove("on");
+  at = i; place(PT[i]); trodTo(pathLen(i));
+  $("hmap").querySelector(`[data-i="${i}"]`).focus({preventScroll: true});
 }
 $("land").onclick = e => {
   if (e.target.closest("#land-enter")) {
     $("land").classList.add("go");
-    landTimer = setTimeout(() => { $("land").classList.add("shown"); $("land-go").focus(); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 1250);
+    landTimer = setTimeout(() => { $("land").classList.add("shown"); $("land-go").focus(); centre(); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 1250);
   }
   else if (e.target.closest("#land-go,[data-topic]")) closeLand();
+  else if (e.target.closest("#land-view")) { try { localStorage.setItem("mocthu.halls", mapOn() ? "grid" : "map"); } catch {} showHalls(); centre(); }
+  else if (e.target.closest("#hall-back")) leaveHall();
+  else if (e.target.closest("a[data-p]")) { try { sessionStorage.setItem("mocthu.landed", "1"); } catch {} }
+  else { const n = e.target.closest("#hmap .node"); if (n) fly(+n.dataset.i); }
 };
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("land").hidden) closeLand(); });
+document.addEventListener("keydown", e => {
+  if ($("land").hidden) return;
+  const n = e.target.closest("#hmap .node");
+  if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); fly(+n.dataset.i); }
+  else if (e.key === "Escape") $("hall") ? leaveHall() : closeLand();
+});
 if (!sessionStorage.getItem("mocthu.landed")) openLand();
 // tells the local server that a shelf tab is still open (a worker's timer is not slowed down in background tabs)
 if (location.hostname === "localhost") new Worker(URL.createObjectURL(new Blob([`const p = () => fetch("${location.origin}/__ping", { cache: "no-store" }).catch(() => {}); p(); setInterval(p, 15000)`])));
