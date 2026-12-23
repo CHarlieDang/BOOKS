@@ -7,6 +7,7 @@ Kho sách cá nhân phục vụ việc tự học: lập trình Python, phân t�
 | Muốn làm gì | Cách làm |
 |---|---|
 | Tìm và đọc sách | Bấm đúp `catalog/Mo-ke-sach.bat` (Windows). Trang thư viện mở trong trình duyệt: gõ tên sách, tác giả hoặc chủ đề (gõ không dấu cũng được), bấm vào sách để đọc dạng lật trang. Trang tự nhớ mình đọc tới đâu. |
+| Tra nghĩa Anh–Việt khi đọc (không cần mạng) | Bôi đen từ rồi bấm "Tra nghĩa", hoặc gõ vào ô "Tra từ" và nhấn Enter. Bấm "Lưu vào ghi chú" để ôn lại sau. Nghĩa do AI dịch, chưa người soát; nguồn: `catalog/app/dict/ATTRIBUTION.txt` (CC BY-SA 4.0). |
 | Xem nhanh không cần chạy gì | Mở `catalog/index.html`. Bấm vào sách sẽ mở PDF theo cách thường. |
 | Lọc, ghi chú trong Excel | Mở `catalog/Danh-muc-sach.xlsx`: có lọc sẵn, cột "Mở" để bấm mở sách, cột "Đã đọc" và "Ghi chú" để tự điền. |
 | Thêm sách mới | Thả file vào đúng thư mục chủ đề, đặt tên theo quy tắc bên dưới. Lần tới mở `Mo-ke-sach.bat`, danh mục tự cập nhật (hoặc bấm `catalog/Cap-nhat-danh-muc.bat`). |
@@ -34,10 +35,15 @@ BOOKS_SHELVES/
 │   └── app/                      phần chạy bên trong, không cần mở
 │       ├── web/                  giao diện
 │       │   ├── template.html     giao diện gốc của trang thư viện
-│       │   └── reader.html       trang đọc lật trang
+│       │   ├── reader.html       trang đọc lật trang
+│       │   └── dict.js           tra từ
+│       ├── dict/                 dữ liệu từ điển Anh–Việt (tự sinh)
+│       ├── tests/                node catalog/app/tests/dict.test.mjs
 │       ├── scripts/
 │       │   ├── build_catalog.py  quét kệ sách, sinh index.html, Excel, danh sách README
-│       │   └── serve.ps1         máy chủ cục bộ localhost:8765
+│       │   ├── serve.ps1         máy chủ cục bộ localhost:8765
+│       │   ├── build_dict.py     dựng dict/ từ thichhoc-dict
+│       │   └── glossary.tsv      thuật ngữ học máy, sửa rồi chạy lại build_dict.py
 │       ├── assets/               tranh (art/) và phông chữ (fonts/)
 │       ├── lib/                  pdf.js (Apache-2.0), page-flip (MIT)
 │       └── exe/                  mã nguồn TangThuCac.exe, build-exe.bat, package.ps1

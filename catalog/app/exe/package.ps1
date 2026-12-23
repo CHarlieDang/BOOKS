@@ -8,7 +8,7 @@ if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
 $app = New-Item -ItemType Directory -Force (Join-Path $tmp 'catalog\app')
 Copy-Item $exe $tmp
 Copy-Item (Join-Path $catalog '*.bat') (Join-Path $tmp 'catalog')
-foreach ($d in 'web', 'scripts', 'lib') { Copy-Item (Join-Path $catalog "app\$d") $app -Recurse }
+foreach ($d in 'web', 'scripts', 'lib', 'dict') { Copy-Item (Join-Path $catalog "app\$d") $app -Recurse }
 New-Item -ItemType Directory (Join-Path $app 'assets') | Out-Null
 Copy-Item (Join-Path $catalog 'app\assets\fonts') (Join-Path $app 'assets') -Recurse  # no art
 # pycache has no place in the shared copy

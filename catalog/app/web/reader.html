@@ -50,7 +50,22 @@ body.warm .pg canvas{mix-blend-mode:multiply}
 .msg{max-width:520px;text-align:center;font-size:15px;line-height:1.6;padding:20px}
 .msg h2{font:600 22px var(--serif);margin:0 0 8px}
 .msg a{color:var(--acc)}
-#pick{position:fixed;z-index:15;font:500 13px system-ui;padding:5px 10px;border-radius:6px;border:0;background:var(--acc);color:var(--on-acc);cursor:pointer}
+#pick{position:fixed;z-index:15;display:flex;gap:4px}
+#pick button{font:500 13px system-ui;padding:5px 10px;border-radius:6px;border:0;background:var(--acc);color:var(--on-acc);cursor:pointer;white-space:nowrap}
+.top input#q{width:150px;cursor:text}
+.dict{position:fixed;top:64px;right:12px;z-index:14;width:min(400px,calc(100vw - 24px));max-height:min(70vh,calc(100vh - 80px));display:flex;flex-direction:column;background:var(--side);border:2px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.dict .dh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:2px solid var(--line)}
+.dict .dh b{font:600 18px "PF",var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dict button{font:inherit;color:var(--side-ink);background:var(--btn);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.dict button:disabled{opacity:.6;cursor:default}
+#dbody{overflow:auto;padding:4px 12px;background:var(--btn)}
+#dbody h3{margin:10px 0 2px;font-size:16px}
+#dbody h3 small{font-weight:500;font-size:14px;color:var(--side-mute);margin-left:6px}
+#dbody ol{margin:2px 0;padding-left:20px}
+#dbody li small{display:block;font-size:13px;color:var(--side-mute)}
+.dict .df{padding:8px 12px;border-top:2px solid var(--line);font-size:13px;color:var(--side-mute)}
+.dict .df summary{margin-top:6px;cursor:pointer}
+.dict .df a{color:var(--acc)}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20}
 .box{background:#fdfbf7;color:#222;color-scheme:light;border-radius:10px;padding:16px;width:min(440px,92vw)}
 .dq{font:italic 14px/1.4 var(--serif);border-left:4px solid var(--acc);padding:4px 8px;margin-bottom:8px;max-height:120px;overflow:auto}
@@ -87,6 +102,7 @@ body{font-weight:500}
 <div class="top">
   <a href="../../index.html" title="Về Vạn Quyển Lâu">‹ <span class="hide-sm">Vạn Quyển Lâu</span></a>
   <div class="title" id="title">Đang mở…</div>
+  <form id="qf" hidden role="search"><input id="q" type="search" placeholder="Tra từ…" aria-label="Tra từ Anh–Việt" autocomplete="off" spellcheck="false"></form>
   <button id="bWarm" title="Nền giấy ấm cho đỡ chói">Nền ấm</button>
   <button id="bNotes" hidden title="Xem và quản lý ghi chú của sách này">Ghi chú</button>
   <button id="bMark" hidden title="Đánh dấu trang đang xem để quay lại sau">☆ Đánh dấu</button>
@@ -105,7 +121,17 @@ body{font-weight:500}
     <button id="zin" title="Phóng to (phím +)" aria-label="Phóng to">+</button></span>
   <span class="hide-sm">← → để lật trang</span>
 </div>
-<button id="pick" hidden>+ Ghi chú</button>
+<div id="pick" hidden><button id="pnote">+ Ghi chú</button><button id="pdict">Tra nghĩa</button></div>
+<aside id="dict" class="dict" hidden aria-label="Kết quả tra từ">
+  <div class="dh"><b id="dword"></b><button id="dclose" aria-label="Đóng">✕</button></div>
+  <div id="dbody" aria-live="polite"></div>
+  <div class="df">
+    <button id="dkeep" hidden>Lưu vào ghi chú</button>
+    <details><summary>Nghĩa do AI dịch, chưa người soát · nguồn</summary>
+      Dữ liệu từ điển: Từ điển Anh–Việt thichhoc.com (<a href="https://github.com/thichhoc-org/thichhoc-dict" target="_blank" rel="noopener">thichhoc-dict</a>), giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+      Nguồn gốc: WordNet 3.1 (Princeton), CMUdict (CMU), Wiktionary. Đã chỉnh sửa dữ liệu.</details>
+  </div>
+</aside>
 <div id="dlg" class="dlg" hidden>
   <div class="box">
     <div class="dq" id="dq"></div>
@@ -145,6 +171,7 @@ if (location.hostname === "localhost") new Worker(URL.createObjectURL(new Blob([
 <script src="../lib/page-flip.browser.js"></script>
 <script type="module">
 import * as pdfjsLib from "../lib/pdf.min.mjs";
+import { lookup, summary, clean } from "./dict.js";
 pdfjsLib.GlobalWorkerOptions.workerSrc = "../lib/pdf.worker.min.mjs";
 const $ = id => document.getElementById(id);
 const f = new URLSearchParams(location.search).get("f") || "";
@@ -329,6 +356,7 @@ async function start() {
   $("book").addEventListener("pointerup", () => setTimeout(() => {
     const sel = getSelection(), quote = sel.toString().trim();
     pending = null; $("pick").hidden = true;
+    $("pdict").hidden = quote.length > 60;  // words and short phrases, not sentences
     if (!quote || !sel.rangeCount) return;
     const r = sel.getRangeAt(0);
     const el = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement;
@@ -336,10 +364,10 @@ async function start() {
     if (!pg || !pg.dataset.i) return;
     pending = { page: +pg.dataset.i + 1, quote: quote.slice(0, 2000), rects: rectsOf(r, pg) };
     const b = r.getBoundingClientRect();
-    Object.assign($("pick").style, { left: b.right + "px", top: b.bottom + 6 + "px" });
     $("pick").hidden = false;
+    Object.assign($("pick").style, { left: Math.min(b.right, innerWidth - $("pick").offsetWidth - 8) + "px", top: b.bottom + 6 + "px" });
   }, 0));
-  $("pick").onclick = () => {
+  $("pnote").onclick = () => {
     if (!pending) return;
     $("dq").textContent = pending.quote.slice(0, 300);
     $("dt").value = ""; $("pick").hidden = true; $("dlg").hidden = false; $("dt").focus();
@@ -347,12 +375,52 @@ async function start() {
   $("dcancel").onclick = () => { pending = null; $("dlg").hidden = true; };
   $("dsave").onclick = () => {
     if (!pending) return;
-    const list = load("mocthu.notes", []);
-    list.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), f, ...pending,
-      text: $("dt").value.trim(), color: $("dc").value, t: Date.now() });
-    save("mocthu.notes", list);
+    addNote({ ...pending, text: $("dt").value.trim(), color: $("dc").value });
     pending = null; $("dlg").hidden = true; getSelection().removeAllRanges();
+  };
+  const addNote = note => {
+    save("mocthu.notes", [...load("mocthu.notes", []),
+      { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), f, ...note, t: Date.now() }]);
     refreshHl(); renderList();
+  };
+
+  // ---- tra từ (ngoại tuyến, ../dict) ----
+  const shards = {};
+  const shard = k => shards[k] ||= fetch(`../dict/${k}.json`)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(e => { delete shards[k]; throw e; });
+  let found = null, asked = 0;
+  const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+  const look = async (text, from) => {
+    const n = ++asked, box = $("dbody");
+    found = null; $("dkeep").hidden = true; $("dict").hidden = false; $("panel").hidden = true;
+    $("dword").textContent = clean(text) || text;
+    box.replaceChildren(el("p", "Đang tra…"));
+    let hits;
+    try { hits = await lookup(text, shard); }
+    catch (e) { console.warn(e); if (n === asked) box.replaceChildren(el("p", "Không đọc được dữ liệu từ điển.")); return; }
+    if (n !== asked) return;
+    box.replaceChildren();
+    if (!hits.length) return box.append(el("p", "Không có trong từ điển."));
+    for (const h of hits) for (const [pos, ipa, vi, en] of h.entries) {
+      const head = el("h3", h.word);
+      head.append(el("small", `${pos} ${ipa}`));
+      const list = document.createElement("ol");
+      vi.forEach((v, i) => { const li = el("li", v); if (en[i]) li.append(el("small", en[i])); list.append(li); });
+      box.append(head, list);
+    }
+    // typed words go to the page being read
+    found = { page: from?.page || lastCur + 1, rects: from?.rects || [], quote: from?.quote || clean(text), text: summary(hits) };
+    Object.assign($("dkeep"), { hidden: false, disabled: false, textContent: "Lưu vào ghi chú" });
+  };
+  $("pdict").onclick = () => { if (!pending) return; $("pick").hidden = true; look(pending.quote, pending); };
+  $("qf").onsubmit = e => { e.preventDefault(); const v = $("q").value.trim(); if (v) look(v); };
+  $("dclose").onclick = () => { asked++; $("dict").hidden = true; };
+  addEventListener("keydown", e => { if (e.key === "Escape" && !$("dict").hidden) $("dclose").click(); });
+  $("dkeep").onclick = () => {
+    if (!found) return;
+    addNote({ ...found, color: "g" });
+    Object.assign($("dkeep"), { disabled: true, textContent: "✓ Đã lưu" });
   };
 
   const renderList = () => {
@@ -375,7 +443,7 @@ async function start() {
       box.append(card);
     }
   };
-  $("bNotes").onclick = () => { $("panel").hidden = !$("panel").hidden; renderList(); renderMarks(); };
+  $("bNotes").onclick = () => { $("dict").hidden = true; $("panel").hidden = !$("panel").hidden; renderList(); renderMarks(); };
   // bookmarks: page numbers per book in mocthu.bookmarks, keyed by the same f as notes
   function marks() { return (load("mocthu.bookmarks", {})[f]) || []; }
   function setMarks(arr) { const b = load("mocthu.bookmarks", {}); b[f] = arr; save("mocthu.bookmarks", b); }
@@ -438,7 +506,7 @@ async function start() {
     w2.document.open(); w2.document.write(html); w2.document.close();
     setTimeout(() => w2.print(), 300);
   };
-  for (const id of ["bNotes", "bMark", "bImg", "bPdf"]) $(id).hidden = false;
+  for (const id of ["qf", "bNotes", "bMark", "bImg", "bPdf"]) $(id).hidden = false;
 }
 </script>
 </body>

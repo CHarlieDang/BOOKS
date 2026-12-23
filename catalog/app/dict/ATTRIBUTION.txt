@@ -1,0 +1,7 @@
+Dữ liệu từ điển: Từ điển Anh–Việt thichhoc.com (thichhoc-dict), giấy phép CC BY-SA 4.0.
+https://github.com/thichhoc-org/thichhoc-dict
+Nguồn gốc: WordNet 3.1 (Princeton), CMUdict (CMU), Wiktionary.
+Đã chỉnh sửa dữ liệu (rút gọn trường, thêm thuật ngữ học máy). Bản sửa đổi theo CC BY-SA 4.0.
+
+WordNet 3.1 Copyright 2011 The Trustees of Princeton University. All rights reserved.
+CMUdict: BSD 2-clause, Carnegie Mellon University (https://github.com/cmusphinx/cmudict)

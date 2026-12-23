@@ -30,8 +30,8 @@ jobs:
         run: |
           mkdir -p _site/app/web _site/app/assets
           cp catalog/index.html catalog/Danh-muc-sach.xlsx _site/
-          cp catalog/app/web/reader.html _site/app/web/
-          cp -r catalog/app/lib _site/app/
+          cp catalog/app/web/reader.html catalog/app/web/dict.js _site/app/web/
+          cp -r catalog/app/lib catalog/app/dict _site/app/
           cp -r catalog/app/assets/fonts _site/app/assets/
           if find _site -iname '*.pdf' | grep -q .; then echo "Có PDF lọt vào trang web" >&2; exit 1; fi
       - uses: actions/configure-pages@v5

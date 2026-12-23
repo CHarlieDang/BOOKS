@@ -1,0 +1,204 @@
+# Thuật ngữ học máy bổ sung cho từ điển: từ <Tab> nghĩa <Tab> English <Tab> loại (bỏ trống = ML). Sửa xong chạy lại build_dict.py.
+activation function	hàm kích hoạt	non-linear function applied to a neuron's output
+agent	tác tử (trong học tăng cường)	learner that acts in an environment
+attention	cơ chế chú ý	weighting of inputs by relevance
+autoencoder	bộ tự mã hóa	network trained to reconstruct its input
+autoregressive	tự hồi quy	predicts each value from previous ones
+backpropagation	lan truyền ngược	computes gradients layer by layer from the loss
+bagging	đóng túi (gộp mô hình từ mẫu bootstrap)	bootstrap aggregating
+baseline	mô hình cơ sở để so sánh	simple reference model
+batch	lô dữ liệu	group of samples processed together
+batch normalization	chuẩn hóa theo lô	normalizes layer inputs over a batch
+batch size	kích thước lô	samples per batch
+bayesian inference	suy luận Bayes	updating beliefs with data via Bayes' rule
+beam search	tìm kiếm chùm	keeps the best k partial sequences
+bellman equation	phương trình Bellman	recursive equation for value functions
+bias-variance tradeoff	đánh đổi độ chệch và phương sai	balance between underfitting and overfitting
+boosting	tăng cường (ghép tuần tự mô hình yếu)	sequentially combining weak learners
+bootstrap	lấy mẫu lại có hoàn lại	resampling with replacement
+chain-of-thought	chuỗi suy luận từng bước	prompting the model to reason step by step
+chatbot	chương trình trò chuyện tự động	program that converses with users
+chunking	chia đoạn văn bản	splitting text into pieces
+classifier	bộ phân loại	model that predicts a class
+clustering	phân cụm	grouping similar samples without labels
+confusion matrix	ma trận nhầm lẫn	table of predicted vs actual classes
+context window	cửa sổ ngữ cảnh	amount of text a model can read at once
+contrastive learning	học đối chiếu	learns by comparing similar and dissimilar pairs
+convergence	sự hội tụ	training settling to a solution
+convex optimization	tối ưu lồi	minimizing a convex function over a convex set
+convolution	tích chập	sliding a filter over input
+convolutional neural network	mạng nơ-ron tích chập	network built from convolution layers
+corpus	kho ngữ liệu	collection of texts
+covariance matrix	ma trận hiệp phương sai	pairwise covariances of variables
+cross-entropy	entropy chéo	loss comparing predicted and true distributions
+cross-validation	kiểm định chéo	evaluating on rotating data folds
+data augmentation	tăng cường dữ liệu	creating modified copies of training data
+data leakage	rò rỉ dữ liệu	test information reaching training
+data pipeline	đường ống xử lý dữ liệu	steps that move and transform data
+dataframe	bảng dữ liệu (DataFrame)	table with labelled columns
+dataset	bộ dữ liệu	collection of samples
+decision boundary	ranh giới quyết định	surface separating classes
+decision tree	cây quyết định	model of branching rules
+decoder	bộ giải mã	part that generates output from a representation
+deep learning	học sâu	learning with many-layer networks
+deployment	triển khai mô hình	putting a model into use
+diffusion model	mô hình khuếch tán	generates data by reversing added noise
+dimensionality reduction	giảm số chiều	compressing features into fewer dimensions
+discriminator	bộ phân biệt	network that tells real from generated
+dot product	tích vô hướng	sum of element-wise products
+downsampling	giảm mẫu	reducing samples or resolution
+dropout	tắt ngẫu nhiên nơ-ron khi huấn luyện	randomly disabling units to reduce overfitting
+early stopping	dừng sớm	stop training when validation stops improving
+eigendecomposition	phân rã trị riêng	factoring a matrix into eigenvalues and eigenvectors
+eigenvector	vector riêng	direction only scaled by a matrix
+embedding	vector nhúng (biểu diễn dạng vector)	dense vector representing an item
+encoder	bộ mã hóa	part that turns input into a representation
+ensemble	tổ hợp mô hình	several models combined
+environment	môi trường (học tăng cường)	world the agent interacts with
+epoch	một lượt duyệt hết dữ liệu huấn luyện	one full pass over training data
+explainability	khả năng giải thích	how well predictions can be explained
+exploding gradient	bùng nổ gradient	gradients growing uncontrollably
+exploitation	khai thác (chọn hành động tốt đã biết)	using the best known action
+exploration	khám phá (thử hành động mới)	trying actions to learn more
+feature	đặc trưng	input variable used by a model
+feature engineering	kỹ nghệ đặc trưng	designing useful input variables
+few-shot	ít ví dụ mẫu	learning from only a few examples
+fine-tuning	tinh chỉnh mô hình	further training a pretrained model
+forward pass	lượt truyền xuôi	computing outputs from inputs
+framework	khung phần mềm	library that structures development
+generalization	khả năng tổng quát hóa	performance on unseen data
+generative adversarial network	mạng đối sinh (GAN)	generator and discriminator trained against each other
+generator	bộ sinh	network that creates data
+gradient descent	hạ gradient (giảm theo đạo hàm)	iteratively moving against the gradient
+ground truth	nhãn đúng thực tế	correct reference answer
+hallucination	ảo giác (mô hình bịa thông tin)	confident but false model output
+hidden layer	lớp ẩn	layer between input and output
+hyperparameter	siêu tham số	setting chosen before training
+hyperplane	siêu phẳng	flat boundary one dimension below the space
+imbalanced data	dữ liệu mất cân bằng	classes with very different frequencies
+inference	suy luận (chạy mô hình để dự đoán)	using a trained model to predict
+jacobian	ma trận Jacobi	matrix of first partial derivatives
+k-means	thuật toán k-means	clustering around k centroids
+kernel	hàm nhân (kernel)	similarity function or convolution filter
+label	nhãn	target value of a sample
+large language model	mô hình ngôn ngữ lớn	very large text-generating model
+latent space	không gian ẩn	space of hidden representations
+layer normalization	chuẩn hóa theo lớp	normalizes each sample across features
+learning rate	tốc độ học	step size of parameter updates
+likelihood	hàm hợp lý	probability of data given parameters
+logistic regression	hồi quy logistic	linear model for classification
+logit	giá trị logit (trước softmax)	raw score before softmax or sigmoid
+loss function	hàm mất mát	measure of prediction error
+machine learning	học máy	systems that learn from data
+markov decision process	quá trình quyết định Markov	model of states, actions and rewards
+masking	che bớt đầu vào	hiding parts of the input
+maximum likelihood	hợp lý cực đại	choose parameters that make data most probable
+mean squared error	sai số toàn phương trung bình	average of squared errors
+mini-batch	lô nhỏ	small subset used for one update
+multimodal	đa phương thức	handles text, images, audio together
+neural network	mạng nơ-ron	layers of connected units
+one-hot encoding	mã hóa one-hot	vector with a single 1
+optimizer	bộ tối ưu	algorithm that updates parameters
+outlier	điểm ngoại lai	value far from the rest
+overfit	quá khớp	to fit noise in training data
+overfitting	quá khớp	fits training data but fails on new data
+parameter	tham số	value learned by the model
+perceptron	perceptron (nơ-ron đơn giản)	simplest linear neuron
+pipeline	đường ống xử lý	chain of processing steps
+policy	chính sách (cách chọn hành động)	mapping from states to actions
+policy gradient	gradient chính sách	optimizing the policy directly
+pooling	gộp (pooling)	summarizing neighbouring values
+posterior	phân phối hậu nghiệm	belief after seeing data
+precision	độ chính xác dương (precision)	share of predicted positives that are correct
+preprocessing	tiền xử lý	cleaning data before modelling
+pretrained	đã huấn luyện trước	trained earlier on large data
+principal component analysis	phân tích thành phần chính	projects data onto directions of most variance
+prior	phân phối tiên nghiệm	belief before seeing data
+prompt	câu lệnh đầu vào cho mô hình	input text given to a model
+prompt engineering	kỹ thuật viết câu lệnh	designing inputs to get good outputs
+quantization	lượng tử hóa mô hình	storing weights with fewer bits
+random forest	rừng ngẫu nhiên	ensemble of decision trees
+recall	độ phủ (recall)	share of actual positives found
+recurrent neural network	mạng nơ-ron hồi quy	network with memory over sequences
+regression	hồi quy	predicting a numeric value
+regularization	điều chuẩn (chống quá khớp)	penalizing complexity to reduce overfitting
+reinforcement learning	học tăng cường	learning from rewards
+retrieval-augmented generation	sinh văn bản có truy xuất tài liệu (RAG)	model answers using retrieved documents
+reward	phần thưởng	feedback signal to the agent
+self-attention	tự chú ý	each token attends to the others
+self-supervised learning	học tự giám sát	labels come from the data itself
+semi-supervised learning	học bán giám sát	uses few labelled and many unlabelled samples
+sigmoid	hàm sigmoid	S-shaped function into 0 to 1
+softmax	hàm softmax	turns scores into probabilities
+stochastic gradient descent	hạ gradient ngẫu nhiên	gradient descent on random batches
+supervised learning	học có giám sát	learning from labelled data
+support vector machine	máy vector hỗ trợ (SVM)	classifier maximizing the margin
+tensor	tensor (mảng nhiều chiều)	multi-dimensional array
+test set	tập kiểm tra	data for final evaluation
+token	đơn vị văn bản (token)	piece of text a model reads
+tokenization	tách token	splitting text into tokens
+tokenizer	bộ tách token	tool that splits text into tokens
+training set	tập huấn luyện	data used to fit the model
+transfer learning	học chuyển giao	reusing knowledge from another task
+transformer	kiến trúc Transformer (mô hình dựa trên chú ý)	attention-based neural architecture
+underfitting	chưa khớp (mô hình quá đơn giản)	model too simple to capture patterns
+unsupervised learning	học không giám sát	finding structure without labels
+upsampling	tăng mẫu	increasing samples or resolution
+validation set	tập kiểm định	data for tuning choices
+value function	hàm giá trị	expected future reward
+vanishing gradient	triệt tiêu gradient	gradients shrinking to near zero
+vector database	cơ sở dữ liệu vector	stores embeddings for similarity search
+weight decay	suy giảm trọng số	shrinking weights during training
+word embedding	vector nhúng từ	vector representing a word
+zero-shot	không cần ví dụ mẫu	solving a task without examples
+the	cái, người… đó (mạo từ xác định)		chức năng
+of	của; thuộc về		chức năng
+and	và		chức năng
+if	nếu		chức năng
+although	mặc dù		chức năng
+whereas	trong khi đó, ngược lại		chức năng
+which	cái mà; cái nào		chức năng
+whom	người mà (làm tân ngữ)		chức năng
+whose	của người/vật mà; của ai		chức năng
+what	cái gì; điều mà		chức năng
+that	đó, kia; rằng; mà		chức năng
+this	này		chức năng
+these	những… này		chức năng
+those	những… đó		chức năng
+their	của họ, của chúng		chức năng
+her	cô ấy; của cô ấy		chức năng
+our	của chúng ta, của chúng tôi		chức năng
+your	của bạn		chức năng
+my	của tôi		chức năng
+they	họ, chúng		chức năng
+them	họ, chúng (làm tân ngữ)		chức năng
+we	chúng ta, chúng tôi		chức năng
+you	bạn		chức năng
+she	cô ấy, bà ấy		chức năng
+with	với; cùng; bằng		chức năng
+without	không có		chức năng
+from	từ		chức năng
+into	vào trong; thành		chức năng
+onto	lên trên		chức năng
+upon	trên; ngay khi		chức năng
+than	hơn (so với)		chức năng
+because	bởi vì		chức năng
+since	từ khi; vì		chức năng
+until	cho đến khi		chức năng
+unless	trừ khi		chức năng
+whether	liệu… có hay không		chức năng
+among	trong số; giữa (nhiều)		chức năng
+during	trong suốt		chức năng
+against	chống lại; so với		chức năng
+toward	hướng về; đối với		chức năng
+towards	hướng về; đối với		chức năng
+via	qua, thông qua		chức năng
+per	mỗi; theo		chức năng
+shall	sẽ; phải		chức năng
+should	nên		chức năng
+nor	cũng không		chức năng
+for	cho; để; vì; trong (khoảng)		chức năng
+to	đến; để		chức năng
+where	nơi mà; ở đâu		chức năng
+when	khi; bao giờ		chức năng
+how	như thế nào; cách		chức năng
