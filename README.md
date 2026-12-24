@@ -12,12 +12,22 @@ Kho sách cá nhân phục vụ việc tự học: lập trình Python, phân t�
 | Lọc, ghi chú trong Excel | Mở `catalog/Danh-muc-sach.xlsx`: có lọc sẵn, cột "Mở" để bấm mở sách, cột "Đã đọc" và "Ghi chú" để tự điền. |
 | Thêm sách mới | Thả file vào đúng thư mục chủ đề, đặt tên theo quy tắc bên dưới. Lần tới mở `Mo-ke-sach.bat`, danh mục tự cập nhật (hoặc bấm `catalog/Cap-nhat-danh-muc.bat`). |
 
+## Trang thư viện và trang đọc
+
+- **Giao diện tu tiên:** trang chào, rồi "Tiến vào Tàng Thư Các". Chư Điện (bản đồ trên tranh, đổi được sang dạng lưới) là các thư mục chủ đề, Vạn Quyển Lâu là toàn bộ sách.
+- **Động Phủ:** đọc tiếp cuốn đang dở, cảnh giới tu luyện tính theo số trang đã đọc, "Bế quan ôn luyện" để ôn lại ghi chú (ẩn được).
+- **Tìm và lọc:** theo trạng thái (chưa khai mở, đang tham ngộ, đã lĩnh hội), sắp xếp theo chủ đề, tên, độ dày hoặc mới nhất, ẩn slide.
+- **Khi đọc:** ghi chú và tô màu chữ, đánh dấu trang, phóng to, nền ấm, tải ảnh trang, in ghi chú ra PDF, xuất / nhập ghi chú (JSON), tra nghĩa.
+- **Cài đặt:** hai chế độ màu, Trầm Mộc và Trúc Giản.
+
+Ghi chú và tiến độ đọc lưu trong trình duyệt trên máy, không đưa lên GitHub.
+
 ## App TangThuCac.exe (Windows)
 
-Một cửa sổ có hai nút thay cho hai file .bat, không hiện cửa sổ đen, nhật ký xem ngay trong app.
+Một cửa sổ có hai nút ("Tiến vào Tàng Thư Các" và "Thu thập Kinh Thư") thay cho hai file .bat, không hiện cửa sổ đen, nhật ký xem ngay trong app.
 
 - **Tạo app:** bấm đúp `catalog/app/exe/build-exe.bat` (dùng trình biên dịch có sẵn của Windows), được `catalog/TangThuCac.exe`. File .exe không nằm trên git, sửa code xong thì biên dịch lại.
-- **Dùng:** mở `catalog/TangThuCac.exe` rồi bấm nút mở kệ sách hoặc cập nhật danh mục. Đóng cửa sổ thì app thu xuống khay hệ thống; đóng hết tab trình duyệt thì máy chủ tự tắt.
+- **Dùng:** mở `catalog/TangThuCac.exe` rồi bấm "Tiến vào Tàng Thư Các" để mở kệ sách, "Thu thập Kinh Thư" để cập nhật danh mục. Đóng cửa sổ thì app thu xuống khay hệ thống; đóng hết tab trình duyệt thì máy chủ tự tắt.
 - **Chia sẻ:** chạy `powershell -ExecutionPolicy Bypass -File catalog/app/exe/package.ps1` để tạo `catalog/TangThuCac-chia-se.zip` (chỉ app và giao diện, không có sách, tranh hay dữ liệu đọc). Người nhận giải nén, mở `TangThuCac.exe` và chọn thư mục sách của họ. Máy người nhận cần cài Python.
 
 `Mo-ke-sach.bat` bật một máy chủ nhỏ chỉ chạy trong máy (http://localhost:8765), vì trình duyệt không cho trang web tự đọc file PDF trên ổ đĩa. Đóng cửa sổ đen là tắt. Cập nhật danh mục cần Python cùng hai thư viện `openpyxl` và `pypdf` (file .bat tự cài ở lần đầu).
@@ -26,7 +36,7 @@ Một cửa sổ có hai nút thay cho hai file .bat, không hiện cửa sổ �
 
 ```
 BOOKS_SHELVES/
-├── 01.AI-General … 14.Robotics   sách theo chủ đề (có thư mục con khi cần)
+├── 01.AI-General … 15.Chinese_Chess   sách theo chủ đề (có thư mục con khi cần)
 ├── catalog/
 │   ├── Mo-ke-sach.bat            mở thư viện (tự cập nhật danh mục trước)
 │   ├── Cap-nhat-danh-muc.bat     chỉ cập nhật danh mục + Excel + danh sách trong README
